@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% set o = oeuvre %}
+{% block titre %}Lieux de tournage de {{ o.titre }} et voyages · {{ site.nom_site }}{% endblock %}
+{% block description %}Où a été tourné {{ o.titre }} ? {{ o.lieux|length }} lieux à visiter ({{ o.villes|join(', ') }}), avec visites guidées et séjours.{% endblock %}
+{% block entete %}<link rel="canonical" href="{{ site.url_site }}/oeuvres/{{ o.slug }}/">
+<script type="application/ld+json">{{ {
+  "@context": "https://schema.org", "@type": "ItemList",
+  "name": "Lieux de " ~ o.titre,
+  "itemListElement": o.lieux | map(attribute="nom") | list
+} | tojson }}</script>{% endblock %}
+{% block contenu %}
+<section class="fiche band">
+  <div class="wrap">
+    <a class="retour" href="../../index.html">← Toutes les œuvres</a>
+    <div class="pass">
+      <div><small>À l'écran · {{ o.type_libelle }} · {{ o.annees }}</small><h2>{{ o.titre }}</h2>
+        {% if o.titre_original != o.titre %}<div class="orig">{{ o.titre_original }}</div>{% endif %}</div>
+      <div class="fleche" aria-hidden="true">→</div>
+      <div><small>Destinations</small><div class="dest">{{ o.pays|join(' · ') }}</div>
+        <small>{{ o.lieux|length }} lieux · {{ o.villes|join(', ') }}</small></div>
+    </div>
+    <p class="pitch">{{ o.pitch }}</p>
+    <div class="cols">
+      <section><h3>Les lieux</h3><ol class="lieux">
+        {% for l in o.lieux %}<li><div class="nom">{{ l.nom }}{% if l.acces_libelle %}<span class="badge">{{ l.acces_libelle }}</span>{% endif %}</div>
+          <div class="meta">{{ [l.ville, l.pays]|select|join(', ') }} · {{ l.scene }}</div>
+          <div class="act"><button type="button" data-voir="{{ loop.index0 }}">Voir sur la carte</button>
+            <a href="{{ l.osm }}" target="_blank" rel="noopener">Ouvrir dans OpenStreetMap</a></div></li>{% endfor %}
+      </ol></section>
+      <aside class="aller"><h3>Y aller</h3>
+        {% for f in o.offres %}<a class="offre" href="{{ f.url }}" rel="sponsored noopener" target="_blank"><b>{{ f.titre }}</b><span>{{ f.fournisseur }}{% if f.prix_des %} · dès {{ f.prix_des }} €{% endif %}</span></a>{% else %}<p class="petit" style="margin-top:0">Aucune offre sélectionnée pour l’instant.</p>{% endfor %}
+        {% for r in o.recherches %}<a class="btn {% if not loop.first %}alt{% endif %}" href="{{ r.url }}" rel="sponsored noopener" target="_blank">Visites {{ o.titre }} sur {{ r.fournisseur }}</a>{% endfor %}
+        <p class="petit">Liens partenaires : le site peut toucher une commission, sans surcoût pour vous.</p>
+      </aside>
+    </div>
+  </div>
+</section>
+{% endblock %}
+{% block donnees %}<script>window.CV={mode:'page',slug:'{{ o.slug }}',racine:'{{ racine }}',nom:{{ site.nom_site|tojson }},tuiles:{{ 'true' if tuiles else 'false' }},oeuvres:{{ donnees|safe }}};</script>{% endblock %}

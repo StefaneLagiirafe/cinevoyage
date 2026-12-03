@@ -1,0 +1,199 @@
+# Catalogue éditorial : la liste des œuvres suivies par le site.
+# C'est le seul fichier à compléter à la main (ou par Claude lors des passages hebdomadaires).
+# Les lieux saisis ici sont des données de DÉMONSTRATION, aux coordonnées approximatives :
+# scripts/fetch_wikidata.py les complète et les vérifie avec Wikidata (propriétés P915 et P840).
+#
+# Champs d'une œuvre :
+#   slug, titre, titre_original, type (film | serie | livre), annees, pays, pitch,
+#   wikidata (QID, laisser vide : le script le cherche), recherche (mots-clés pour les offres),
+#   lieux: [nom, ville, pays, lat, lon, scene, acces (libre | payant | exterieur | restreint)],
+#   offres_fixes: [titre, url, fournisseur, genre (visite | studio | circuit | parcours)]
+
+oeuvres:
+  - slug: harry-potter
+    titre: Harry Potter
+    titre_original: Harry Potter
+    type: film
+    annees: "2001–2011"
+    pays: [Royaume-Uni]
+    pitch: La saga a transformé gares, châteaux et ruelles britanniques en décors de Poudlard et du Chemin de Traverse.
+    wikidata: ""
+    recherche: Harry Potter
+    lieux:
+      - {nom: "Gare de King's Cross", ville: Londres, pays: Royaume-Uni, lat: 51.5320, lon: -0.1240, scene: "Départ du Poudlard Express, quai 9¾", acces: libre}
+      - {nom: Leadenhall Market, ville: Londres, pays: Royaume-Uni, lat: 51.5128, lon: -0.0835, scene: "Abords du Chemin de Traverse et du Chaudron Baveur", acces: libre}
+      - {nom: Christ Church, ville: Oxford, pays: Royaume-Uni, lat: 51.7500, lon: -1.2559, scene: "Escalier de Poudlard, modèle de la Grande Salle", acces: payant}
+      - {nom: "Château d'Alnwick", ville: Alnwick, pays: Royaume-Uni, lat: 55.4155, lon: -1.7059, scene: "Première leçon de vol sur balai", acces: payant}
+      - {nom: Viaduc de Glenfinnan, ville: Glenfinnan, pays: Royaume-Uni, lat: 56.8762, lon: -5.4319, scene: "Le Poudlard Express traverse les Highlands", acces: libre}
+      - {nom: Warner Bros. Studio Tour London, ville: Leavesden, pays: Royaume-Uni, lat: 51.6903, lon: -0.4180, scene: "Décors originaux des films", acces: payant}
+    offres_fixes:
+      - {titre: "Warner Bros. Studio Tour London – The Making of Harry Potter", url: "https://www.wbstudiotour.co.uk/", fournisseur: Billetterie officielle, genre: studio}
+
+  - slug: seigneur-des-anneaux
+    titre: Le Seigneur des anneaux
+    titre_original: The Lord of the Rings
+    type: film
+    annees: "2001–2003"
+    pays: [Nouvelle-Zélande]
+    pitch: Peter Jackson a fait de la Nouvelle-Zélande la Terre du Milieu ; le village de Hobbiton se visite toujours.
+    wikidata: ""
+    recherche: Seigneur des anneaux Hobbiton
+    lieux:
+      - {nom: Hobbiton Movie Set, ville: Matamata, pays: Nouvelle-Zélande, lat: -37.8721, lon: 175.6829, scene: "La Comté et ses trous de hobbit", acces: payant}
+      - {nom: Mont Ngauruhoe, ville: Parc national de Tongariro, pays: Nouvelle-Zélande, lat: -39.1569, lon: 175.6322, scene: "La Montagne du Destin", acces: libre}
+      - {nom: Mount Sunday, ville: Canterbury, pays: Nouvelle-Zélande, lat: -43.5900, lon: 171.0200, scene: "Edoras, capitale du Rohan", acces: libre}
+      - {nom: Mont Victoria, ville: Wellington, pays: Nouvelle-Zélande, lat: -41.2960, lon: 174.7940, scene: "Les hobbits se cachent des Cavaliers noirs", acces: libre}
+    offres_fixes:
+      - {titre: "Hobbiton Movie Set Tours", url: "https://www.hobbitontours.com/", fournisseur: Billetterie officielle, genre: studio}
+
+  - slug: game-of-thrones
+    titre: Game of Thrones
+    titre_original: Game of Thrones
+    type: serie
+    annees: "2011–2019"
+    pays: [Croatie, Royaume-Uni, Malte]
+    pitch: Dubrovnik, l'Irlande du Nord et Malte ont prêté leurs remparts et leurs côtes aux Sept Couronnes.
+    wikidata: ""
+    recherche: Game of Thrones
+    lieux:
+      - {nom: Remparts de Dubrovnik, ville: Dubrovnik, pays: Croatie, lat: 42.6407, lon: 18.1080, scene: "Port-Réal", acces: payant}
+      - {nom: Dark Hedges, ville: Ballymoney, pays: Royaume-Uni, lat: 55.1347, lon: -6.3809, scene: "La Route royale", acces: libre}
+      - {nom: Castle Ward, ville: Strangford, pays: Royaume-Uni, lat: 54.3681, lon: -5.5843, scene: "Winterfell, saison 1", acces: payant}
+      - {nom: Ballintoy Harbour, ville: Ballintoy, pays: Royaume-Uni, lat: 55.2440, lon: -6.3690, scene: "Les Îles de Fer", acces: libre}
+      - {nom: Mdina, ville: Mdina, pays: Malte, lat: 35.8860, lon: 14.4030, scene: "Port-Réal, saison 1", acces: libre}
+    offres_fixes: []
+
+  - slug: amelie-poulain
+    titre: Le Fabuleux Destin d'Amélie Poulain
+    titre_original: Le Fabuleux Destin d'Amélie Poulain
+    type: film
+    annees: "2001"
+    pays: [France]
+    pitch: Le Montmartre de Jean-Pierre Jeunet, du café où travaille Amélie aux ricochets du canal Saint-Martin.
+    wikidata: ""
+    recherche: Amélie Poulain Montmartre
+    lieux:
+      - {nom: Café des Deux Moulins, ville: Paris, pays: France, lat: 48.8848, lon: 2.3338, scene: "Le café où travaille Amélie", acces: libre}
+      - {nom: Canal Saint-Martin, ville: Paris, pays: France, lat: 48.8710, lon: 2.3650, scene: "Les ricochets", acces: libre}
+      - {nom: Square Louise-Michel, ville: Paris, pays: France, lat: 48.8848, lon: 2.3431, scene: "Le jeu de piste sous le Sacré-Cœur", acces: libre}
+      - {nom: "Gare de l'Est", ville: Paris, pays: France, lat: 48.8768, lon: 2.3592, scene: "Le photomaton et l'album de Nino", acces: libre}
+    offres_fixes: []
+
+  - slug: emily-in-paris
+    titre: Emily in Paris
+    titre_original: Emily in Paris
+    type: serie
+    annees: "2020–"
+    pays: [France]
+    pitch: La série de Netflix a fait de la place de l'Estrapade et du Palais-Royal des passages obligés pour ses fans.
+    wikidata: ""
+    recherche: Emily in Paris
+    lieux:
+      - {nom: "Place de l'Estrapade", ville: Paris, pays: France, lat: 48.8456, lon: 2.3450, scene: "L'appartement d'Emily et la boulangerie", acces: libre}
+      - {nom: Jardin du Palais-Royal, ville: Paris, pays: France, lat: 48.8635, lon: 2.3370, scene: "Promenades et colonnes de Buren", acces: libre}
+      - {nom: Place de Valois, ville: Paris, pays: France, lat: 48.8642, lon: 2.3389, scene: "Les bureaux de l'agence Savoir", acces: exterieur}
+    offres_fixes: []
+
+  - slug: downton-abbey
+    titre: Downton Abbey
+    titre_original: Downton Abbey
+    type: serie
+    annees: "2010–2015"
+    pays: [Royaume-Uni]
+    pitch: Le château de Highclere et le village de Bampton font revivre l'Angleterre des Crawley.
+    wikidata: ""
+    recherche: Downton Abbey Highclere
+    lieux:
+      - {nom: Highclere Castle, ville: Newbury, pays: Royaume-Uni, lat: 51.3267, lon: -1.3608, scene: "Le château de Downton", acces: payant}
+      - {nom: Bampton, ville: Bampton, pays: Royaume-Uni, lat: 51.7270, lon: -1.5470, scene: "Le village de Downton", acces: libre}
+    offres_fixes:
+      - {titre: "Highclere Castle – visites et billets", url: "https://www.highclerecastle.co.uk/", fournisseur: Site officiel, genre: visite}
+
+  - slug: mamma-mia
+    titre: Mamma Mia!
+    titre_original: Mamma Mia!
+    type: film
+    annees: "2008"
+    pays: [Grèce]
+    pitch: Les îles et les côtes grecques de la comédie musicale, de la chapelle perchée de Skopelos aux criques du Pélion.
+    wikidata: ""
+    recherche: Mamma Mia Skopelos
+    lieux:
+      - {nom: Chapelle Agios Ioannis Kastri, ville: Skopelos, pays: Grèce, lat: 39.1857, lon: 23.6505, scene: "La chapelle du mariage", acces: libre}
+      - {nom: Plage de Kastani, ville: Skopelos, pays: Grèce, lat: 39.1070, lon: 23.6370, scene: "Les scènes de plage", acces: libre}
+      - {nom: Damouchari, ville: Pélion, pays: Grèce, lat: 39.4140, lon: 23.1850, scene: "Le petit port de la Villa Donna", acces: libre}
+    offres_fixes: []
+
+  - slug: vacances-romaines
+    titre: Vacances romaines
+    titre_original: Roman Holiday
+    type: film
+    annees: "1953"
+    pays: [Italie]
+    pitch: La balade en Vespa d'Audrey Hepburn et Gregory Peck reste la plus célèbre visite de Rome au cinéma.
+    wikidata: ""
+    recherche: Vacances romaines Rome Vespa
+    lieux:
+      - {nom: Fontaine de Trevi, ville: Rome, pays: Italie, lat: 41.9009, lon: 12.4833, scene: "La coupe de cheveux de la princesse", acces: libre}
+      - {nom: Escalier de la Trinité-des-Monts, ville: Rome, pays: Italie, lat: 41.9060, lon: 12.4828, scene: "La glace sur les marches", acces: libre}
+      - {nom: Bouche de la Vérité, ville: Rome, pays: Italie, lat: 41.8881, lon: 12.4813, scene: "La main dans la bouche", acces: libre}
+    offres_fixes: []
+
+  - slug: star-wars
+    titre: Star Wars
+    titre_original: Star Wars
+    type: film
+    annees: "1977–2019"
+    pays: [Tunisie, Irlande, Jordanie]
+    pitch: De Tatooine en Tunisie à l'île d'Ahch-To en Irlande, la saga a tourné ses planètes dans des paysages bien réels.
+    wikidata: ""
+    recherche: Star Wars
+    lieux:
+      - {nom: Hôtel Sidi Driss, ville: Matmata, pays: Tunisie, lat: 33.5420, lon: 9.9670, scene: "La ferme des Lars sur Tatooine", acces: payant}
+      - {nom: Skellig Michael, ville: Comté de Kerry, pays: Irlande, lat: 51.7710, lon: -10.5390, scene: "Ahch-To, refuge de Luke", acces: restreint}
+      - {nom: Wadi Rum, ville: Aqaba, pays: Jordanie, lat: 29.5730, lon: 35.4210, scene: "Jedha et Pasaana", acces: payant}
+    offres_fixes: []
+
+  - slug: da-vinci-code
+    titre: Da Vinci Code
+    titre_original: The Da Vinci Code
+    type: livre
+    annees: "2003 (roman) · 2006 (film)"
+    pays: [France, Royaume-Uni]
+    pitch: Le roman de Dan Brown, puis le film, mènent du Louvre à la chapelle de Rosslyn en Écosse.
+    wikidata: ""
+    recherche: Da Vinci Code
+    lieux:
+      - {nom: Musée du Louvre, ville: Paris, pays: France, lat: 48.8606, lon: 2.3376, scene: "Le meurtre du conservateur et la pyramide", acces: payant}
+      - {nom: Chapelle de Rosslyn, ville: Roslin, pays: Royaume-Uni, lat: 55.8555, lon: -3.1600, scene: "Le dénouement de l'énigme", acces: payant}
+    offres_fixes: []
+
+  - slug: monte-cristo
+    titre: Le Comte de Monte-Cristo
+    titre_original: Le Comte de Monte-Cristo
+    type: livre
+    annees: "1844 (roman)"
+    pays: [France, Italie]
+    pitch: Le roman d'Alexandre Dumas commence à Marseille et emprisonne Edmond Dantès au château d'If.
+    wikidata: ""
+    recherche: Château d'If
+    lieux:
+      - {nom: "Château d'If", ville: Marseille, pays: France, lat: 43.2798, lon: 5.3253, scene: "La prison d'Edmond Dantès", acces: payant}
+      - {nom: Vieux-Port, ville: Marseille, pays: France, lat: 43.2951, lon: 5.3740, scene: "Le retour du Pharaon", acces: libre}
+      - {nom: Île de Montecristo, ville: Archipel toscan, pays: Italie, lat: 42.3330, lon: 10.3100, scene: "Le trésor de l'abbé Faria", acces: restreint}
+    offres_fixes: []
+
+  - slug: sherlock-holmes
+    titre: Sherlock Holmes
+    titre_original: Sherlock Holmes
+    type: livre
+    annees: "1887–1927 (romans) · 2010–2017 (série Sherlock)"
+    pays: [Royaume-Uni, Suisse]
+    pitch: Le Londres de Conan Doyle et de la série de la BBC, jusqu'aux chutes suisses du dernier combat contre Moriarty.
+    wikidata: ""
+    recherche: Sherlock Holmes Londres
+    lieux:
+      - {nom: Sherlock Holmes Museum, ville: Londres, pays: Royaume-Uni, lat: 51.5238, lon: -0.1585, scene: "221B Baker Street, adresse du détective", acces: payant}
+      - {nom: "Speedy's Café", ville: Londres, pays: Royaume-Uni, lat: 51.5254, lon: -0.1360, scene: "Façade du 221B dans la série Sherlock", acces: libre}
+      - {nom: Chutes du Reichenbach, ville: Meiringen, pays: Suisse, lat: 46.7160, lon: 8.1840, scene: "Le duel avec Moriarty", acces: payant}
+    offres_fixes: []

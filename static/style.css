@@ -1,0 +1,123 @@
+/*
+VOICE   chaleureux et cinéphile, mais précis comme un guide de voyage
+IDEA    le billet de cinéma qui sert aussi de carte d'embarquement : chaque œuvre est un ticket, chaque fiche un « départ »
+PICTURE la carte du monde, grande, où chaque lieu est une épingle rouge
+COLOUR  rouge velours de salle de cinéma en bandeau, papier blanc, encre presque noire ; la nuit, salle sombre et rouge vif
+TYPE    Big Shoulders Display (lettrage de marquise) pour les titres, Source Sans 3 pour le texte
+LAYOUT  bandeau rouge, carte pleine largeur, billets en grille ; la fiche ouvre une carte d'embarquement puis deux colonnes
+*/
+:root{
+  color-scheme:light dark;
+  --bg:light-dark(#ffffff,#120c0d);
+  --paper:light-dark(#f5f0ec,#1c1416);
+  --card:light-dark(#ffffff,#241a1d);
+  --ink:light-dark(#18110f,#f3ebe7);
+  --muted:light-dark(#6a5d58,#b5a59f);
+  --line:light-dark(#e2d8d2,#3a2c30);
+  --red:light-dark(#a3122c,#e0374f);
+  --red-deep:light-dark(#7d0c21,#8f1a2c);
+  --water:light-dark(#dde8ee,#0d181e);
+  --land:light-dark(#f6f1ec,#2a2124);
+  --landline:light-dark(#cbbdb4,#4a3a3f);
+  --on-red:#fff;
+}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+h1,h2,h3{font-family:"Big Shoulders Display","Arial Narrow",sans-serif;font-weight:800;line-height:1.05;text-wrap:balance;margin:0}
+.band{padding:clamp(24px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+
+/* Bandeau */
+.top{background:var(--red);color:var(--on-red);padding-block:22px 18px}
+.top .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;align-items:end;justify-content:space-between}
+.brand{display:flex;flex-direction:column;gap:4px;text-decoration:none}
+.brand h1{font-size:clamp(34px,5vw,50px);letter-spacing:.01em}
+.brand p{margin:0;font-size:16px;opacity:.9;max-width:52ch}
+.stats{display:flex;gap:22px;font-size:15px}
+.stats b{display:block;font-family:"Big Shoulders Display",sans-serif;font-size:32px;line-height:1}
+
+/* Carte */
+.mapwrap{position:relative;border-bottom:1px solid var(--line)}
+#carte{height:clamp(320px,52vh,560px);background:var(--water)}
+.leaflet-container{background:var(--water);font:14px/1.4 "Source Sans 3",system-ui,sans-serif}
+path.land{fill:var(--land);stroke:var(--landline);stroke-width:.6}
+path.pin{fill:var(--red);stroke:var(--card);stroke-width:2}
+path.pin.dim{fill-opacity:.25;stroke-opacity:.4}
+.leaflet-popup-content-wrapper,.leaflet-popup-tip{background:var(--card);color:var(--ink)}
+.leaflet-popup-content{margin:12px 14px}
+.pop b{display:block;font-size:15px}
+.pop small{color:var(--muted)}
+.pop a{color:var(--red);font-weight:600}
+.leaflet-bar a{background:var(--card);color:var(--ink);border-color:var(--line)}
+.maplegend{position:absolute;left:12px;bottom:12px;z-index:500;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:6px 10px;font-size:13px;color:var(--muted)}
+
+/* Barre de recherche */
+.tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:18px}
+.tools input{flex:1 1 260px;font:inherit;font-size:16px;padding:11px 14px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);min-height:44px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font:inherit;font-size:15px;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.note{font-size:13px;color:var(--muted);margin:0 0 18px}
+
+/* Billets */
+.cat{background:var(--paper)}
+.cat h2{font-size:clamp(30px,4vw,42px);margin-bottom:16px}
+.tickets{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:18px}
+.ticket{position:relative;display:grid;grid-template-columns:minmax(0,1fr) 92px;text-decoration:none;background:var(--card);border-radius:12px;box-shadow:0 1px 0 var(--line),0 6px 18px -12px rgba(0,0,0,.35);transition:transform .15s}
+.ticket:hover{transform:translateY(-2px)}
+.ticket .main{padding:16px 18px}
+.ticket h3{font-size:25px;margin-bottom:6px}
+.ticket p{margin:0 0 10px;font-size:15px;color:var(--muted)}
+.ticket .villes{font-size:14px;color:var(--ink)}
+.stub{position:relative;border-left:2px dashed var(--line);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;text-align:center;padding:10px 6px;color:var(--red)}
+.stub::before,.stub::after{content:"";position:absolute;left:-11px;width:20px;height:20px;border-radius:50%;background:var(--paper)}
+.stub::before{top:-10px}.stub::after{bottom:-10px}
+.stub b{font-family:"Big Shoulders Display",sans-serif;font-size:30px;line-height:1}
+.stub span{font-size:13px;color:var(--muted)}
+.stub em{font-style:normal;font-size:13px;font-weight:600}
+.vide{padding:24px;text-align:center;color:var(--muted)}
+
+/* Fiche */
+.fiche[hidden],.cat[hidden]{display:none}
+.retour{display:inline-flex;align-items:center;min-height:44px;font-weight:600;color:var(--red);text-decoration:none}
+.pass{display:grid;grid-template-columns:minmax(0,1.3fr) auto minmax(0,1fr);gap:18px;align-items:center;background:var(--card);border-radius:14px;padding:22px 24px;border:1px solid var(--line);margin:8px 0 26px}
+.pass small{display:block;color:var(--muted);font-size:13px}
+.pass h2{font-size:clamp(32px,4.5vw,48px)}
+.pass .orig{color:var(--muted);font-size:15px}
+.pass .fleche{font-family:"Big Shoulders Display",sans-serif;font-size:40px;color:var(--red)}
+.pass .dest{font-size:18px;font-weight:600}
+.pitch{font-size:17px;max-width:70ch;margin:0 0 26px}
+.cols{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:28px;align-items:start}
+.cols h3{font-size:28px;margin-bottom:12px}
+.lieux{list-style:none;margin:0;padding:0;counter-reset:l}
+.lieux li{counter-increment:l;display:grid;grid-template-columns:36px minmax(0,1fr);gap:4px 12px;padding:14px 0;border-top:1px solid var(--line)}
+.lieux li::before{content:counter(l);grid-row:span 3;width:32px;height:32px;border-radius:50%;background:var(--red);color:var(--on-red);display:grid;place-items:center;font-weight:700}
+.lieux .nom{font-weight:700;font-size:17px}
+.lieux .meta{font-size:14px;color:var(--muted)}
+.lieux .act{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14px}
+.lieux .act a,.lieux .act button{color:var(--red);font:inherit;font-size:14px;font-weight:600;background:none;border:0;padding:0;cursor:pointer;text-decoration:underline;min-height:32px}
+.badge{display:inline-block;font-size:12.5px;padding:1px 8px;border-radius:999px;border:1px solid var(--line);color:var(--muted);margin-left:6px;white-space:nowrap}
+.aller{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px}
+.offre{display:block;padding:12px 0;border-top:1px solid var(--line);text-decoration:none}
+.offre b{display:block}
+.offre span{font-size:14px;color:var(--muted)}
+.btn{display:flex;align-items:center;justify-content:center;min-height:44px;margin-top:10px;border-radius:10px;background:var(--red);color:var(--on-red);font-weight:700;text-decoration:none}
+.btn.alt{background:none;color:var(--red);border:1.5px solid var(--red)}
+.aller .petit{font-size:13px;color:var(--muted);margin:12px 0 0}
+
+footer{border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
+footer .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px}
+footer p{margin:0}
+.liens{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:6px}
+
+@media(max-width:760px){
+  .pass{grid-template-columns:1fr}.pass .fleche{transform:rotate(90deg);justify-self:start}
+  .cols{grid-template-columns:1fr}
+  .stats b{font-size:26px}
+}
+@media(prefers-reduced-motion:reduce){.ticket{transition:none}.ticket:hover{transform:none}}

@@ -1,0 +1,21 @@
+# Réglages du site. Les identifiants d'affiliation et les clés d'API ne vont JAMAIS ici :
+# ils sont lus dans les variables d'environnement (secrets GitHub), voir README.
+nom_site: CinéVoyage
+slogan: Les lieux des films, séries et romans cultes, et les voyages pour s'y rendre
+url_site: https://stefanelagiirafe.github.io/cinevoyage
+langue: fr
+
+# Fond de carte détaillé (OpenStreetMap) sur le vrai site. L'aperçu sur claude.ai ne peut pas
+# charger d'images externes : il utilise seulement le fond vectoriel static/land.json.
+tuiles_osm: true
+
+# Liens de recherche utilisés tant que les API partenaires ne sont pas branchées.
+# {q} = mots-clés de l'œuvre. Les paramètres d'affiliation sont ajoutés si les variables
+# GYG_PARTNER_ID / VIATOR_PID sont définies (format exact à confirmer à l'inscription).
+recherche_offres:
+  - fournisseur: GetYourGuide
+    url: "https://www.getyourguide.fr/s/?q={q}"
+    param_affiliation: {env: GYG_PARTNER_ID, nom: partner_id}
+  - fournisseur: Viator
+    url: "https://www.viator.com/fr-FR/searchResults/all?text={q}"
+    param_affiliation: {env: VIATOR_PID, nom: pid}

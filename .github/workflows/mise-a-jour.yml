@@ -1,0 +1,67 @@
+# Mise à jour automatique : chaque lundi à 5 h (UTC), et à chaque modification poussée.
+# Récupère Wikidata et les offres partenaires, reconstruit le site, le publie sur GitHub Pages.
+name: Mise à jour du site
+
+on:
+  schedule:
+    - cron: "17 5 * * 1"
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  construire:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+
+      - name: Données Wikidata
+        run: python scripts/fetch_wikidata.py
+        continue-on-error: true   # si Wikidata est indisponible, on garde les données précédentes
+
+      - name: Offres partenaires
+        run: python scripts/fetch_offers.py
+        env:
+          VIATOR_API_KEY: ${{ secrets.VIATOR_API_KEY }}
+          GYG_API_KEY: ${{ secrets.GYG_API_KEY }}
+
+      - name: Enregistrer les données mises à jour
+        run: |
+          git config user.name "cinevoyage-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add data/
+          git diff --cached --quiet || git commit -m "Données : mise à jour automatique"
+          git push || true
+
+      - name: Construire le site
+        run: python scripts/build.py
+        env:
+          GYG_PARTNER_ID: ${{ secrets.GYG_PARTNER_ID }}
+          VIATOR_PID: ${{ secrets.VIATOR_PID }}
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+
+  publier:
+    needs: construire
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploiement.outputs.page_url }}
+    steps:
+      - id: deploiement
+        uses: actions/deploy-pages@v4

@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block entete %}<link rel="canonical" href="{{ site.url_site }}/">{% endblock %}
+{% block contenu %}
+<section id="catalogue" class="cat band">
+  <div class="wrap">
+    <h2>Choisissez une œuvre, partez sur ses lieux</h2>
+    <div class="tools">
+      <input id="q" type="search" placeholder="Titre, ville ou pays : Harry Potter, Rome, Écosse…" aria-label="Rechercher une œuvre, une ville ou un pays">
+      <div class="chips" role="group" aria-label="Filtrer par type">
+        <button class="chip" data-type="tout" aria-pressed="true">Tout</button>
+        <button class="chip" data-type="film" aria-pressed="false">Films</button>
+        <button class="chip" data-type="serie" aria-pressed="false">Séries</button>
+        <button class="chip" data-type="livre" aria-pressed="false">Livres</button>
+      </div>
+    </div>
+    <p class="note"><span id="compte">{{ oeuvres|length }} œuvres</span>{% if apercu %} · Prototype : lieux et coordonnées de démonstration, à vérifier avant la mise en ligne.{% endif %}</p>
+    <div id="tickets" class="tickets"></div>
+  </div>
+</section>
+<section id="fiche" class="fiche band" hidden>
+  <div class="wrap">
+    <a class="retour" href="#">← Toutes les œuvres</a>
+    <div id="fiche-contenu"></div>
+  </div>
+</section>
+{% endblock %}
+{% block donnees %}<script>window.CV={mode:'index',racine:'{{ racine }}',nom:{{ site.nom_site|tojson }},tuiles:{{ 'true' if tuiles else 'false' }},oeuvres:{{ donnees|safe }}};</script>{% endblock %}

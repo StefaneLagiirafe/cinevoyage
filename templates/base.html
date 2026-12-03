@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block titre %}{{ site.nom_site }}{% endblock %}</title>
+<meta name="description" content="{% block description %}{{ site.slogan }}{% endblock %}">
+{% block entete %}{% endblock %}
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@800&family=Source+Sans+3:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="{{ racine }}assets/leaflet.css">
+<link rel="stylesheet" href="{{ racine }}assets/style.css">
+</head>
+<body>
+<header class="top band">
+  <div class="wrap">
+    <a class="brand" href="{{ racine }}{% if racine %}index.html{% else %}#{% endif %}">
+      <h1>{{ site.nom_site }}</h1>
+      <p>{{ site.slogan }}</p>
+    </a>
+    <div class="stats" aria-label="Chiffres du catalogue">
+      <div><b>{{ oeuvres|length }}</b>œuvres</div>
+      <div><b>{{ nb_lieux }}</b>lieux</div>
+      <div><b>{{ nb_pays }}</b>pays</div>
+    </div>
+  </div>
+</header>
+
+<div class="mapwrap">
+  <div id="carte" role="region" aria-label="Carte des lieux"></div>
+  {% if not tuiles %}<div class="maplegend">Fond de carte simplifié dans cet aperçu</div>{% endif %}
+</div>
+
+<main>{% block contenu %}{% endblock %}</main>
+
+<footer class="band">
+  <div class="wrap">
+    <div>
+      <p><b>{{ site.nom_site }}</b> · prototype mis à jour le {{ maj }}.</p>
+      <p>Lieux : catalogue éditorial complété par <a href="https://www.wikidata.org/">Wikidata</a> (CC0). Cartographie : Leaflet{% if tuiles %}, © OpenStreetMap{% else %}, Natural Earth{% endif %}.</p>
+    </div>
+    <div>
+      <p>Certains liens « Y aller » sont des liens partenaires : le site peut percevoir une commission, sans surcoût pour vous.</p>
+      <p>Aucune image de film n'est reproduite. Les titres sont cités à titre d'information ; aucun lien avec les ayants droit.</p>
+    </div>
+    {% if not apercu %}
+    <nav aria-label="Toutes les œuvres">
+      <p><b>Toutes les fiches</b></p>
+      <div class="liens">{% for o in oeuvres %}<a href="{{ racine }}oeuvres/{{ o.slug }}/">{{ o.titre }}</a>{% endfor %}</div>
+    </nav>
+    {% endif %}
+  </div>
+</footer>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.js"></script>
+{% block donnees %}{% endblock %}
+<script src="{{ racine }}assets/app.js"></script>
+</body>
+</html>
