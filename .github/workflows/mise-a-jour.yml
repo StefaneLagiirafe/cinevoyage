@@ -28,17 +28,22 @@ jobs:
           python-version: "3.12"
       - run: pip install -r requirements.txt
 
+      # Wikidata et les offres ne sont interrogés que le lundi ou à la demande (bouton « Run workflow ») :
+      # une modification du code reconstruit seulement le site, sans solliciter les services extérieurs.
       - name: Données Wikidata
+        if: github.event_name != 'push'
         run: python scripts/fetch_wikidata.py
         continue-on-error: true   # si Wikidata est indisponible, on garde les données précédentes
 
       - name: Offres partenaires
+        if: github.event_name != 'push'
         run: python scripts/fetch_offers.py
         env:
           VIATOR_API_KEY: ${{ secrets.VIATOR_API_KEY }}
           GYG_API_KEY: ${{ secrets.GYG_API_KEY }}
 
       - name: Enregistrer les données mises à jour
+        if: github.event_name != 'push'
         run: |
           git config user.name "cinevoyage-bot"
           git config user.email "actions@users.noreply.github.com"
