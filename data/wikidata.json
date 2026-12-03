@@ -9,12 +9,20 @@
   "a_verifier": true,
   "lieux": [
    {
-    "qid": "Q2704516",
-    "nom": "Mount Owen",
-    "lat": -41.552,
-    "lon": 172.541,
+    "qid": "Q31683747",
+    "nom": "Mount Sunday",
+    "lat": -43.548,
+    "lon": 170.893,
     "propriete": "tournage",
-    "image": null
+    "image": "http://commons.wikimedia.org/wiki/Special:FilePath/EMC%20Walk%20Mt%20Sunday%20-%20Lord%20of%20Rings%20Location.jpg?width=640",
+    "apparitions": [
+     {
+      "qid": "Q164963",
+      "titre": "Le Seigneur des anneaux : Les Deux Tours",
+      "saison": null,
+      "episode": null
+     }
+    ]
    },
    {
     "qid": "Q18924400",
@@ -22,15 +30,31 @@
     "lat": -37.8575,
     "lon": 175.67972,
     "propriete": "tournage",
-    "image": "http://commons.wikimedia.org/wiki/Special:FilePath/Hobbit%20holes%20reflected%20in%20water.jpg?width=640"
+    "image": "http://commons.wikimedia.org/wiki/Special:FilePath/Hobbit%20holes%20reflected%20in%20water.jpg?width=640",
+    "apparitions": [
+     {
+      "qid": "Q127367",
+      "titre": "Le Seigneur des anneaux : La Communauté de l'anneau",
+      "saison": null,
+      "episode": null
+     }
+    ]
    },
    {
-    "qid": "Q31683747",
-    "nom": "Mount Sunday",
-    "lat": -43.548,
-    "lon": 170.893,
+    "qid": "Q2704516",
+    "nom": "Mount Owen",
+    "lat": -41.552,
+    "lon": 172.541,
     "propriete": "tournage",
-    "image": "http://commons.wikimedia.org/wiki/Special:FilePath/EMC%20Walk%20Mt%20Sunday%20-%20Lord%20of%20Rings%20Location.jpg?width=640"
+    "image": null,
+    "apparitions": [
+     {
+      "qid": "Q127367",
+      "titre": "Le Seigneur des anneaux : La Communauté de l'anneau",
+      "saison": null,
+      "episode": null
+     }
+    ]
    }
   ]
  },
@@ -351,7 +375,15 @@
     "lat": 45.96506,
     "lon": 9.20247,
     "propriete": "tournage",
-    "image": "http://commons.wikimedia.org/wiki/Special:FilePath/Tremezzina%20-%20Villa%20del%20Balbianello%20-%202024-09-08%2016-26-39%20007.jpg?width=640"
+    "image": "http://commons.wikimedia.org/wiki/Special:FilePath/Tremezzina%20-%20Villa%20del%20Balbianello%20-%202024-09-08%2016-26-39%20007.jpg?width=640",
+    "apparitions": [
+     {
+      "qid": "Q1192034",
+      "titre": "Star Wars, épisode II : L'Attaque des clones",
+      "saison": null,
+      "episode": null
+     }
+    ]
    }
   ]
  },
@@ -370,20 +402,36 @@
   "a_verifier": true,
   "lieux": [
    {
-    "qid": "Q1992196",
-    "nom": "221B Baker Street",
-    "lat": 51.52333,
-    "lon": -0.15833,
-    "propriete": "action",
-    "image": "http://commons.wikimedia.org/wiki/Special:FilePath/221B%20Baker%20Street%2C%20London%20-%20Sherlock%20Holmes%20Museum.jpg?width=640"
-   },
-   {
     "qid": "Q2298322",
     "nom": "Weald",
     "lat": 51.0,
     "lon": 0.4,
     "propriete": "action",
-    "image": "http://commons.wikimedia.org/wiki/Special:FilePath/Surrey%20south%20downs.jpg?width=640"
+    "image": "http://commons.wikimedia.org/wiki/Special:FilePath/Surrey%20south%20downs.jpg?width=640",
+    "apparitions": [
+     {
+      "qid": "Q2092914",
+      "titre": "Peter le Noir",
+      "saison": null,
+      "episode": null
+     }
+    ]
+   },
+   {
+    "qid": "Q1992196",
+    "nom": "221B Baker Street",
+    "lat": 51.52333,
+    "lon": -0.15833,
+    "propriete": "action",
+    "image": "http://commons.wikimedia.org/wiki/Special:FilePath/221B%20Baker%20Street%20from%20inside.jpg?width=640",
+    "apparitions": [
+     {
+      "qid": "Q2089920",
+      "titre": "L'Entrepreneur de Norwood",
+      "saison": null,
+      "episode": null
+     }
+    ]
    }
   ]
  }
