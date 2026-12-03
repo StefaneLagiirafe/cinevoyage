@@ -5,6 +5,12 @@
   const $ = s => document.querySelector(s);
   const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const pluriel = (n, s, p) => `${n} ${n > 1 ? p : s}`;
+  // « Dans : Saison 1, épisode 1 · … et 4 autres » : les trois premiers, le reste à déplier.
+  const apparitions = liste => {
+    if (!liste || !liste.length) return '';
+    const debut = liste.slice(0, 3).map(esc).join(' · '), reste = liste.slice(3);
+    return `<div class="apps"><span class="dans">Dans :</span> ${debut}${reste.length ? ` <details><summary>et ${pluriel(reste.length, 'autre', 'autres')}</summary>${reste.map(esc).join(' · ')}</details>` : ''}</div>`;
+  };
 
   // ---------- Carte ----------
   const carte = L.map('carte', {zoomControl: true, worldCopyJump: true, minZoom: 2, scrollWheelZoom: false})
@@ -100,7 +106,8 @@
         <div class="cols">
           <section><h3>Les lieux</h3><ol class="lieux">${o.lieux.map((l, i) => `
             <li><div class="nom">${esc(l.nom)}${l.acces_libelle ? `<span class="badge">${esc(l.acces_libelle)}</span>` : ''}</div>
-              <div class="meta">${esc([l.ville, l.pays].filter(Boolean).join(', '))} · ${esc(l.scene)}</div>
+              <div class="meta">${esc([l.ville, l.pays].filter(Boolean).join(', ') || 'Wikidata')} · ${esc(l.scene)}</div>
+              ${apparitions(l.apparitions)}
               <div class="act"><button type="button" data-voir="${i}">Voir sur la carte</button>
                 <a href="${esc(l.osm)}" target="_blank" rel="noopener">Ouvrir dans OpenStreetMap</a></div></li>`).join('')}
           </ol></section>

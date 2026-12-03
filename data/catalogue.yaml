@@ -6,7 +6,8 @@
 # Champs d'une œuvre :
 #   slug, titre, titre_original, type (film | serie | livre), annees, pays, pitch,
 #   wikidata (QID, laisser vide : le script le cherche), recherche (mots-clés pour les offres),
-#   lieux: [nom, ville, pays, lat, lon, scene, acces (libre | payant | exterieur | restreint)],
+#   lieux: [nom, ville, pays, lat, lon, scene, episode (film d'une saga, saison/épisode, chapitre),
+#           acces (libre | payant | exterieur | restreint)],
 #   offres_fixes: [titre, url, fournisseur, genre (visite | studio | circuit | parcours)]
 
 oeuvres:
@@ -20,11 +21,11 @@ oeuvres:
     wikidata: ""
     recherche: Harry Potter
     lieux:
-      - {nom: "Gare de King's Cross", ville: Londres, pays: Royaume-Uni, lat: 51.5320, lon: -0.1240, scene: "Départ du Poudlard Express, quai 9¾", acces: libre}
-      - {nom: Leadenhall Market, ville: Londres, pays: Royaume-Uni, lat: 51.5128, lon: -0.0835, scene: "Abords du Chemin de Traverse et du Chaudron Baveur", acces: libre}
-      - {nom: Christ Church, ville: Oxford, pays: Royaume-Uni, lat: 51.7500, lon: -1.2559, scene: "Escalier de Poudlard, modèle de la Grande Salle", acces: payant}
-      - {nom: "Château d'Alnwick", ville: Alnwick, pays: Royaume-Uni, lat: 55.4155, lon: -1.7059, scene: "Première leçon de vol sur balai", acces: payant}
-      - {nom: Viaduc de Glenfinnan, ville: Glenfinnan, pays: Royaume-Uni, lat: 56.8762, lon: -5.4319, scene: "Le Poudlard Express traverse les Highlands", acces: libre}
+      - {nom: "Gare de King's Cross", ville: Londres, pays: Royaume-Uni, lat: 51.5320, lon: -0.1240, scene: "Départ du Poudlard Express, quai 9¾", episode: "Harry Potter à l'école des sorciers", acces: libre}
+      - {nom: Leadenhall Market, ville: Londres, pays: Royaume-Uni, lat: 51.5128, lon: -0.0835, scene: "Abords du Chemin de Traverse et du Chaudron Baveur", episode: "Harry Potter à l'école des sorciers", acces: libre}
+      - {nom: Christ Church, ville: Oxford, pays: Royaume-Uni, lat: 51.7500, lon: -1.2559, scene: "L'escalier où McGonagall accueille les nouveaux élèves", episode: "Harry Potter à l'école des sorciers", acces: payant}
+      - {nom: "Château d'Alnwick", ville: Alnwick, pays: Royaume-Uni, lat: 55.4155, lon: -1.7059, scene: "Première leçon de vol sur balai", episode: "Harry Potter à l'école des sorciers", acces: payant}
+      - {nom: Viaduc de Glenfinnan, ville: Glenfinnan, pays: Royaume-Uni, lat: 56.8762, lon: -5.4319, scene: "La Ford Anglia volante poursuit le Poudlard Express", episode: "Harry Potter et la Chambre des secrets", acces: libre}
       - {nom: Warner Bros. Studio Tour London, ville: Leavesden, pays: Royaume-Uni, lat: 51.6903, lon: -0.4180, scene: "Décors originaux des films", acces: payant}
     offres_fixes:
       - {titre: "Warner Bros. Studio Tour London – The Making of Harry Potter", url: "https://www.wbstudiotour.co.uk/", fournisseur: Billetterie officielle, genre: studio}
@@ -39,10 +40,10 @@ oeuvres:
     wikidata: ""
     recherche: Seigneur des anneaux Hobbiton
     lieux:
-      - {nom: Hobbiton Movie Set, ville: Matamata, pays: Nouvelle-Zélande, lat: -37.8721, lon: 175.6829, scene: "La Comté et ses trous de hobbit", acces: payant}
-      - {nom: Mont Ngauruhoe, ville: Parc national de Tongariro, pays: Nouvelle-Zélande, lat: -39.1569, lon: 175.6322, scene: "La Montagne du Destin", acces: libre}
-      - {nom: Mount Sunday, ville: Canterbury, pays: Nouvelle-Zélande, lat: -43.5900, lon: 171.0200, scene: "Edoras, capitale du Rohan", acces: libre}
-      - {nom: Mont Victoria, ville: Wellington, pays: Nouvelle-Zélande, lat: -41.2960, lon: 174.7940, scene: "Les hobbits se cachent des Cavaliers noirs", acces: libre}
+      - {nom: Hobbiton Movie Set, ville: Matamata, pays: Nouvelle-Zélande, lat: -37.8721, lon: 175.6829, scene: "La Comté et ses trous de hobbit", episode: "La Communauté de l'anneau", acces: payant}
+      - {nom: Mont Ngauruhoe, ville: Parc national de Tongariro, pays: Nouvelle-Zélande, lat: -39.1569, lon: 175.6322, scene: "La Montagne du Destin", episode: "Le Retour du roi", acces: libre}
+      - {nom: Mount Sunday, ville: Canterbury, pays: Nouvelle-Zélande, lat: -43.5900, lon: 171.0200, scene: "Edoras, capitale du Rohan", episode: "Les Deux Tours", acces: libre}
+      - {nom: Mont Victoria, ville: Wellington, pays: Nouvelle-Zélande, lat: -41.2960, lon: 174.7940, scene: "Les hobbits se cachent des Cavaliers noirs", episode: "La Communauté de l'anneau", acces: libre}
     offres_fixes:
       - {titre: "Hobbiton Movie Set Tours", url: "https://www.hobbitontours.com/", fournisseur: Billetterie officielle, genre: studio}
 
@@ -56,11 +57,11 @@ oeuvres:
     wikidata: ""
     recherche: Game of Thrones
     lieux:
-      - {nom: Remparts de Dubrovnik, ville: Dubrovnik, pays: Croatie, lat: 42.6407, lon: 18.1080, scene: "Port-Réal", acces: payant}
-      - {nom: Dark Hedges, ville: Ballymoney, pays: Royaume-Uni, lat: 55.1347, lon: -6.3809, scene: "La Route royale", acces: libre}
-      - {nom: Castle Ward, ville: Strangford, pays: Royaume-Uni, lat: 54.3681, lon: -5.5843, scene: "Winterfell, saison 1", acces: payant}
-      - {nom: Ballintoy Harbour, ville: Ballintoy, pays: Royaume-Uni, lat: 55.2440, lon: -6.3690, scene: "Les Îles de Fer", acces: libre}
-      - {nom: Mdina, ville: Mdina, pays: Malte, lat: 35.8860, lon: 14.4030, scene: "Port-Réal, saison 1", acces: libre}
+      - {nom: Remparts de Dubrovnik, ville: Dubrovnik, pays: Croatie, lat: 42.6407, lon: 18.1080, scene: "Port-Réal", episode: "À partir de la saison 2", acces: payant}
+      - {nom: Dark Hedges, ville: Ballymoney, pays: Royaume-Uni, lat: 55.1347, lon: -6.3809, scene: "La Route royale", episode: "Saison 2, épisode 1", acces: libre}
+      - {nom: Castle Ward, ville: Strangford, pays: Royaume-Uni, lat: 54.3681, lon: -5.5843, scene: "Winterfell", episode: "Saison 1", acces: payant}
+      - {nom: Ballintoy Harbour, ville: Ballintoy, pays: Royaume-Uni, lat: 55.2440, lon: -6.3690, scene: "Le port de Pyk, aux Îles de Fer", episode: "Saison 2", acces: libre}
+      - {nom: Mdina, ville: Mdina, pays: Malte, lat: 35.8860, lon: 14.4030, scene: "Port-Réal", episode: "Saison 1", acces: libre}
     offres_fixes: []
 
   - slug: amelie-poulain
@@ -149,9 +150,9 @@ oeuvres:
     wikidata: ""
     recherche: Star Wars
     lieux:
-      - {nom: Hôtel Sidi Driss, ville: Matmata, pays: Tunisie, lat: 33.5420, lon: 9.9670, scene: "La ferme des Lars sur Tatooine", acces: payant}
-      - {nom: Skellig Michael, ville: Comté de Kerry, pays: Irlande, lat: 51.7710, lon: -10.5390, scene: "Ahch-To, refuge de Luke", acces: restreint}
-      - {nom: Wadi Rum, ville: Aqaba, pays: Jordanie, lat: 29.5730, lon: 35.4210, scene: "Jedha et Pasaana", acces: payant}
+      - {nom: Hôtel Sidi Driss, ville: Matmata, pays: Tunisie, lat: 33.5420, lon: 9.9670, scene: "La ferme des Lars sur Tatooine", episode: "Un nouvel espoir (1977)", acces: payant}
+      - {nom: Skellig Michael, ville: Comté de Kerry, pays: Irlande, lat: 51.7710, lon: -10.5390, scene: "Ahch-To, refuge de Luke", episode: "Le Réveil de la Force · Les Derniers Jedi", acces: restreint}
+      - {nom: Wadi Rum, ville: Aqaba, pays: Jordanie, lat: 29.5730, lon: 35.4210, scene: "Jedha et Pasaana", episode: "Rogue One · L'Ascension de Skywalker", acces: payant}
     offres_fixes: []
 
   - slug: da-vinci-code
@@ -194,6 +195,6 @@ oeuvres:
     recherche: Sherlock Holmes Londres
     lieux:
       - {nom: Sherlock Holmes Museum, ville: Londres, pays: Royaume-Uni, lat: 51.5238, lon: -0.1585, scene: "221B Baker Street, adresse du détective", acces: payant}
-      - {nom: "Speedy's Café", ville: Londres, pays: Royaume-Uni, lat: 51.5254, lon: -0.1360, scene: "Façade du 221B dans la série Sherlock", acces: libre}
-      - {nom: Chutes du Reichenbach, ville: Meiringen, pays: Suisse, lat: 46.7160, lon: 8.1840, scene: "Le duel avec Moriarty", acces: payant}
+      - {nom: "Speedy's Café", ville: Londres, pays: Royaume-Uni, lat: 51.5254, lon: -0.1360, scene: "Façade du 221B dans la série Sherlock", episode: "Série Sherlock (BBC)", acces: libre}
+      - {nom: Chutes du Reichenbach, ville: Meiringen, pays: Suisse, lat: 46.7160, lon: 8.1840, scene: "Le duel avec Moriarty", episode: "« Le Dernier Problème », nouvelle de 1893", acces: payant}
     offres_fixes: []

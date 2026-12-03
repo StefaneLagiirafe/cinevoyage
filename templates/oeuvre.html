@@ -23,7 +23,8 @@
     <div class="cols">
       <section><h3>Les lieux</h3><ol class="lieux">
         {% for l in o.lieux %}<li><div class="nom">{{ l.nom }}{% if l.acces_libelle %}<span class="badge">{{ l.acces_libelle }}</span>{% endif %}</div>
-          <div class="meta">{{ [l.ville, l.pays]|select|join(', ') }} · {{ l.scene }}</div>
+          <div class="meta">{{ [l.ville, l.pays]|select|join(', ') or 'Wikidata' }} · {{ l.scene }}</div>
+          {% if l.apparitions %}<div class="apps"><span class="dans">Dans :</span> {{ l.apparitions[:3]|join(' · ') }}{% if l.apparitions|length > 3 %} <details><summary>et {{ l.apparitions|length - 3 }} autre{{ 's' if l.apparitions|length > 4 }}</summary>{{ l.apparitions[3:]|join(' · ') }}</details>{% endif %}</div>{% endif %}
           <div class="act"><button type="button" data-voir="{{ loop.index0 }}">Voir sur la carte</button>
             <a href="{{ l.osm }}" target="_blank" rel="noopener">Ouvrir dans OpenStreetMap</a></div></li>{% endfor %}
       </ol></section>

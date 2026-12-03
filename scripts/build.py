@@ -55,6 +55,16 @@ def lien_recherche(modele: dict, mots: str) -> str:
     return url
 
 
+def libelle_apparition(a: dict, type_oeuvre: str) -> str:
+    """« Saison 2, épisode 1 · Le Nord se souvient » pour un épisode, le titre pour un film."""
+    titre = a.get("titre", "")
+    if a.get("saison") and a.get("episode"):
+        return f"Saison {a['saison']}, épisode {a['episode']}" + (f" · {titre}" if titre else "")
+    if a.get("episode") and type_oeuvre == "serie":
+        return f"Épisode {a['episode']}" + (f" · {titre}" if titre else "")
+    return titre
+
+
 def assembler(config: dict) -> list[dict]:
     catalogue = yaml.safe_load((RACINE / "data/catalogue.yaml").read_text(encoding="utf-8"))
     wikidata = lire_json(RACINE / "data/wikidata.json")
@@ -62,17 +72,25 @@ def assembler(config: dict) -> list[dict]:
 
     oeuvres = []
     for o in catalogue["oeuvres"]:
-        lieux = [dict(l, source="catalogue") for l in o.get("lieux", [])]
-        # Ajoute les lieux Wikidata absents du catalogue (à plus de 300 m d'un lieu connu).
+        lieux = [dict(l, source="catalogue", apparitions=[]) for l in o.get("lieux", [])]
+        # Ajoute les lieux Wikidata absents du catalogue (à plus de 300 m d'un lieu connu) ;
+        # pour un lieu déjà connu, récupère seulement ses films ou épisodes.
         wd = wikidata.get(o["slug"], {})
         for l in wd.get("lieux", []):
-            if all(distance_m(l, x) > 300 for x in lieux):
+            apps = [x for x in (libelle_apparition(a, o["type"]) for a in l.get("apparitions", [])) if x]
+            proche = next((x for x in lieux if x["source"] == "catalogue" and distance_m(l, x) <= 300), None)
+            if proche:
+                proche["apparitions"] += [a for a in apps if a not in proche["apparitions"]]
+            elif all(distance_m(l, x) > 300 for x in lieux):
                 lieux.append({
                     "nom": l["nom"], "ville": "", "pays": "", "lat": l["lat"], "lon": l["lon"],
                     "scene": "Lieu de tournage" if l["propriete"] == "tournage" else "Lieu de l'action",
-                    "acces": "", "image": l.get("image"), "source": "wikidata",
+                    "acces": "", "image": l.get("image"), "source": "wikidata", "apparitions": apps,
                 })
         for l in lieux:
+            # Le champ « episode » du catalogue (saisi à la main) passe en premier.
+            if l.get("episode"):
+                l["apparitions"] = [l["episode"]] + [a for a in l["apparitions"] if a != l["episode"]]
             l["acces_libelle"] = ACCES.get(l.get("acces", ""), "")
             l["osm"] = (f"https://www.openstreetmap.org/?mlat={l['lat']}&mlon={l['lon']}"
                         f"#map=16/{l['lat']}/{l['lon']}")
@@ -132,6 +150,8 @@ def main() -> None:
             encoding="utf-8")
         (sortie / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {base}/sitemap.xml\n")
 
+    nb_app = sum(1 for o in oeuvres for l in o["lieux"] if l["apparitions"])
+    print(f"{nb_app} lieux rattachés à un film, un épisode ou une scène datée.")
     print(f"Site construit dans {sortie.name}/ : {len(oeuvres)} œuvres, {contexte['nb_lieux']} lieux.")
 
 

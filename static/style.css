@@ -96,7 +96,12 @@ path.pin.dim{fill-opacity:.25;stroke-opacity:.4}
 .cols h3{font-size:28px;margin-bottom:12px}
 .lieux{list-style:none;margin:0;padding:0;counter-reset:l}
 .lieux li{counter-increment:l;display:grid;grid-template-columns:36px minmax(0,1fr);gap:4px 12px;padding:14px 0;border-top:1px solid var(--line)}
-.lieux li::before{content:counter(l);grid-row:span 3;width:32px;height:32px;border-radius:50%;background:var(--red);color:var(--on-red);display:grid;place-items:center;font-weight:700}
+.lieux .apps{font-size:14px}
+.lieux .dans{color:var(--muted)}
+.lieux details{display:inline}
+.lieux summary{display:inline;cursor:pointer;color:var(--red);font-weight:600;list-style:none}
+.lieux summary::-webkit-details-marker{display:none}
+.lieux li::before{content:counter(l);grid-row:span 4;width:32px;height:32px;border-radius:50%;background:var(--red);color:var(--on-red);display:grid;place-items:center;font-weight:700}
 .lieux .nom{font-weight:700;font-size:17px}
 .lieux .meta{font-size:14px;color:var(--muted)}
 .lieux .act{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14px}

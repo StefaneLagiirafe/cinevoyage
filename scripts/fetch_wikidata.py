@@ -64,7 +64,7 @@ def chercher_qid(oeuvre: dict) -> str | None:
 
 
 REQUETE = """
-SELECT ?oeuvre ?prop ?lieu ?lieuLabel ?coord ?image WHERE {
+SELECT ?oeuvre ?prop ?lieu ?lieuLabel ?coord ?image ?partie ?partieLabel ?numSaison ?numEp WHERE {
   VALUES ?oeuvre { %s }
   VALUES ?prop { wdt:P915 wdt:P840 }
   # L'œuvre elle-même, ou chaque film / épisode d'une saga (P179 « fait partie de la série »).
@@ -75,6 +75,12 @@ SELECT ?oeuvre ?prop ?lieu ?lieuLabel ?coord ?image WHERE {
   FILTER NOT EXISTS { ?lieu wdt:P31/wdt:P279* wd:Q486972 }   # établissement humain
   FILTER NOT EXISTS { ?lieu wdt:P31/wdt:P279* wd:Q82794 }    # région géographique
   OPTIONAL { ?lieu wdt:P18 ?image . }
+  # Pour un épisode : sa saison (P4908) avec son numéro dans la saison (qualificatif P1545),
+  # et le numéro de la saison dans la série.
+  OPTIONAL {
+    ?partie p:P4908 ?st . ?st pq:P1545 ?numEp ; ps:P4908 ?saison .
+    OPTIONAL { ?saison p:P179 ?ss . ?ss pq:P1545 ?numSaison . }
+  }
   SERVICE wikibase:label { bd:serviceParam wikibase:language "fr,en". }
 }
 """
@@ -85,24 +91,38 @@ def lieux_wikidata(qids: list[str]) -> dict[str, list[dict]]:
         "query": REQUETE % " ".join(f"wd:{q}" for q in qids), "format": "json",
     }, timeout=120)
     sortie: dict[str, list[dict]] = {}
-    vus = set()
+    index: dict[tuple[str, str], dict] = {}
+    nombre = lambda b, cle: int(b[cle]["value"]) if b.get(cle, {}).get("value", "").isdigit() else None
     for b in r.json()["results"]["bindings"]:
         qid = b["oeuvre"]["value"].rsplit("/", 1)[1]
         lieu = b["lieu"]["value"].rsplit("/", 1)[1]
-        if (qid, lieu) in vus:
-            continue
-        vus.add((qid, lieu))
-        lon, lat = b["coord"]["value"].removeprefix("Point(").rstrip(")").split()
-        image = b.get("image", {}).get("value")
-        sortie.setdefault(qid, []).append({
-            "qid": lieu,
-            "nom": b["lieuLabel"]["value"],
-            "lat": round(float(lat), 5),
-            "lon": round(float(lon), 5),
-            "propriete": "tournage" if b["prop"]["value"].endswith("P915") else "action",
-            # Special:FilePath redirige vers la miniature ; la licence est sur la page du fichier.
-            "image": f"{image}?width=640" if image else None,
-        })
+        entree = index.get((qid, lieu))
+        if entree is None:
+            lon, lat = b["coord"]["value"].removeprefix("Point(").rstrip(")").split()
+            image = b.get("image", {}).get("value")
+            entree = index[(qid, lieu)] = {
+                "qid": lieu,
+                "nom": b["lieuLabel"]["value"],
+                "lat": round(float(lat), 5),
+                "lon": round(float(lon), 5),
+                "propriete": "tournage" if b["prop"]["value"].endswith("P915") else "action",
+                # Special:FilePath redirige vers la miniature ; la licence est sur la page du fichier.
+                "image": f"{image}?width=640" if image else None,
+                "apparitions": [],  # films d'une saga ou épisodes d'une série où apparaît le lieu
+            }
+            sortie.setdefault(qid, []).append(entree)
+        if "partie" in b:
+            app = {
+                "qid": b["partie"]["value"].rsplit("/", 1)[1],
+                "titre": b.get("partieLabel", {}).get("value", ""),
+                "saison": nombre(b, "numSaison"),
+                "episode": nombre(b, "numEp"),
+            }
+            if app not in entree["apparitions"]:
+                entree["apparitions"].append(app)
+    for lieux in sortie.values():
+        for l in lieux:
+            l["apparitions"].sort(key=lambda a: (a["saison"] or 0, a["episode"] or 0, a["titre"]))
     return sortie
 
 
