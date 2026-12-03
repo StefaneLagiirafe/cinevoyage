@@ -12,7 +12,9 @@ Site statique qui associe des films, séries et romans cultes à leurs lieux ré
 | Lieux de tournage (P915) et lieux de l'action (P840) depuis Wikidata | `scripts/fetch_wikidata.py` → `data/wikidata.json` | Oui |
 | Visites et circuits depuis les API partenaires | `scripts/fetch_offers.py` → `data/offres.json` | Oui, une fois les clés obtenues |
 | Construction des pages, plan du site (sitemap) | `scripts/build.py` → `dist/` | Oui |
-| Publication | `.github/workflows/mise-a-jour.yml` | Oui : chaque lundi et à chaque modification |
+| Publication | `.github/workflows/mise-a-jour.yml` | Oui : chaque lundi (avec Wikidata et offres), et à chaque modification du code (reconstruction seule) |
+
+Pour relancer Wikidata sans attendre lundi : onglet **Actions → Mise à jour du site → Run workflow**.
 
 Sans clé d'API, le bloc « Y aller » affiche des liens de recherche vers GetYourGuide et Viator. Si les identifiants d'affiliation sont définis, ils sont ajoutés automatiquement aux liens.
 
