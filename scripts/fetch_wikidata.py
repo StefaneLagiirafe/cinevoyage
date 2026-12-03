@@ -68,15 +68,20 @@ REQUETE_LIEUX = """
 SELECT ?prop ?lieu ?lieuLabel ?coord ?image ?partie ?partieLabel ?numSaison ?numEp WHERE {
   VALUES ?prop { wdt:P915 wdt:P840 }
   # L'œuvre elle-même, ou chaque film / épisode d'une saga (P179 « fait partie de la série »).
-  { wd:%(qid)s ?prop ?lieu . } UNION { ?partie wdt:P179 wd:%(qid)s . ?partie ?prop ?lieu . }
+  { wd:%(qid)s ?prop ?lieu . }
+  UNION
+  {
+    ?partie wdt:P179 wd:%(qid)s . ?partie ?prop ?lieu .
+    # Pour un épisode : sa saison (P4908) avec son numéro dans la saison (qualificatif P1545),
+    # et le numéro de la saison dans la série. Placé DANS cette branche, où ?partie est connu :
+    # dehors, ?partie serait libre et la requête parcourrait tous les épisodes de Wikidata.
+    OPTIONAL {
+      ?partie p:P4908 ?st . ?st pq:P1545 ?numEp ; ps:P4908 ?saison .
+      OPTIONAL { ?saison p:P179 ?ss . ?ss pq:P1545 ?numSaison . }
+    }
+  }
   ?lieu wdt:P625 ?coord .
   OPTIONAL { ?lieu wdt:P18 ?image . }
-  # Pour un épisode : sa saison (P4908) avec son numéro dans la saison (qualificatif P1545),
-  # et le numéro de la saison dans la série.
-  OPTIONAL {
-    ?partie p:P4908 ?st . ?st pq:P1545 ?numEp ; ps:P4908 ?saison .
-    OPTIONAL { ?saison p:P179 ?ss . ?ss pq:P1545 ?numSaison . }
-  }
   SERVICE wikibase:label { bd:serviceParam wikibase:language "fr,en". }
 }
 """
