@@ -23,7 +23,22 @@ import yaml
 RACINE = Path(__file__).resolve().parent.parent
 SPARQL = "https://query.wikidata.org/sparql"
 API = "https://www.wikidata.org/w/api.php"
-UA = {"User-Agent": "CineVoyage/0.1 (prototype de site de ciné-tourisme)"}
+# Wikimedia demande un User-Agent qui permet de contacter l'auteur du robot.
+UA = {"User-Agent": "CineVoyage/0.1 (https://github.com/StefaneLagiirafe/cinevoyage) python-requests"}
+
+
+def appel(methode: str, url: str, essais: int = 5, **kwargs) -> requests.Response:
+    """Requête polie : en cas de limite (429) ou d'erreur serveur, attend puis réessaie."""
+    for n in range(essais):
+        r = requests.request(methode, url, headers=UA, **kwargs)
+        if r.status_code not in (429, 500, 502, 503, 504):
+            r.raise_for_status()
+            return r
+        attente = int(r.headers.get("Retry-After", "0") or 0) or 5 * 2 ** n
+        print(f"[…] {r.status_code} de Wikidata, nouvel essai dans {attente} s")
+        time.sleep(min(attente, 120))
+    r.raise_for_status()
+    return r
 
 # Mots attendus dans la description Wikidata selon le type d'œuvre.
 INDICES = {
@@ -36,11 +51,11 @@ INDICES = {
 def chercher_qid(oeuvre: dict) -> str | None:
     """Cherche le QID par le titre original, en filtrant sur la description."""
     for langue, titre in (("en", oeuvre["titre_original"]), ("fr", oeuvre["titre"])):
-        r = requests.get(API, params={
+        r = appel("GET", API, params={
             "action": "wbsearchentities", "search": titre, "language": langue,
             "type": "item", "limit": 10, "format": "json",
-        }, headers=UA, timeout=30)
-        r.raise_for_status()
+        }, timeout=30)
+        time.sleep(1.5)  # politesse envers l'API
         for res in r.json().get("search", []):
             desc = (res.get("description") or "").lower()
             if any(mot in desc for mot in INDICES[oeuvre["type"]]):
@@ -62,10 +77,9 @@ SELECT ?oeuvre ?prop ?lieu ?lieuLabel ?coord ?image WHERE {
 
 
 def lieux_wikidata(qids: list[str]) -> dict[str, list[dict]]:
-    r = requests.get(SPARQL, params={
+    r = appel("GET", SPARQL, params={
         "query": REQUETE % " ".join(f"wd:{q}" for q in qids), "format": "json",
-    }, headers=UA, timeout=120)
-    r.raise_for_status()
+    }, timeout=120)
     sortie: dict[str, list[dict]] = {}
     vus = set()
     for b in r.json()["results"]["bindings"]:
@@ -98,14 +112,21 @@ def main() -> None:
         qid = o.get("wikidata") or cache.get(o["slug"], {}).get("qid")
         auto = not o.get("wikidata")
         if not qid:
-            qid = chercher_qid(o)
-            time.sleep(0.5)  # politesse envers l'API
+            try:
+                qid = chercher_qid(o)
+            except requests.RequestException as e:  # une œuvre en échec n'arrête pas les autres
+                print(f"[!] Recherche impossible pour {o['titre']} : {e}")
         if qid:
             correspondances[o["slug"]] = (qid, auto)
         else:
             print(f"[!] Aucun QID trouvé pour {o['titre']}")
 
-    lieux = lieux_wikidata([q for q, _ in correspondances.values()]) if correspondances else {}
+    try:
+        lieux = lieux_wikidata([q for q, _ in correspondances.values()]) if correspondances else {}
+    except requests.RequestException as e:
+        print(f"[!] Requête des lieux impossible, lieux précédents conservés : {e}")
+        lieux = {v["qid"]: v["lieux"] for v in cache.values() if v.get("qid")}
+    # Les QID trouvés sont enregistrés même sans lieux : le prochain passage ne les recherche plus.
     resultat = {
         slug: {"qid": qid, "a_verifier": auto, "lieux": lieux.get(qid, [])}
         for slug, (qid, auto) in correspondances.items()
