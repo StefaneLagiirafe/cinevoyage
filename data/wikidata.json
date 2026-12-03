@@ -1,0 +1,573 @@
+{
+ "harry-potter": {
+  "qid": "Q3244512",
+  "a_verifier": true,
+  "lieux": []
+ },
+ "seigneur-des-anneaux": {
+  "qid": "Q190214",
+  "a_verifier": true,
+  "lieux": []
+ },
+ "game-of-thrones": {
+  "qid": "Q23572",
+  "a_verifier": true,
+  "lieux": [
+   {
+    "qid": "Q22",
+    "nom": "Écosse",
+    "lat": 57.0,
+    "lon": -5.0,
+    "propriete": "tournage",
+    "image": "http://commons.wikimedia.org/wiki/Special:FilePath/Scotland%20from%20satellite.jpg?width=640"
+   },
+   {
+    "qid": "Q26",
+    "nom": "Irlande du Nord",
+    "lat": 54.6075,
+    "lon": -6.6925,
+    "propriete": "tournage",
+    "image": "http://commons.wikimedia.org/wiki/Special:FilePath/Northern%20Ireland%20-%20panoramio.jpg?width=640"
+   }
+  ]
+ },
+ "amelie-poulain": {
+  "qid": "Q484048",
+  "a_verifier": true,
+  "lieux": [
+   {
+    "qid": "Q90",
+    "nom": "Paris",
+    "lat": 48.85667,
+    "lon": 2.35222,
+    "propriete": "tournage",
+    "image": "http://commons.wikimedia.org/wiki/Special:FilePath/La%20Tour%20Eiffel%20vue%20de%20la%20Tour%20Saint-Jacques%2C%20Paris%20ao%C3%BBt%202014%20%282%29.jpg?width=640"
+   },
+   {
+    "qid": "Q365",
+    "nom": "Cologne",
+    "lat": 50.94222,
+    "lon": 6.95778,
+    "propriete": "tournage",
+    "image": "http://commons.wikimedia.org/wiki/Special:FilePath/Stadtbild%20K%C3%B6ln%20%2850MP%29.jpg?width=640"
+   },
+   {
+    "qid": "Q186115",
+    "nom": "Montmartre",
+    "lat": 48.88694,
+    "lon": 2.34111,
+    "propriete": "tournage",
+    "image": "http://commons.wikimedia.org/wiki/Special:FilePath/View%20from%20Notre-Dame%20de%20Paris%2C%2024%20June%202014%20004.jpg?width=640"
+   },
+   {
+    "qid": "Q2683164",
+    "nom": "Ermont - Eaubonne",
+    "lat": 48.98056,
+    "lon": 2.27167,
+    "propriete": "tournage",
+    "image": "http://commons.wikimedia.org/wiki/Special:FilePath/Gare%20d%20Ermont%20-%20Eaubonne%20-%20Facade%20sud%2004.jpg?width=640"
+   },
+   {
+    "qid": "Q25393560",
+    "nom": "Porte des Lilas - Cinéma",
+    "lat": 48.87722,
+    "lon": 2.40667,
+    "propriete": "tournage",
+    "image": "http://commons.wikimedia.org/wiki/Special:FilePath/Station%20Cin%C3%A9ma%20RATP%20aux%20JEP%202024%2009.jpg?width=640"
+   }
+  ]
+ },
+ "emily-in-paris": {
+  "qid": "Q64584978",
+  "a_verifier": true,
+  "lieux": [
+   {
+    "qid": "Q90",
+    "nom": "Paris",
+    "lat": 48.85667,
+    "lon": 2.35222,
+    "propriete": "tournage",
+    "image": "http://commons.wikimedia.org/wiki/Special:FilePath/La%20Tour%20Eiffel%20vue%20de%20la%20Tour%20Saint-Jacques%2C%20Paris%20ao%C3%BBt%202014%20%282%29.jpg?width=640"
+   },
+   {
+    "qid": "Q220",
+    "nom": "Rome",
+    "lat": 41.89306,
+    "lon": 12.48278,
+    "propriete": "tournage",
+    "image": "http://commons.wikimedia.org/wiki/Special:FilePath/Rome%20Skyline%20%288012016319%29.jpg?width=640"
+   },
+   {
+    "qid": "Q641",
+    "nom": "Venise",
+    "lat": 45.43972,
+    "lon": 12.33194,
+    "propriete": "tournage",
+    "image": "http://commons.wikimedia.org/wiki/Special:FilePath/Venizi%20-%20lanscape%20from%20San%20Giorgio%20Maggiore.jpg?width=640"
+   },
+   {
+    "qid": "Q1813",
+    "nom": "Saint-Tropez",
+    "lat": 43.26972,
+    "lon": 6.63861,
+    "propriete": "tournage",
+    "image": "http://commons.wikimedia.org/wiki/Special:FilePath/Bell%20tower%20of%20the%20church%20Our%20Lady%20of%20the%20Assumption%20in%20Saint-Tropez%2C%20France%20%2852723273607%29.jpg?width=640"
+   },
+   {
+    "qid": "Q2946",
+    "nom": "château de Versailles",
+    "lat": 48.80472,
+    "lon": 2.12028,
+    "propriete": "tournage",
+    "image": "http://commons.wikimedia.org/wiki/Special:FilePath/Vue%20a%C3%A9rienne%20du%20domaine%20de%20Versailles%20par%20ToucanWings%20-%20Creative%20Commons%20By%20Sa%203.0%20-%20083.jpg?width=640"
+   },
+   {
+    "qid": "Q13917",
+    "nom": "Île-de-France",
+    "lat": 48.85,
+    "lon": 2.31667,
+    "propriete": "tournage",
+    "image": "http://commons.wikimedia.org/wiki/Special:FilePath/Eiffel%20Tower%20from%20the%20Tour%20Montparnasse%203%2C%20Paris%20May%202014.jpg?width=640"
+   },
+   {
+    "qid": "Q46280",
+    "nom": "aéroport Paris-Charles-de-Gaulle",
+    "lat": 49.00972,
+    "lon": 2.54778,
+    "propriete": "tournage",
+    "image": "http://commons.wikimedia.org/wiki/Special:FilePath/Aeroport%20de%20Roissy.JPG?width=640"
+   },
+   {
+    "qid": "Q186115",
+    "nom": "Montmartre",
+    "lat": 48.88694,
+    "lon": 2.34111,
+    "propriete": "tournage",
+    "image": "http://commons.wikimedia.org/wiki/Special:FilePath/View%20from%20Notre-Dame%20de%20Paris%2C%2024%20June%202014%20004.jpg?width=640"
+   },
+   {
+    "qid": "Q187840",
+    "nom": "palais Garnier",
+    "lat": 48.87194,
+    "lon": 2.33167,
+    "propriete": "tournage",
+    "image": "http://commons.wikimedia.org/wiki/Special:FilePath/Paris%20Palais%20Garnier%202010-04-06%2016.55.07.jpg?width=640"
+   },
+   {
+    "qid": "Q259283",
+    "nom": "Megève",
+    "lat": 45.85694,
+    "lon": 6.6175,
+    "propriete": "tournage",
+    "image": "http://commons.wikimedia.org/wiki/Special:FilePath/Vue%20de%20Meg%C3%A8ve%20depuis%20Rochebrune.jpg?width=640"
+   },
+   {
+    "qid": "Q390418",
+    "nom": "pont Alexandre-III",
+    "lat": 48.86361,
+    "lon": 2.31361,
+    "propriete": "tournage",
+    "image": "http://commons.wikimedia.org/wiki/Special:FilePath/Pont%20Alexandre%20III%20from%20pont%20de%20la%20Concorde%2C%20Paris%2017%20May%202012.jpg?width=640"
+   },
+   {
+    "qid": "Q537149",
+    "nom": "grand hôtel du Cap-Ferrat",
+    "lat": 43.67639,
+    "lon": 7.33139,
+    "propriete": "tournage",
+    "image": "http://commons.wikimedia.org/wiki/Special:FilePath/Cap-Ferrat%20-%20Avenue%20de%20la%20Corniche%20-%20View%20NNW%20on%20Grand%20Hotel%20du%20Cap%20Ferrat.jpg?width=640"
+   },
+   {
+    "qid": "Q692839",
+    "nom": "fontaine Saint-Michel",
+    "lat": 48.85314,
+    "lon": 2.3437,
+    "propriete": "tournage",
+    "image": "http://commons.wikimedia.org/wiki/Special:FilePath/Fontaine%20Saint-Michel%2C%20Paris%2025%20June%202016.jpg?width=640"
+   },
+   {
+    "qid": "Q747541",
+    "nom": "Paris-Lyon",
+    "lat": 48.84472,
+    "lon": 2.37361,
+    "propriete": "tournage",
+    "image": "http://commons.wikimedia.org/wiki/Special:FilePath/P1210896%20Paris%20XII%20gare%20de%20Lyon%20rwk.jpg?width=640"
+   },
+   {
+    "qid": "Q757180",
+    "nom": "Paris-Est",
+    "lat": 48.87694,
+    "lon": 2.35917,
+    "propriete": "tournage",
+    "image": "http://commons.wikimedia.org/wiki/Special:FilePath/Paris-Gare%20de%20l%27Est-2009.jpg?width=640"
+   },
+   {
+    "qid": "Q860172",
+    "nom": "canal Saint-Martin",
+    "lat": 48.84722,
+    "lon": 2.36667,
+    "propriete": "tournage",
+    "image": "http://commons.wikimedia.org/wiki/Special:FilePath/Paris%20Canal%20St-Martin%20%C3%A9cluses%20R%C3%A9collets%202013.jpg?width=640"
+   },
+   {
+    "qid": "Q898629",
+    "nom": "place des Vosges",
+    "lat": 48.85556,
+    "lon": 2.36556,
+    "propriete": "tournage",
+    "image": "http://commons.wikimedia.org/wiki/Special:FilePath/Paris%20PlaceDesVosges%20NordNordEst.JPG?width=640"
+   },
+   {
+    "qid": "Q899223",
+    "nom": "Pavillons de Bercy",
+    "lat": 48.83306,
+    "lon": 2.38889,
+    "propriete": "tournage",
+    "image": "http://commons.wikimedia.org/wiki/Special:FilePath/Mus%C3%A9e%20des%20Arts%20forains%20Paris%2012e%20001.jpg?width=640"
+   },
+   {
+    "qid": "Q1025686",
+    "nom": "café de Flore",
+    "lat": 48.85389,
+    "lon": 2.3325,
+    "propriete": "tournage",
+    "image": "http://commons.wikimedia.org/wiki/Special:FilePath/Caf%C3%A9%20de%20Flore%2C%20172%20boulevard%20Saint-Germain%2C%20Paris%206e.jpg?width=640"
+   },
+   {
+    "qid": "Q1235554",
+    "nom": "Maxim's",
+    "lat": 48.86731,
+    "lon": 2.32222,
+    "propriete": "tournage",
+    "image": "http://commons.wikimedia.org/wiki/Special:FilePath/Maxim%27s%2C%207%20Rue%20Royale%2C%2075008%20Paris%2C%2014%20September%202019.jpg?width=640"
+   },
+   {
+    "qid": "Q1329141",
+    "nom": "pont des Arts",
+    "lat": 48.85833,
+    "lon": 2.33778,
+    "propriete": "tournage",
+    "image": "http://commons.wikimedia.org/wiki/Special:FilePath/Pont%20des%20Arts%20and%20the%20Palais%20du%20Louvre%2C%20Paris%20July%202013.jpg?width=640"
+   },
+   {
+    "qid": "Q1445889",
+    "nom": "La Coupole",
+    "lat": 48.8424,
+    "lon": 2.32806,
+    "propriete": "tournage",
+    "image": "http://commons.wikimedia.org/wiki/Special:FilePath/La%20Coupole%20-%20Paris.JPG?width=640"
+   },
+   {
+    "qid": "Q1583447",
+    "nom": "galerie des Glaces",
+    "lat": 48.80483,
+    "lon": 2.12033,
+    "propriete": "tournage",
+    "image": "http://commons.wikimedia.org/wiki/Special:FilePath/Chateau%20Versailles%20Galerie%20des%20Glaces.jpg?width=640"
+   },
+   {
+    "qid": "Q1583780",
+    "nom": "La Samaritaine",
+    "lat": 48.85889,
+    "lon": 2.34208,
+    "propriete": "tournage",
+    "image": "http://commons.wikimedia.org/wiki/Special:FilePath/Grand%20Magasin%20Samaritaine%20-%20Paris%20I%20%28FR75%29%20-%202025-09-03%20-%201.jpg?width=640"
+   },
+   {
+    "qid": "Q1810254",
+    "nom": "Le Train bleu",
+    "lat": 48.845,
+    "lon": 2.37333,
+    "propriete": "tournage",
+    "image": "http://commons.wikimedia.org/wiki/Special:FilePath/Train%20bleu%2001.jpg?width=640"
+   },
+   {
+    "qid": "Q1862280",
+    "nom": "Villefranche-sur-Mer",
+    "lat": 43.70696,
+    "lon": 7.31428,
+    "propriete": "tournage",
+    "image": "http://commons.wikimedia.org/wiki/Special:FilePath/TER%20Gare%20de%20Villefranche%20sur%20Mer%20%2806%29.JPG?width=640"
+   },
+   {
+    "qid": "Q2375304",
+    "nom": "Plaza Athénée",
+    "lat": 48.8663,
+    "lon": 2.30435,
+    "propriete": "tournage",
+    "image": "http://commons.wikimedia.org/wiki/Special:FilePath/Plaza%20Ath%C3%A9n%C3%A9e%2C%20avenue%20Montaigne%2C%20Paris%208e.jpg?width=640"
+   },
+   {
+    "qid": "Q2381141",
+    "nom": "Le Trianon",
+    "lat": 48.88284,
+    "lon": 2.34306,
+    "propriete": "tournage",
+    "image": "http://commons.wikimedia.org/wiki/Special:FilePath/Le%20Trianon%2C%2080%20boulevard%20de%20Rochechouart%2C%20Paris%2018e.jpg?width=640"
+   },
+   {
+    "qid": "Q2720522",
+    "nom": "parvis Notre-Dame - place Jean-Paul-II",
+    "lat": 48.85351,
+    "lon": 2.34839,
+    "propriete": "tournage",
+    "image": "http://commons.wikimedia.org/wiki/Special:FilePath/Parvis%20Notre-Dame%20-%20Place%20Jean-Paul%20II%20from%20Notre-Dame%20de%20Paris%202011.jpg?width=640"
+   },
+   {
+    "qid": "Q2896854",
+    "nom": "Le Grand Véfour",
+    "lat": 48.8661,
+    "lon": 2.3379,
+    "propriete": "tournage",
+    "image": "http://commons.wikimedia.org/wiki/Special:FilePath/Paris%20Palais%20Royal%20Restaurant%20Grand%20V%C3%A9four%208.jpg?width=640"
+   },
+   {
+    "qid": "Q2970710",
+    "nom": "château de Sonnay",
+    "lat": 47.1614,
+    "lon": 0.32583,
+    "propriete": "tournage",
+    "image": null
+   },
+   {
+    "qid": "Q3162586",
+    "nom": "jardin du Palais-Royal",
+    "lat": 48.865,
+    "lon": 2.33775,
+    "propriete": "tournage",
+    "image": "http://commons.wikimedia.org/wiki/Special:FilePath/Jardins%20du%20Palais%20Royal.JPG?width=640"
+   },
+   {
+    "qid": "Q3220985",
+    "nom": "Le Champo — Espace Jacques-Tati",
+    "lat": 48.85004,
+    "lon": 2.34314,
+    "propriete": "tournage",
+    "image": "http://commons.wikimedia.org/wiki/Special:FilePath/Le%20Champollion.JPG?width=640"
+   },
+   {
+    "qid": "Q3389781",
+    "nom": "place Dalida",
+    "lat": 48.88853,
+    "lon": 2.33806,
+    "propriete": "tournage",
+    "image": "http://commons.wikimedia.org/wiki/Special:FilePath/Place%20Dalida%2C%20Paris%2012%20September%202006.jpg?width=640"
+   },
+   {
+    "qid": "Q3390268",
+    "nom": "place de Valois",
+    "lat": 48.8632,
+    "lon": 2.33812,
+    "propriete": "tournage",
+    "image": "http://commons.wikimedia.org/wiki/Special:FilePath/P1050236%20Paris%20Ier%20place%20de%20Valois%20rwk.JPG?width=640"
+   },
+   {
+    "qid": "Q3390301",
+    "nom": "place de l'Estrapade",
+    "lat": 48.8452,
+    "lon": 2.34483,
+    "propriete": "tournage",
+    "image": "http://commons.wikimedia.org/wiki/Special:FilePath/Place%20Estrapade%20-%20Paris%20V%20%28FR75%29%20-%202021-07-27%20-%202.jpg?width=640"
+   },
+   {
+    "qid": "Q3390667",
+    "nom": "place du Panthéon",
+    "lat": 48.84645,
+    "lon": 2.34508,
+    "propriete": "tournage",
+    "image": "http://commons.wikimedia.org/wiki/Special:FilePath/Paris%2075005%20Place%20du%20Panth%C3%A9on%2020160417%20%283%29.jpg?width=640"
+   },
+   {
+    "qid": "Q3451167",
+    "nom": "rue de l'Abreuvoir",
+    "lat": 48.8882,
+    "lon": 2.33892,
+    "propriete": "tournage",
+    "image": "http://commons.wikimedia.org/wiki/Special:FilePath/Rue%20de%20l%27Abreuvoir.jpg?width=640"
+   },
+   {
+    "qid": "Q3451821",
+    "nom": "rue des Fossés-Saint-Jacques",
+    "lat": 48.8456,
+    "lon": 2.34433,
+    "propriete": "tournage",
+    "image": "http://commons.wikimedia.org/wiki/Special:FilePath/PB010320%20Paris%20V%20Rue%20des%20Foss%C3%A9s%20St%20Jacques%20reductwk.JPG?width=640"
+   },
+   {
+    "qid": "Q56255196",
+    "nom": "Atelier des Lumières",
+    "lat": 48.86162,
+    "lon": 2.38083,
+    "propriete": "tournage",
+    "image": "http://commons.wikimedia.org/wiki/Special:FilePath/Atelier%20des%20Lumi%C3%A8res%20Klimt.jpg?width=640"
+   },
+   {
+    "qid": "Q61977615",
+    "nom": "Hôtel d’Évreux",
+    "lat": 48.86829,
+    "lon": 2.32925,
+    "propriete": "tournage",
+    "image": "http://commons.wikimedia.org/wiki/Special:FilePath/H%C3%B4tel%20%C3%89vreux.jpg?width=640"
+   },
+   {
+    "qid": "Q103456427",
+    "nom": "La Maison Rose",
+    "lat": 48.88799,
+    "lon": 2.33967,
+    "propriete": "tournage",
+    "image": "http://commons.wikimedia.org/wiki/Special:FilePath/Montmartre%20Maison%20Rose%20002.JPG?width=640"
+   }
+  ]
+ },
+ "downton-abbey": {
+  "qid": "Q83071",
+  "a_verifier": true,
+  "lieux": [
+   {
+    "qid": "Q163",
+    "nom": "Yorkshire",
+    "lat": 53.95833,
+    "lon": -1.08333,
+    "propriete": "action",
+    "image": "http://commons.wikimedia.org/wiki/Special:FilePath/2015%20Swaledale%20from%20Kisdon%20Hill.jpg?width=640"
+   },
+   {
+    "qid": "Q72081",
+    "nom": "Ealing Studios",
+    "lat": 51.50917,
+    "lon": -0.3075,
+    "propriete": "tournage",
+    "image": "http://commons.wikimedia.org/wiki/Special:FilePath/Ealing%20Studios%20London%20England.jpg?width=640"
+   },
+   {
+    "qid": "Q1320427",
+    "nom": "château d'Alnwick",
+    "lat": 55.41578,
+    "lon": -1.70608,
+    "propriete": "tournage",
+    "image": "http://commons.wikimedia.org/wiki/Special:FilePath/Castle%20at%20Alnwick%20panorama%20%2827201950193%29.jpg?width=640"
+   },
+   {
+    "qid": "Q1508450",
+    "nom": "château de Highclere",
+    "lat": 51.3267,
+    "lon": -1.36139,
+    "propriete": "tournage",
+    "image": "http://commons.wikimedia.org/wiki/Special:FilePath/Highclere%20Castle%20%28April%202011%29.jpg?width=640"
+   },
+   {
+    "qid": "Q2012293",
+    "nom": "Bampton",
+    "lat": 51.727,
+    "lon": -1.544,
+    "propriete": "tournage",
+    "image": "http://commons.wikimedia.org/wiki/Special:FilePath/Bampton%20StMaryV%20south2.jpg?width=640"
+   },
+   {
+    "qid": "Q7587016",
+    "nom": "chartreuse de Coventry",
+    "lat": 52.40103,
+    "lon": -1.49475,
+    "propriete": "tournage",
+    "image": "http://commons.wikimedia.org/wiki/Special:FilePath/WTC%20Dumbledore%27s%20Army%20Charterhouse6.JPG?width=640"
+   },
+   {
+    "qid": "Q15225335",
+    "nom": "Horsted Keynes",
+    "lat": 51.0461,
+    "lon": -0.0446,
+    "propriete": "tournage",
+    "image": "http://commons.wikimedia.org/wiki/Special:FilePath/Horsted%20Keynes%20station%20sign%20and%20Sharpthorn.JPG?width=640"
+   },
+   {
+    "qid": "Q16255974",
+    "nom": "Byfleet Manor",
+    "lat": 51.3315,
+    "lon": -0.46388,
+    "propriete": "tournage",
+    "image": "http://commons.wikimedia.org/wiki/Special:FilePath/Byfleet%20Manor%20House%20%28geograph%203492825%29.jpg?width=640"
+   }
+  ]
+ },
+ "mamma-mia": {
+  "qid": "Q188850",
+  "a_verifier": true,
+  "lieux": [
+   {
+    "qid": "Q171132",
+    "nom": "Cyclades",
+    "lat": 37.0,
+    "lon": 25.16667,
+    "propriete": "action",
+    "image": "http://commons.wikimedia.org/wiki/Special:FilePath/Despotik%C3%B3%20Ant%C3%ADparos%20P%C3%A1ros%20N%C3%A1xos%20aerial.jpg?width=640"
+   },
+   {
+    "qid": "Q1814818",
+    "nom": "Lloyd’s Building",
+    "lat": 51.51306,
+    "lon": -0.0825,
+    "propriete": "tournage",
+    "image": "http://commons.wikimedia.org/wiki/Special:FilePath/Lloyds%20building%20taken%202011.jpg?width=640"
+   },
+   {
+    "qid": "Q7536281",
+    "nom": "Skópelos",
+    "lat": 39.122,
+    "lon": 23.727,
+    "propriete": "tournage",
+    "image": "http://commons.wikimedia.org/wiki/Special:FilePath/Skopelos%20island%20Greece.jpg?width=640"
+   },
+   {
+    "qid": "Q67285329",
+    "nom": "Buckinghamshire",
+    "lat": 51.82802,
+    "lon": -0.79043,
+    "propriete": "tournage",
+    "image": null
+   }
+  ]
+ },
+ "vacances-romaines": {
+  "qid": "Q201293",
+  "a_verifier": true,
+  "lieux": [
+   {
+    "qid": "Q220",
+    "nom": "Rome",
+    "lat": 41.89306,
+    "lon": 12.48278,
+    "propriete": "tournage",
+    "image": "http://commons.wikimedia.org/wiki/Special:FilePath/Rome%20Skyline%20%288012016319%29.jpg?width=640"
+   }
+  ]
+ },
+ "star-wars": {
+  "qid": "Q462",
+  "a_verifier": true,
+  "lieux": []
+ },
+ "da-vinci-code": {
+  "qid": "Q81689",
+  "a_verifier": true,
+  "lieux": [
+   {
+    "qid": "Q90",
+    "nom": "Paris",
+    "lat": 48.85667,
+    "lon": 2.35222,
+    "propriete": "action",
+    "image": "http://commons.wikimedia.org/wiki/Special:FilePath/La%20Tour%20Eiffel%20vue%20de%20la%20Tour%20Saint-Jacques%2C%20Paris%20ao%C3%BBt%202014%20%282%29.jpg?width=640"
+   }
+  ]
+ },
+ "monte-cristo": {
+  "qid": "Q63154118",
+  "a_verifier": true,
+  "lieux": []
+ },
+ "sherlock-holmes": {
+  "qid": "Q2316684",
+  "a_verifier": true,
+  "lieux": []
+ }
+}
