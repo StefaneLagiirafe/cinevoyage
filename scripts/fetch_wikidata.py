@@ -67,9 +67,13 @@ REQUETE = """
 SELECT ?oeuvre ?prop ?lieu ?lieuLabel ?coord ?image WHERE {
   VALUES ?oeuvre { %s }
   VALUES ?prop { wdt:P915 wdt:P840 }
-  ?oeuvre ?prop ?lieu .
+  # L'œuvre elle-même, ou chaque film / épisode d'une saga (P179 « fait partie de la série »).
+  { ?oeuvre ?prop ?lieu . } UNION { ?partie wdt:P179 ?oeuvre . ?partie ?prop ?lieu . }
   ?lieu wdt:P625 ?coord .
-  FILTER NOT EXISTS { ?lieu wdt:P31 wd:Q6256 }   # exclut les pays entiers
+  # Écarte les lieux trop vagues pour être visités : pays, régions, villes, villages, quartiers.
+  FILTER NOT EXISTS { ?lieu wdt:P31/wdt:P279* wd:Q56061 }    # entité territoriale administrative
+  FILTER NOT EXISTS { ?lieu wdt:P31/wdt:P279* wd:Q486972 }   # établissement humain
+  FILTER NOT EXISTS { ?lieu wdt:P31/wdt:P279* wd:Q82794 }    # région géographique
   OPTIONAL { ?lieu wdt:P18 ?image . }
   SERVICE wikibase:label { bd:serviceParam wikibase:language "fr,en". }
 }
