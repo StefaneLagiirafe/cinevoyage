@@ -63,17 +63,13 @@ def chercher_qid(oeuvre: dict) -> str | None:
     return None
 
 
-REQUETE = """
-SELECT ?oeuvre ?prop ?lieu ?lieuLabel ?coord ?image ?partie ?partieLabel ?numSaison ?numEp WHERE {
-  VALUES ?oeuvre { %s }
+# Une requête légère par œuvre : ses lieux, et ceux de chacun de ses films ou épisodes.
+REQUETE_LIEUX = """
+SELECT ?prop ?lieu ?lieuLabel ?coord ?image ?partie ?partieLabel ?numSaison ?numEp WHERE {
   VALUES ?prop { wdt:P915 wdt:P840 }
   # L'œuvre elle-même, ou chaque film / épisode d'une saga (P179 « fait partie de la série »).
-  { ?oeuvre ?prop ?lieu . } UNION { ?partie wdt:P179 ?oeuvre . ?partie ?prop ?lieu . }
+  { wd:%(qid)s ?prop ?lieu . } UNION { ?partie wdt:P179 wd:%(qid)s . ?partie ?prop ?lieu . }
   ?lieu wdt:P625 ?coord .
-  # Écarte les lieux trop vagues pour être visités : pays, régions, villes, villages, quartiers.
-  FILTER NOT EXISTS { ?lieu wdt:P31/wdt:P279* wd:Q56061 }    # entité territoriale administrative
-  FILTER NOT EXISTS { ?lieu wdt:P31/wdt:P279* wd:Q486972 }   # établissement humain
-  FILTER NOT EXISTS { ?lieu wdt:P31/wdt:P279* wd:Q82794 }    # région géographique
   OPTIONAL { ?lieu wdt:P18 ?image . }
   # Pour un épisode : sa saison (P4908) avec son numéro dans la saison (qualificatif P1545),
   # et le numéro de la saison dans la série.
@@ -85,22 +81,29 @@ SELECT ?oeuvre ?prop ?lieu ?lieuLabel ?coord ?image ?partie ?partieLabel ?numSai
 }
 """
 
+# Puis une seule requête pour repérer, parmi les lieux trouvés, ceux trop vagues pour être visités.
+REQUETE_VAGUES = """
+SELECT DISTINCT ?lieu WHERE {
+  VALUES ?lieu { %s }
+  VALUES ?classe { wd:Q56061 wd:Q486972 wd:Q82794 }  # entité administrative, établissement humain, région
+  ?lieu wdt:P31/wdt:P279* ?classe .
+}
+"""
 
-def lieux_wikidata(qids: list[str]) -> dict[str, list[dict]]:
-    r = appel("GET", SPARQL, params={
-        "query": REQUETE % " ".join(f"wd:{q}" for q in qids), "format": "json",
-    }, timeout=120)
-    sortie: dict[str, list[dict]] = {}
-    index: dict[tuple[str, str], dict] = {}
-    nombre = lambda b, cle: int(b[cle]["value"]) if b.get(cle, {}).get("value", "").isdigit() else None
+nombre = lambda b, cle: int(b[cle]["value"]) if b.get(cle, {}).get("value", "").isdigit() else None
+dernier = lambda uri: uri.rsplit("/", 1)[1]
+
+
+def lieux_oeuvre(qid: str) -> list[dict]:
+    r = appel("GET", SPARQL, params={"query": REQUETE_LIEUX % {"qid": qid}, "format": "json"}, timeout=60)
+    index: dict[str, dict] = {}
     for b in r.json()["results"]["bindings"]:
-        qid = b["oeuvre"]["value"].rsplit("/", 1)[1]
-        lieu = b["lieu"]["value"].rsplit("/", 1)[1]
-        entree = index.get((qid, lieu))
+        lieu = dernier(b["lieu"]["value"])
+        entree = index.get(lieu)
         if entree is None:
             lon, lat = b["coord"]["value"].removeprefix("Point(").rstrip(")").split()
             image = b.get("image", {}).get("value")
-            entree = index[(qid, lieu)] = {
+            entree = index[lieu] = {
                 "qid": lieu,
                 "nom": b["lieuLabel"]["value"],
                 "lat": round(float(lat), 5),
@@ -110,20 +113,26 @@ def lieux_wikidata(qids: list[str]) -> dict[str, list[dict]]:
                 "image": f"{image}?width=640" if image else None,
                 "apparitions": [],  # films d'une saga ou épisodes d'une série où apparaît le lieu
             }
-            sortie.setdefault(qid, []).append(entree)
         if "partie" in b:
-            app = {
-                "qid": b["partie"]["value"].rsplit("/", 1)[1],
-                "titre": b.get("partieLabel", {}).get("value", ""),
-                "saison": nombre(b, "numSaison"),
-                "episode": nombre(b, "numEp"),
-            }
+            app = {"qid": dernier(b["partie"]["value"]), "titre": b.get("partieLabel", {}).get("value", ""),
+                   "saison": nombre(b, "numSaison"), "episode": nombre(b, "numEp")}
             if app not in entree["apparitions"]:
                 entree["apparitions"].append(app)
-    for lieux in sortie.values():
-        for l in lieux:
-            l["apparitions"].sort(key=lambda a: (a["saison"] or 0, a["episode"] or 0, a["titre"]))
-    return sortie
+    for l in index.values():
+        l["apparitions"].sort(key=lambda a: (a["saison"] or 0, a["episode"] or 0, a["titre"]))
+    return list(index.values())
+
+
+def lieux_vagues(qids: set[str]) -> set[str]:
+    vagues: set[str] = set()
+    liste = sorted(qids)
+    for i in range(0, len(liste), 150):  # par paquets, pour garder des requêtes courtes
+        r = appel("GET", SPARQL, params={
+            "query": REQUETE_VAGUES % " ".join(f"wd:{q}" for q in liste[i:i + 150]), "format": "json",
+        }, timeout=60)
+        vagues |= {dernier(b["lieu"]["value"]) for b in r.json()["results"]["bindings"]}
+        time.sleep(1)
+    return vagues
 
 
 def main() -> None:
@@ -145,11 +154,20 @@ def main() -> None:
         else:
             print(f"[!] Aucun QID trouvé pour {o['titre']}")
 
+    precedent = {v["qid"]: v["lieux"] for v in cache.values() if v.get("qid")}
+    lieux: dict[str, list[dict]] = {}
+    for qid, _ in correspondances.values():
+        try:
+            lieux[qid] = lieux_oeuvre(qid)
+        except requests.RequestException as e:  # une œuvre en échec garde ses lieux précédents
+            print(f"[!] Lieux de {qid} indisponibles, version précédente conservée : {e}")
+            lieux[qid] = precedent.get(qid, [])
+        time.sleep(1)
     try:
-        lieux = lieux_wikidata([q for q, _ in correspondances.values()]) if correspondances else {}
+        vagues = lieux_vagues({l["qid"] for ls in lieux.values() for l in ls})
+        lieux = {q: [l for l in ls if l["qid"] not in vagues] for q, ls in lieux.items()}
     except requests.RequestException as e:
-        print(f"[!] Requête des lieux impossible, lieux précédents conservés : {e}")
-        lieux = {v["qid"]: v["lieux"] for v in cache.values() if v.get("qid")}
+        print(f"[!] Tri des lieux vagues impossible, lieux gardés tels quels : {e}")
     # Les QID trouvés sont enregistrés même sans lieux : le prochain passage ne les recherche plus.
     resultat = {
         slug: {"qid": qid, "a_verifier": auto, "lieux": lieux.get(qid, [])}
