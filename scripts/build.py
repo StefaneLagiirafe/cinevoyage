@@ -17,6 +17,8 @@ import argparse
 import json
 import math
 import os
+import re
+import unicodedata
 import shutil
 from datetime import date
 from pathlib import Path
@@ -55,9 +57,36 @@ def lien_recherche(modele: dict, mots: str) -> str:
     return url
 
 
-def libelle_apparition(a: dict, type_oeuvre: str) -> str:
+MOTS_VIDES = {"de", "du", "des", "la", "le", "les", "the", "of", "and", "et", "set", "movie",
+              "plateau", "tournage", "mount", "mont", "chateau", "castle", "place", "jardin", "palais",
+              "royal", "rue", "parvis", "square", "pont", "gare", "musee", "museum", "eglise",
+              "cathedrale", "chapelle", "parc", "national", "lacs", "plage", "port", "harbour", "hotel",
+              "cafe", "house", "hall", "street", "road", "avenue", "boulevard", "quai", "saint", "sainte"}
+
+
+def mots(nom: str) -> set[str]:
+    nom = unicodedata.normalize("NFD", nom.lower())
+    nom = "".join(c for c in nom if not unicodedata.combining(c))
+    return {m for m in re.findall(r"[a-z0-9]+", nom) if len(m) > 3 and m not in MOTS_VIDES} or {nom}
+
+
+def meme_nom(a: dict, b: dict) -> bool:
+    """Même nom (un mot significatif commun) à moins de 20 km."""
+    return distance_m(a, b) <= 20_000 and bool(mots(a["nom"]) & mots(b["nom"]))
+
+
+def meme_lieu(a: dict, b: dict) -> bool:
+    """Même endroit : même nom, ou moins de 50 m d'écart."""
+    return meme_nom(a, b) or distance_m(a, b) <= 50
+
+
+def libelle_apparition(a: dict, type_oeuvre: str, titre_oeuvre: str = "") -> str:
     """« Saison 2, épisode 1 · Le Nord se souvient » pour un épisode, le titre pour un film."""
     titre = a.get("titre", "")
+    # « Le Seigneur des anneaux : Les Deux Tours » → « Les Deux Tours » sur la fiche de l'œuvre.
+    for prefixe in filter(None, (titre_oeuvre,)):
+        if titre.lower().startswith(prefixe.lower()) and len(titre) > len(prefixe) + 3:
+            titre = titre[len(prefixe):].lstrip(" :–-,")
     if a.get("saison") and a.get("episode"):
         return f"Saison {a['saison']}, épisode {a['episode']}" + (f" · {titre}" if titre else "")
     if a.get("episode") and type_oeuvre == "serie":
@@ -77,11 +106,17 @@ def assembler(config: dict) -> list[dict]:
         # pour un lieu déjà connu, récupère seulement ses films ou épisodes.
         wd = wikidata.get(o["slug"], {})
         for l in wd.get("lieux", []):
-            apps = [x for x in (libelle_apparition(a, o["type"]) for a in l.get("apparitions", [])) if x]
-            proche = next((x for x in lieux if x["source"] == "catalogue" and distance_m(l, x) <= 300), None)
+            apps = [x for x in (libelle_apparition(a, o["type"], o["titre"]) for a in l.get("apparitions", []))
+                    if x]
+            # D'abord un lieu du même nom, sinon un lieu à moins de 50 m.
+            proche = (next((x for x in lieux if meme_nom(l, x)), None)
+                      or next((x for x in lieux if distance_m(l, x) <= 50), None))
             if proche:
                 proche["apparitions"] += [a for a in apps if a not in proche["apparitions"]]
-            elif all(distance_m(l, x) > 300 for x in lieux):
+                if proche["source"] == "catalogue" and distance_m(l, proche) > 300:
+                    # Les coordonnées de Wikidata sont plus précises que celles saisies à la main.
+                    proche["lat"], proche["lon"] = l["lat"], l["lon"]
+            else:
                 lieux.append({
                     "nom": l["nom"], "ville": "", "pays": "", "lat": l["lat"], "lon": l["lon"],
                     "scene": "Lieu de tournage" if l["propriete"] == "tournage" else "Lieu de l'action",
