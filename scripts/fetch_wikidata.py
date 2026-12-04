@@ -2,9 +2,13 @@
 
 Pour chaque œuvre de data/catalogue.yaml :
   1. retrouve son identifiant Wikidata (QID) si le champ `wikidata` est vide ;
-  2. récupère ses lieux de tournage (P915) et lieux de l'action (P840) avec coordonnées (P625)
-     et photo Wikimedia Commons (P18) ;
-  3. écrit le tout dans data/wikidata.json, lu ensuite par build.py.
+  2. récupère ses lieux de tournage (P915) et lieux de l'action (P840), ceux de chacun de ses
+     films ou épisodes (éléments « fait partie de la série » P179), avec saison et numéro d'épisode ;
+  3. écarte les lieux trop vagues pour être visités (pays, régions, villes, villages) ;
+  4. écrit le tout dans data/wikidata.json, lu ensuite par build.py.
+
+Le script utilise uniquement l'API classique de Wikidata (wbgetentities, recherche intégrée),
+et non le service de requêtes SPARQL : celui-ci est saturé et limite fortement les robots.
 
 Les QID trouvés automatiquement sont marqués "a_verifier" : un mauvais rapprochement
 (ex. le film au lieu de la série) se corrige en renseignant `wikidata` dans le catalogue.
@@ -21,24 +25,9 @@ import requests
 import yaml
 
 RACINE = Path(__file__).resolve().parent.parent
-SPARQL = "https://query.wikidata.org/sparql"
 API = "https://www.wikidata.org/w/api.php"
 # Wikimedia demande un User-Agent qui permet de contacter l'auteur du robot.
-UA = {"User-Agent": "CineVoyage/0.1 (https://github.com/StefaneLagiirafe/cinevoyage) python-requests"}
-
-
-def appel(methode: str, url: str, essais: int = 5, **kwargs) -> requests.Response:
-    """Requête polie : en cas de limite (429) ou d'erreur serveur, attend puis réessaie."""
-    for n in range(essais):
-        r = requests.request(methode, url, headers=UA, **kwargs)
-        if r.status_code not in (429, 500, 502, 503, 504):
-            r.raise_for_status()
-            return r
-        attente = int(r.headers.get("Retry-After", "0") or 0) or 5 * 2 ** n
-        print(f"[…] {r.status_code} de Wikidata, nouvel essai dans {attente} s")
-        time.sleep(min(attente, 120))
-    r.raise_for_status()
-    return r
+UA = {"User-Agent": "CineVoyage/0.2 (https://github.com/StefaneLagiirafe/cinevoyage) python-requests"}
 
 # Mots attendus dans la description Wikidata selon le type d'œuvre.
 INDICES = {
@@ -47,129 +36,153 @@ INDICES = {
     "livre": ("novel", "roman", "book", "fictional detective", "literary"),
 }
 
+# Natures de lieux trop vagues pour une visite. Un lieu qui a une population (P1082) est aussi
+# écarté : c'est presque toujours une ville, une région ou un pays, jamais un château ou une rue.
+VAGUES = {
+    "Q6256", "Q3624078", "Q5107", "Q515", "Q1549591", "Q5119", "Q200250", "Q1637706", "Q486972",
+    "Q532", "Q3957", "Q7930989", "Q484170", "Q15284", "Q747074", "Q2074737", "Q1093829", "Q22865",
+    "Q82794", "Q35657", "Q107390", "Q10864048", "Q13220204", "Q180673", "Q1907114", "Q123705",
+}
+
+
+def appel(params: dict, essais: int = 5) -> dict:
+    """Requête polie : en cas de limite (429) ou d'erreur serveur, attend puis réessaie."""
+    params = {"format": "json", "formatversion": 2, **params}
+    for n in range(essais):
+        try:
+            r = requests.get(API, params=params, headers=UA, timeout=30)
+        except requests.RequestException as e:
+            attente = 5 * 2 ** n
+            print(f"[…] {type(e).__name__}, nouvel essai dans {attente} s")
+            time.sleep(attente)
+            continue
+        if r.status_code in (429, 500, 502, 503, 504):
+            attente = int(r.headers.get("Retry-After", "0") or 0) or 5 * 2 ** n
+            print(f"[…] {r.status_code} de Wikidata, nouvel essai dans {attente} s")
+            time.sleep(min(attente, 120))
+            continue
+        r.raise_for_status()
+        time.sleep(0.5)  # politesse envers l'API
+        return r.json()
+    raise requests.RequestException(f"Wikidata injoignable après {essais} essais")
+
+
+def entites(ids: list[str]) -> dict[str, dict]:
+    """Fiches Wikidata complètes, par paquets de 50 (limite de l'API)."""
+    sortie: dict[str, dict] = {}
+    ids = sorted(set(ids))
+    for i in range(0, len(ids), 50):
+        rep = appel({"action": "wbgetentities", "ids": "|".join(ids[i:i + 50]),
+                     "props": "claims|labels", "languages": "fr|en"})
+        sortie.update({k: v for k, v in rep.get("entities", {}).items() if "missing" not in v})
+    return sortie
+
+
+def valeurs(entite: dict, prop: str) -> list:
+    """Valeurs « normales » d'une propriété (les déclarations dépréciées sont ignorées)."""
+    return [c["mainsnak"]["datavalue"]["value"] for c in entite.get("claims", {}).get(prop, [])
+            if c.get("rank") != "deprecated" and c["mainsnak"].get("snaktype") == "value"]
+
+
+def ids_de(entite: dict, prop: str) -> list[str]:
+    return [v["id"] for v in valeurs(entite, prop) if isinstance(v, dict) and "id" in v]
+
+
+def libelle(entite: dict) -> str:
+    labels = entite.get("labels", {})
+    return (labels.get("fr") or labels.get("en") or {}).get("value", entite.get("id", ""))
+
+
+def qualificatif_numero(declaration: dict) -> int | None:
+    for q in declaration.get("qualifiers", {}).get("P1545", []):
+        v = q.get("datavalue", {}).get("value", "")
+        if str(v).isdigit():
+            return int(v)
+    return None
+
 
 def chercher_qid(oeuvre: dict) -> str | None:
     """Cherche le QID par le titre original, en filtrant sur la description."""
     for langue, titre in (("en", oeuvre["titre_original"]), ("fr", oeuvre["titre"])):
-        r = appel("GET", API, params={
-            "action": "wbsearchentities", "search": titre, "language": langue,
-            "type": "item", "limit": 10, "format": "json",
-        }, timeout=30)
-        time.sleep(1.5)  # politesse envers l'API
-        for res in r.json().get("search", []):
+        rep = appel({"action": "wbsearchentities", "search": titre, "language": langue,
+                     "type": "item", "limit": 10})
+        for res in rep.get("search", []):
             desc = (res.get("description") or "").lower()
             if any(mot in desc for mot in INDICES[oeuvre["type"]]):
                 return res["id"]
     return None
 
 
-# Trois requêtes simples par œuvre, plutôt qu'une grosse requête qui dépasse le délai de Wikidata.
-# 1. Lieux rattachés directement à l'œuvre (tournage P915, action P840).
-REQUETE_DIRECTS = """
-SELECT ?lieu ?lieuLabel ?coord ?image ?tournage WHERE {
-  { wd:%(qid)s wdt:P915 ?lieu . BIND(true AS ?tournage) }
-  UNION { wd:%(qid)s wdt:P840 ?lieu . BIND(false AS ?tournage) }
-  ?lieu wdt:P625 ?coord .
-  OPTIONAL { ?lieu wdt:P18 ?image . }
-  SERVICE wikibase:label { bd:serviceParam wikibase:language "fr,en". }
-}
-"""
-# 2. Lieux des films ou épisodes qui font partie de l'œuvre (P179 « fait partie de la série »).
-REQUETE_PARTIES = """
-SELECT ?partie ?partieLabel ?lieu ?lieuLabel ?coord ?image ?tournage WHERE {
-  ?partie wdt:P179 wd:%(qid)s .
-  { ?partie wdt:P915 ?lieu . BIND(true AS ?tournage) }
-  UNION { ?partie wdt:P840 ?lieu . BIND(false AS ?tournage) }
-  ?lieu wdt:P625 ?coord .
-  OPTIONAL { ?lieu wdt:P18 ?image . }
-  SERVICE wikibase:label { bd:serviceParam wikibase:language "fr,en". }
-}
-"""
-# 3. Numéros de saison et d'épisode, seulement pour les épisodes trouvés à l'étape 2.
-REQUETE_NUMEROS = """
-SELECT ?partie ?numEp ?numSaison WHERE {
-  VALUES ?partie { %s }
-  ?partie p:P4908 ?st . ?st pq:P1545 ?numEp ; ps:P4908 ?saison .
-  OPTIONAL { ?saison p:P179 ?ss . ?ss pq:P1545 ?numSaison . }
-}
-"""
-
-# Puis une seule requête pour repérer, parmi les lieux trouvés, ceux trop vagues pour être visités.
-REQUETE_VAGUES = """
-SELECT DISTINCT ?lieu WHERE {
-  VALUES ?lieu { %s }
-  VALUES ?classe { wd:Q56061 wd:Q486972 wd:Q82794 }  # entité administrative, établissement humain, région
-  ?lieu wdt:P31/wdt:P279* ?classe .
-}
-"""
-
-nombre = lambda b, cle: int(b[cle]["value"]) if b.get(cle, {}).get("value", "").isdigit() else None
-dernier = lambda uri: uri.rsplit("/", 1)[1]
-
-
-def sparql(requete: str, etiquette: str) -> list[dict]:
-    debut = time.monotonic()
-    r = appel("GET", SPARQL, params={"query": requete, "format": "json"}, timeout=65)
-    lignes = r.json()["results"]["bindings"]
-    print(f"    {etiquette} : {len(lignes)} lignes en {time.monotonic() - debut:.1f} s")
-    time.sleep(1)  # politesse envers le service
-    return lignes
+def parties(qid: str) -> list[str]:
+    """Films ou épisodes déclarés « fait partie de la série » de l'œuvre, via la recherche intégrée."""
+    trouves, decalage = [], 0
+    while decalage is not None and decalage < 2000:
+        rep = appel({"action": "query", "list": "search", "srsearch": f"haswbstatement:P179={qid}",
+                     "srnamespace": 0, "srlimit": 500, "sroffset": decalage, "srinfo": "", "srprop": ""})
+        trouves += [r["title"] for r in rep.get("query", {}).get("search", [])]
+        decalage = rep.get("continue", {}).get("sroffset")
+    return trouves
 
 
 def lieux_oeuvre(qid: str) -> list[dict]:
-    print(f"  {qid}")
-    index: dict[str, dict] = {}
+    oeuvre = entites([qid]).get(qid, {})
+    ids_parties = parties(qid)
+    fiches_parties = entites(ids_parties) if ids_parties else {}
 
-    def entree(b: dict) -> dict:
-        lieu = dernier(b["lieu"]["value"])
-        if lieu not in index:
-            lon, lat = b["coord"]["value"].removeprefix("Point(").rstrip(")").split()
-            image = b.get("image", {}).get("value")
-            index[lieu] = {
-                "qid": lieu,
-                "nom": b["lieuLabel"]["value"],
-                "lat": round(float(lat), 5),
-                "lon": round(float(lon), 5),
-                "propriete": "tournage" if b["tournage"]["value"] == "true" else "action",
-                # Special:FilePath redirige vers la miniature ; la licence est sur la page du fichier.
-                "image": f"{image}?width=640" if image else None,
-                "apparitions": [],  # films d'une saga ou épisodes d'une série où apparaît le lieu
-            }
-        return index[lieu]
+    # Lieux (id → propriété) et apparitions (id du lieu → liste des parties où il apparaît).
+    lieux: dict[str, str] = {}
+    apparitions: dict[str, list[dict]] = {}
+    saisons_a_lire: set[str] = set()
+    episodes: dict[str, dict] = {}
+    for prop, nature in (("P915", "tournage"), ("P840", "action")):
+        for l in ids_de(oeuvre, prop):
+            lieux.setdefault(l, nature)
+    for pid, fiche in fiches_parties.items():
+        app = {"qid": pid, "titre": libelle(fiche), "saison": None, "episode": None, "_saison_id": None}
+        for decl in fiche.get("claims", {}).get("P4908", []):  # saison, avec le numéro d'épisode
+            if decl["mainsnak"].get("snaktype") == "value":
+                app["_saison_id"] = decl["mainsnak"]["datavalue"]["value"]["id"]
+                app["episode"] = qualificatif_numero(decl)
+                saisons_a_lire.add(app["_saison_id"])
+                break
+        episodes[pid] = app
+        for prop, nature in (("P915", "tournage"), ("P840", "action")):
+            for l in ids_de(fiche, prop):
+                lieux.setdefault(l, nature)
+                if app not in apparitions.setdefault(l, []):
+                    apparitions[l].append(app)
 
-    for b in sparql(REQUETE_DIRECTS % {"qid": qid}, "lieux directs"):
-        entree(b)
-    parties: dict[str, dict] = {}
-    for b in sparql(REQUETE_PARTIES % {"qid": qid}, "lieux des films ou épisodes"):
-        pq = dernier(b["partie"]["value"])
-        app = parties.setdefault(pq, {"qid": pq, "titre": b.get("partieLabel", {}).get("value", ""),
-                                      "saison": None, "episode": None})
-        e = entree(b)
-        if app not in e["apparitions"]:
-            e["apparitions"].append(app)  # même objet partagé : les numéros s'y ajoutent ensuite
-    if parties:
-        liste = sorted(parties)
-        for i in range(0, len(liste), 200):
-            for b in sparql(REQUETE_NUMEROS % " ".join(f"wd:{q}" for q in liste[i:i + 200]), "numéros d'épisode"):
-                app = parties[dernier(b["partie"]["value"])]
-                app["episode"] = nombre(b, "numEp")
-                app["saison"] = nombre(b, "numSaison") or app["saison"]
-    for l in index.values():
-        l["apparitions"] = [dict(a) for a in l["apparitions"]]
-        l["apparitions"].sort(key=lambda a: (a["saison"] or 0, a["episode"] or 0, a["titre"]))
-    return list(index.values())
+    # Numéro de chaque saison dans la série (qualificatif P1545 de sa déclaration P179).
+    if saisons_a_lire:
+        for sid, saison in entites(list(saisons_a_lire)).items():
+            numero = next((qualificatif_numero(d) for d in saison.get("claims", {}).get("P179", [])
+                           if qualificatif_numero(d)), None)
+            for app in episodes.values():
+                if app["_saison_id"] == sid:
+                    app["saison"] = numero
 
-
-def lieux_vagues(qids: set[str]) -> set[str]:
-    vagues: set[str] = set()
-    liste = sorted(qids)
-    for i in range(0, len(liste), 150):  # par paquets, pour garder des requêtes courtes
-        r = appel("GET", SPARQL, params={
-            "query": REQUETE_VAGUES % " ".join(f"wd:{q}" for q in liste[i:i + 150]), "format": "json",
-        }, timeout=60)
-        vagues |= {dernier(b["lieu"]["value"]) for b in r.json()["results"]["bindings"]}
-        time.sleep(1)
-    return vagues
+    sortie = []
+    for lid, fiche in entites(list(lieux)).items():
+        coords = valeurs(fiche, "P625")
+        if not coords or set(ids_de(fiche, "P31")) & VAGUES or valeurs(fiche, "P1082"):
+            continue
+        image = valeurs(fiche, "P18")
+        apps = [{k: v for k, v in a.items() if not k.startswith("_")} for a in apparitions.get(lid, [])]
+        apps.sort(key=lambda a: (a["saison"] or 0, a["episode"] or 0, a["titre"]))
+        sortie.append({
+            "qid": lid,
+            "nom": libelle(fiche),
+            "lat": round(coords[0]["latitude"], 5),
+            "lon": round(coords[0]["longitude"], 5),
+            "propriete": lieux[lid],
+            # Special:FilePath redirige vers la miniature ; la licence est sur la page du fichier.
+            "image": ("https://commons.wikimedia.org/wiki/Special:FilePath/"
+                      + image[0].replace(" ", "_") + "?width=640") if image else None,
+            "apparitions": apps,
+        })
+    print(f"  {qid} : {len(ids_parties)} films ou épisodes, {len(lieux)} lieux trouvés, "
+          f"{len(sortie)} gardés, {sum(1 for l in sortie if l['apparitions'])} avec épisode")
+    return sortie
 
 
 def main() -> None:
@@ -177,42 +190,30 @@ def main() -> None:
     cache_path = RACINE / "data/wikidata.json"
     cache = json.loads(cache_path.read_text(encoding="utf-8")) if cache_path.exists() else {}
 
-    correspondances = {}
+    resultat = {}
     for o in catalogue["oeuvres"]:
-        qid = o.get("wikidata") or cache.get(o["slug"], {}).get("qid")
+        precedent = cache.get(o["slug"], {})
+        qid = o.get("wikidata") or precedent.get("qid")
         auto = not o.get("wikidata")
-        if not qid:
-            try:
-                qid = chercher_qid(o)
-            except requests.RequestException as e:  # une œuvre en échec n'arrête pas les autres
-                print(f"[!] Recherche impossible pour {o['titre']} : {e}")
-        if qid:
-            correspondances[o["slug"]] = (qid, auto)
-        else:
-            print(f"[!] Aucun QID trouvé pour {o['titre']}")
-
-    precedent = {v["qid"]: v["lieux"] for v in cache.values() if v.get("qid")}
-    lieux: dict[str, list[dict]] = {}
-    for qid, _ in correspondances.values():
         try:
-            lieux[qid] = lieux_oeuvre(qid)
-        except requests.RequestException as e:  # une œuvre en échec garde ses lieux précédents
-            print(f"[!] Lieux de {qid} indisponibles, version précédente conservée : {e}")
-            lieux[qid] = precedent.get(qid, [])
-        time.sleep(1)
-    try:
-        vagues = lieux_vagues({l["qid"] for ls in lieux.values() for l in ls})
-        lieux = {q: [l for l in ls if l["qid"] not in vagues] for q, ls in lieux.items()}
-    except requests.RequestException as e:
-        print(f"[!] Tri des lieux vagues impossible, lieux gardés tels quels : {e}")
-    # Les QID trouvés sont enregistrés même sans lieux : le prochain passage ne les recherche plus.
-    resultat = {
-        slug: {"qid": qid, "a_verifier": auto, "lieux": lieux.get(qid, [])}
-        for slug, (qid, auto) in correspondances.items()
-    }
+            qid = qid or chercher_qid(o)
+            if not qid:
+                print(f"[!] Aucun QID trouvé pour {o['titre']}")
+                continue
+            lieux = lieux_oeuvre(qid)
+        except (requests.RequestException, KeyError, ValueError) as e:
+            # Une œuvre en échec garde ses données précédentes et n'arrête pas les autres.
+            print(f"[!] {o['titre']} : {e} ; version précédente conservée")
+            if precedent:
+                resultat[o["slug"]] = precedent
+            continue
+        # Les QID trouvés sont enregistrés : le prochain passage ne les recherche plus.
+        resultat[o["slug"]] = {"qid": qid, "a_verifier": auto, "lieux": lieux}
+
     cache_path.write_text(json.dumps(resultat, ensure_ascii=False, indent=1), encoding="utf-8")
     total = sum(len(v["lieux"]) for v in resultat.values())
-    print(f"{len(resultat)} œuvres rapprochées, {total} lieux Wikidata enregistrés.")
+    avec = sum(1 for v in resultat.values() for l in v["lieux"] if l.get("apparitions"))
+    print(f"{len(resultat)} œuvres rapprochées, {total} lieux Wikidata enregistrés, {avec} avec film ou épisode.")
 
 
 if __name__ == "__main__":
