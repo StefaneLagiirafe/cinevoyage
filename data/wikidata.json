@@ -9,16 +9,48 @@
   "a_verifier": true,
   "lieux": [
    {
-    "qid": "Q31683747",
-    "nom": "Mount Sunday",
-    "lat": -43.548,
-    "lon": 170.893,
+    "qid": "Q1048696",
+    "nom": "Waiau",
+    "lat": -45.4405,
+    "lon": 167.68704,
     "propriete": "tournage",
-    "image": "http://commons.wikimedia.org/wiki/Special:FilePath/EMC%20Walk%20Mt%20Sunday%20-%20Lord%20of%20Rings%20Location.jpg?width=640",
+    "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Waiau_River.jpg?width=640",
     "apparitions": [
      {
-      "qid": "Q164963",
-      "titre": "Le Seigneur des anneaux : Les Deux Tours",
+      "qid": "Q127367",
+      "titre": "Le Seigneur des anneaux : La Communauté de l'anneau",
+      "saison": null,
+      "episode": null
+     }
+    ]
+   },
+   {
+    "qid": "Q1468395",
+    "nom": "lacs Mavora",
+    "lat": -45.25556,
+    "lon": 168.16806,
+    "propriete": "tournage",
+    "image": "https://commons.wikimedia.org/wiki/Special:FilePath/North_Mavora_Lake_(388784824).jpg?width=640",
+    "apparitions": [
+     {
+      "qid": "Q127367",
+      "titre": "Le Seigneur des anneaux : La Communauté de l'anneau",
+      "saison": null,
+      "episode": null
+     }
+    ]
+   },
+   {
+    "qid": "Q1747631",
+    "nom": "Skippers Canyon",
+    "lat": -44.8789,
+    "lon": 168.626,
+    "propriete": "tournage",
+    "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Skippers_Bridge_in_Skippers_Canyon.jpg?width=640",
+    "apparitions": [
+     {
+      "qid": "Q127367",
+      "titre": "Le Seigneur des anneaux : La Communauté de l'anneau",
       "saison": null,
       "episode": null
      }
@@ -30,7 +62,7 @@
     "lat": -37.8575,
     "lon": 175.67972,
     "propriete": "tournage",
-    "image": "http://commons.wikimedia.org/wiki/Special:FilePath/Hobbit%20holes%20reflected%20in%20water.jpg?width=640",
+    "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Hobbit_holes_reflected_in_water.jpg?width=640",
     "apparitions": [
      {
       "qid": "Q127367",
@@ -55,6 +87,70 @@
       "episode": null
      }
     ]
+   },
+   {
+    "qid": "Q31683747",
+    "nom": "Mount Sunday",
+    "lat": -43.548,
+    "lon": 170.893,
+    "propriete": "tournage",
+    "image": "https://commons.wikimedia.org/wiki/Special:FilePath/EMC_Walk_Mt_Sunday_-_Lord_of_Rings_Location.jpg?width=640",
+    "apparitions": [
+     {
+      "qid": "Q164963",
+      "titre": "Le Seigneur des anneaux : Les Deux Tours",
+      "saison": null,
+      "episode": null
+     }
+    ]
+   },
+   {
+    "qid": "Q6922586",
+    "nom": "Station de ski de Mont Olympus",
+    "lat": -43.19245,
+    "lon": 171.60634,
+    "propriete": "tournage",
+    "image": null,
+    "apparitions": [
+     {
+      "qid": "Q127367",
+      "titre": "Le Seigneur des anneaux : La Communauté de l'anneau",
+      "saison": null,
+      "episode": null
+     }
+    ]
+   },
+   {
+    "qid": "Q7134183",
+    "nom": "Paradise",
+    "lat": -44.72351,
+    "lon": 168.36416,
+    "propriete": "tournage",
+    "image": null,
+    "apparitions": [
+     {
+      "qid": "Q127367",
+      "titre": "Le Seigneur des anneaux : La Communauté de l'anneau",
+      "saison": null,
+      "episode": null
+     }
+    ]
+   },
+   {
+    "qid": "Q877719",
+    "nom": "parc national de Fiordland",
+    "lat": -45.386,
+    "lon": 167.347,
+    "propriete": "tournage",
+    "image": "https://commons.wikimedia.org/wiki/Special:FilePath/On_Lake_Te_Anau.jpg?width=640",
+    "apparitions": [
+     {
+      "qid": "Q127367",
+      "titre": "Le Seigneur des anneaux : La Communauté de l'anneau",
+      "saison": null,
+      "episode": null
+     }
+    ]
    }
   ]
  },
@@ -63,12 +159,52 @@
   "a_verifier": true,
   "lieux": [
    {
+    "qid": "Q1315012",
+    "nom": "Snæfellsjökull",
+    "lat": 64.80712,
+    "lon": -23.77623,
+    "propriete": "tournage",
+    "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Snæfellsjökull_in_the_Morning_(7622876302)_(cropped).jpg?width=640",
+    "apparitions": [
+     {
+      "qid": "Q5824994",
+      "titre": "The Ghost of Harrenhal",
+      "saison": 2,
+      "episode": 5
+     }
+    ]
+   },
+   {
+    "qid": "Q1431801",
+    "nom": "fort Ricasoli",
+    "lat": 35.8975,
+    "lon": 14.52583,
+    "propriete": "tournage",
+    "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Fuerte_Ricasoli,_Kalkara,_isla_de_Malta,_Malta,_2021-08-25,_DD_200.jpg?width=640",
+    "apparitions": [
+     {
+      "qid": "Q2707812",
+      "titre": "Lord Snow",
+      "saison": 1,
+      "episode": 3
+     }
+    ]
+   },
+   {
     "qid": "Q794354",
     "nom": "Fenêtre d'Azur",
     "lat": 36.05352,
     "lon": 14.18846,
     "propriete": "tournage",
-    "image": "http://commons.wikimedia.org/wiki/Special:FilePath/Azure%20Windownew.JPG?width=640"
+    "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Azure_Windownew.JPG?width=640",
+    "apparitions": [
+     {
+      "qid": "Q2614622",
+      "titre": "L'hiver vient",
+      "saison": 1,
+      "episode": 1
+     }
+    ]
    }
   ]
  },
@@ -77,20 +213,22 @@
   "a_verifier": true,
   "lieux": [
    {
-    "qid": "Q2683164",
-    "nom": "Ermont - Eaubonne",
-    "lat": 48.98056,
-    "lon": 2.27167,
-    "propriete": "tournage",
-    "image": "http://commons.wikimedia.org/wiki/Special:FilePath/Gare%20d%20Ermont%20-%20Eaubonne%20-%20Facade%20sud%2004.jpg?width=640"
-   },
-   {
     "qid": "Q25393560",
     "nom": "Porte des Lilas - Cinéma",
     "lat": 48.87722,
     "lon": 2.40667,
     "propriete": "tournage",
-    "image": "http://commons.wikimedia.org/wiki/Special:FilePath/Station%20Cin%C3%A9ma%20RATP%20aux%20JEP%202024%2009.jpg?width=640"
+    "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Station_Cinéma_RATP_aux_JEP_2024_09.jpg?width=640",
+    "apparitions": []
+   },
+   {
+    "qid": "Q2683164",
+    "nom": "Ermont - Eaubonne",
+    "lat": 48.98056,
+    "lon": 2.27167,
+    "propriete": "tournage",
+    "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Gare_d_Ermont_-_Eaubonne_-_Voies_vers_Paris-Nord_02.jpg?width=640",
+    "apparitions": []
    }
   ]
  },
@@ -99,212 +237,13 @@
   "a_verifier": true,
   "lieux": [
    {
-    "qid": "Q2946",
-    "nom": "château de Versailles",
-    "lat": 48.80472,
-    "lon": 2.12028,
-    "propriete": "tournage",
-    "image": "http://commons.wikimedia.org/wiki/Special:FilePath/Vue%20a%C3%A9rienne%20du%20domaine%20de%20Versailles%20par%20ToucanWings%20-%20Creative%20Commons%20By%20Sa%203.0%20-%20083.jpg?width=640"
-   },
-   {
-    "qid": "Q46280",
-    "nom": "aéroport Paris-Charles-de-Gaulle",
-    "lat": 49.00972,
-    "lon": 2.54778,
-    "propriete": "tournage",
-    "image": "http://commons.wikimedia.org/wiki/Special:FilePath/Aeroport%20de%20Roissy.JPG?width=640"
-   },
-   {
-    "qid": "Q187840",
-    "nom": "palais Garnier",
-    "lat": 48.87194,
-    "lon": 2.33167,
-    "propriete": "tournage",
-    "image": "http://commons.wikimedia.org/wiki/Special:FilePath/Paris%20Palais%20Garnier%202010-04-06%2016.55.07.jpg?width=640"
-   },
-   {
-    "qid": "Q390418",
-    "nom": "pont Alexandre-III",
-    "lat": 48.86361,
-    "lon": 2.31361,
-    "propriete": "tournage",
-    "image": "http://commons.wikimedia.org/wiki/Special:FilePath/Pont%20Alexandre%20III%20from%20pont%20de%20la%20Concorde%2C%20Paris%2017%20May%202012.jpg?width=640"
-   },
-   {
-    "qid": "Q537149",
-    "nom": "grand hôtel du Cap-Ferrat",
-    "lat": 43.67639,
-    "lon": 7.33139,
-    "propriete": "tournage",
-    "image": "http://commons.wikimedia.org/wiki/Special:FilePath/Cap-Ferrat%20-%20Avenue%20de%20la%20Corniche%20-%20View%20NNW%20on%20Grand%20Hotel%20du%20Cap%20Ferrat.jpg?width=640"
-   },
-   {
-    "qid": "Q692839",
-    "nom": "fontaine Saint-Michel",
-    "lat": 48.85314,
-    "lon": 2.3437,
-    "propriete": "tournage",
-    "image": "http://commons.wikimedia.org/wiki/Special:FilePath/Fontaine%20Saint-Michel%2C%20Paris%2025%20June%202016.jpg?width=640"
-   },
-   {
-    "qid": "Q747541",
-    "nom": "Paris-Lyon",
-    "lat": 48.84472,
-    "lon": 2.37361,
-    "propriete": "tournage",
-    "image": "http://commons.wikimedia.org/wiki/Special:FilePath/P1210896%20Paris%20XII%20gare%20de%20Lyon%20rwk.jpg?width=640"
-   },
-   {
-    "qid": "Q757180",
-    "nom": "Paris-Est",
-    "lat": 48.87694,
-    "lon": 2.35917,
-    "propriete": "tournage",
-    "image": "http://commons.wikimedia.org/wiki/Special:FilePath/Paris-Gare%20de%20l%27Est-2009.jpg?width=640"
-   },
-   {
-    "qid": "Q899223",
-    "nom": "Pavillons de Bercy",
-    "lat": 48.83306,
-    "lon": 2.38889,
-    "propriete": "tournage",
-    "image": "http://commons.wikimedia.org/wiki/Special:FilePath/Mus%C3%A9e%20des%20Arts%20forains%20Paris%2012e%20001.jpg?width=640"
-   },
-   {
     "qid": "Q1025686",
     "nom": "café de Flore",
     "lat": 48.85389,
     "lon": 2.3325,
     "propriete": "tournage",
-    "image": "http://commons.wikimedia.org/wiki/Special:FilePath/Caf%C3%A9%20de%20Flore%2C%20172%20boulevard%20Saint-Germain%2C%20Paris%206e.jpg?width=640"
-   },
-   {
-    "qid": "Q1235554",
-    "nom": "Maxim's",
-    "lat": 48.86731,
-    "lon": 2.32222,
-    "propriete": "tournage",
-    "image": "http://commons.wikimedia.org/wiki/Special:FilePath/Maxim%27s%2C%207%20Rue%20Royale%2C%2075008%20Paris%2C%2014%20September%202019.jpg?width=640"
-   },
-   {
-    "qid": "Q1329141",
-    "nom": "pont des Arts",
-    "lat": 48.85833,
-    "lon": 2.33778,
-    "propriete": "tournage",
-    "image": "http://commons.wikimedia.org/wiki/Special:FilePath/Pont%20des%20Arts%20and%20the%20Palais%20du%20Louvre%2C%20Paris%20July%202013.jpg?width=640"
-   },
-   {
-    "qid": "Q1445889",
-    "nom": "La Coupole",
-    "lat": 48.8424,
-    "lon": 2.32806,
-    "propriete": "tournage",
-    "image": "http://commons.wikimedia.org/wiki/Special:FilePath/La%20Coupole%20-%20Paris.JPG?width=640"
-   },
-   {
-    "qid": "Q1583447",
-    "nom": "galerie des Glaces",
-    "lat": 48.80483,
-    "lon": 2.12033,
-    "propriete": "tournage",
-    "image": "http://commons.wikimedia.org/wiki/Special:FilePath/Chateau%20Versailles%20Galerie%20des%20Glaces.jpg?width=640"
-   },
-   {
-    "qid": "Q1583780",
-    "nom": "La Samaritaine",
-    "lat": 48.85889,
-    "lon": 2.34208,
-    "propriete": "tournage",
-    "image": "http://commons.wikimedia.org/wiki/Special:FilePath/Grand%20Magasin%20Samaritaine%20-%20Paris%20I%20%28FR75%29%20-%202025-09-03%20-%201.jpg?width=640"
-   },
-   {
-    "qid": "Q1810254",
-    "nom": "Le Train bleu",
-    "lat": 48.845,
-    "lon": 2.37333,
-    "propriete": "tournage",
-    "image": "http://commons.wikimedia.org/wiki/Special:FilePath/Train%20bleu%2001.jpg?width=640"
-   },
-   {
-    "qid": "Q1862280",
-    "nom": "Villefranche-sur-Mer",
-    "lat": 43.70696,
-    "lon": 7.31428,
-    "propriete": "tournage",
-    "image": "http://commons.wikimedia.org/wiki/Special:FilePath/TER%20Gare%20de%20Villefranche%20sur%20Mer%20%2806%29.JPG?width=640"
-   },
-   {
-    "qid": "Q2375304",
-    "nom": "Plaza Athénée",
-    "lat": 48.8663,
-    "lon": 2.30435,
-    "propriete": "tournage",
-    "image": "http://commons.wikimedia.org/wiki/Special:FilePath/Plaza%20Ath%C3%A9n%C3%A9e%2C%20avenue%20Montaigne%2C%20Paris%208e.jpg?width=640"
-   },
-   {
-    "qid": "Q2381141",
-    "nom": "Le Trianon",
-    "lat": 48.88284,
-    "lon": 2.34306,
-    "propriete": "tournage",
-    "image": "http://commons.wikimedia.org/wiki/Special:FilePath/Le%20Trianon%2C%2080%20boulevard%20de%20Rochechouart%2C%20Paris%2018e.jpg?width=640"
-   },
-   {
-    "qid": "Q2896854",
-    "nom": "Le Grand Véfour",
-    "lat": 48.8661,
-    "lon": 2.3379,
-    "propriete": "tournage",
-    "image": "http://commons.wikimedia.org/wiki/Special:FilePath/Paris%20Palais%20Royal%20Restaurant%20Grand%20V%C3%A9four%208.jpg?width=640"
-   },
-   {
-    "qid": "Q2970710",
-    "nom": "château de Sonnay",
-    "lat": 47.1614,
-    "lon": 0.32583,
-    "propriete": "tournage",
-    "image": null
-   },
-   {
-    "qid": "Q3220985",
-    "nom": "Le Champo — Espace Jacques-Tati",
-    "lat": 48.85004,
-    "lon": 2.34314,
-    "propriete": "tournage",
-    "image": "http://commons.wikimedia.org/wiki/Special:FilePath/Le%20Champollion.JPG?width=640"
-   },
-   {
-    "qid": "Q3451167",
-    "nom": "rue de l'Abreuvoir",
-    "lat": 48.8882,
-    "lon": 2.33892,
-    "propriete": "tournage",
-    "image": "http://commons.wikimedia.org/wiki/Special:FilePath/Rue%20de%20l%27Abreuvoir.jpg?width=640"
-   },
-   {
-    "qid": "Q3451821",
-    "nom": "rue des Fossés-Saint-Jacques",
-    "lat": 48.8456,
-    "lon": 2.34433,
-    "propriete": "tournage",
-    "image": "http://commons.wikimedia.org/wiki/Special:FilePath/PB010320%20Paris%20V%20Rue%20des%20Foss%C3%A9s%20St%20Jacques%20reductwk.JPG?width=640"
-   },
-   {
-    "qid": "Q56255196",
-    "nom": "Atelier des Lumières",
-    "lat": 48.86162,
-    "lon": 2.38083,
-    "propriete": "tournage",
-    "image": "http://commons.wikimedia.org/wiki/Special:FilePath/Atelier%20des%20Lumi%C3%A8res%20Klimt.jpg?width=640"
-   },
-   {
-    "qid": "Q61977615",
-    "nom": "Hôtel d’Évreux",
-    "lat": 48.86829,
-    "lon": 2.32925,
-    "propriete": "tournage",
-    "image": "http://commons.wikimedia.org/wiki/Special:FilePath/H%C3%B4tel%20%C3%89vreux.jpg?width=640"
+    "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Café_de_Flore,_172_boulevard_Saint-Germain,_Paris_6e.jpg?width=640",
+    "apparitions": []
    },
    {
     "qid": "Q103456427",
@@ -312,7 +251,305 @@
     "lat": 48.88799,
     "lon": 2.33967,
     "propriete": "tournage",
-    "image": "http://commons.wikimedia.org/wiki/Special:FilePath/Montmartre%20Maison%20Rose%20002.JPG?width=640"
+    "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Montmartre_Maison_Rose_002.JPG?width=640",
+    "apparitions": []
+   },
+   {
+    "qid": "Q1235554",
+    "nom": "Maxim's",
+    "lat": 48.86731,
+    "lon": 2.32222,
+    "propriete": "tournage",
+    "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Maxim's,_7_Rue_Royale,_75008_Paris,_14_September_2019.jpg?width=640",
+    "apparitions": []
+   },
+   {
+    "qid": "Q1329141",
+    "nom": "pont des Arts",
+    "lat": 48.85833,
+    "lon": 2.33778,
+    "propriete": "tournage",
+    "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Pont_des_Arts_and_the_Palais_du_Louvre,_Paris_July_2013.jpg?width=640",
+    "apparitions": []
+   },
+   {
+    "qid": "Q1445889",
+    "nom": "La Coupole",
+    "lat": 48.8424,
+    "lon": 2.32806,
+    "propriete": "tournage",
+    "image": "https://commons.wikimedia.org/wiki/Special:FilePath/La_Coupole_-_Paris.JPG?width=640",
+    "apparitions": []
+   },
+   {
+    "qid": "Q1583447",
+    "nom": "galerie des Glaces",
+    "lat": 48.80483,
+    "lon": 2.12033,
+    "propriete": "tournage",
+    "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Chateau_Versailles_Galerie_des_Glaces.jpg?width=640",
+    "apparitions": []
+   },
+   {
+    "qid": "Q1583780",
+    "nom": "La Samaritaine",
+    "lat": 48.85889,
+    "lon": 2.34208,
+    "propriete": "tournage",
+    "image": "https://commons.wikimedia.org/wiki/Special:FilePath/La_Samaritaine_and_Statue_of_Henri_IV.jpg?width=640",
+    "apparitions": []
+   },
+   {
+    "qid": "Q1810254",
+    "nom": "Le Train bleu",
+    "lat": 48.845,
+    "lon": 2.37333,
+    "propriete": "tournage",
+    "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Train_bleu_01.jpg?width=640",
+    "apparitions": []
+   },
+   {
+    "qid": "Q1862280",
+    "nom": "Villefranche-sur-Mer",
+    "lat": 43.70696,
+    "lon": 7.31428,
+    "propriete": "tournage",
+    "image": "https://commons.wikimedia.org/wiki/Special:FilePath/TER_Gare_de_Villefranche_sur_Mer_(06).JPG?width=640",
+    "apparitions": []
+   },
+   {
+    "qid": "Q187840",
+    "nom": "palais Garnier",
+    "lat": 48.87194,
+    "lon": 2.33167,
+    "propriete": "tournage",
+    "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Paris_Opera_full_frontal_architecture,_May_2009.jpg?width=640",
+    "apparitions": []
+   },
+   {
+    "qid": "Q2375304",
+    "nom": "Plaza Athénée",
+    "lat": 48.8663,
+    "lon": 2.30435,
+    "propriete": "tournage",
+    "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Plaza_Athénée,_avenue_Montaigne,_Paris_8e.jpg?width=640",
+    "apparitions": []
+   },
+   {
+    "qid": "Q2381141",
+    "nom": "Le Trianon",
+    "lat": 48.88284,
+    "lon": 2.34306,
+    "propriete": "tournage",
+    "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Le_Trianon,_80_boulevard_de_Rochechouart,_Paris_18e.jpg?width=640",
+    "apparitions": []
+   },
+   {
+    "qid": "Q2720522",
+    "nom": "parvis Notre-Dame - place Jean-Paul-II",
+    "lat": 48.85351,
+    "lon": 2.34839,
+    "propriete": "tournage",
+    "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Parvis_Notre-Dame_-_Place_Jean-Paul_II_from_Notre-Dame_de_Paris_2011.jpg?width=640",
+    "apparitions": []
+   },
+   {
+    "qid": "Q2896854",
+    "nom": "Le Grand Véfour",
+    "lat": 48.8661,
+    "lon": 2.3379,
+    "propriete": "tournage",
+    "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Paris_Palais_Royal_Restaurant_Grand_Véfour_8.jpg?width=640",
+    "apparitions": []
+   },
+   {
+    "qid": "Q2946",
+    "nom": "château de Versailles",
+    "lat": 48.80472,
+    "lon": 2.12028,
+    "propriete": "tournage",
+    "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Vue_aérienne_du_domaine_de_Versailles_par_ToucanWings_-_Creative_Commons_By_Sa_3.0_-_083.jpg?width=640",
+    "apparitions": []
+   },
+   {
+    "qid": "Q2970710",
+    "nom": "château de Sonnay",
+    "lat": 47.1614,
+    "lon": 0.32583,
+    "propriete": "tournage",
+    "image": null,
+    "apparitions": []
+   },
+   {
+    "qid": "Q3162586",
+    "nom": "jardin du Palais-Royal",
+    "lat": 48.865,
+    "lon": 2.33775,
+    "propriete": "tournage",
+    "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Jardins_du_Palais_Royal.JPG?width=640",
+    "apparitions": []
+   },
+   {
+    "qid": "Q3220985",
+    "nom": "Le Champo — Espace Jacques-Tati",
+    "lat": 48.85004,
+    "lon": 2.34314,
+    "propriete": "tournage",
+    "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Le_Champollion.JPG?width=640",
+    "apparitions": []
+   },
+   {
+    "qid": "Q3389781",
+    "nom": "place Dalida",
+    "lat": 48.88853,
+    "lon": 2.33806,
+    "propriete": "tournage",
+    "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Place_Dalida,_Paris_12_September_2006.jpg?width=640",
+    "apparitions": []
+   },
+   {
+    "qid": "Q3390268",
+    "nom": "place de Valois",
+    "lat": 48.8632,
+    "lon": 2.33812,
+    "propriete": "tournage",
+    "image": "https://commons.wikimedia.org/wiki/Special:FilePath/P1050236_Paris_Ier_place_de_Valois_rwk.JPG?width=640",
+    "apparitions": []
+   },
+   {
+    "qid": "Q3390301",
+    "nom": "place de l'Estrapade",
+    "lat": 48.8452,
+    "lon": 2.34483,
+    "propriete": "tournage",
+    "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Place_de_l'Estrapade_2.JPG?width=640",
+    "apparitions": []
+   },
+   {
+    "qid": "Q3390667",
+    "nom": "place du Panthéon",
+    "lat": 48.84645,
+    "lon": 2.34508,
+    "propriete": "tournage",
+    "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Paris_75005_Place_du_Panthéon_20160417_(3).jpg?width=640",
+    "apparitions": []
+   },
+   {
+    "qid": "Q3451167",
+    "nom": "rue de l'Abreuvoir",
+    "lat": 48.8882,
+    "lon": 2.33892,
+    "propriete": "tournage",
+    "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Rue_de_l'Abreuvoir.jpg?width=640",
+    "apparitions": []
+   },
+   {
+    "qid": "Q3451821",
+    "nom": "rue des Fossés-Saint-Jacques",
+    "lat": 48.8456,
+    "lon": 2.34433,
+    "propriete": "tournage",
+    "image": "https://commons.wikimedia.org/wiki/Special:FilePath/PB010320_Paris_V_Rue_des_Fossés_St_Jacques_reductwk.JPG?width=640",
+    "apparitions": []
+   },
+   {
+    "qid": "Q390418",
+    "nom": "pont Alexandre-III",
+    "lat": 48.86361,
+    "lon": 2.31361,
+    "propriete": "tournage",
+    "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Pont_Alexandre_III_from_pont_de_la_Concorde,_Paris_17_May_2012.jpg?width=640",
+    "apparitions": []
+   },
+   {
+    "qid": "Q46280",
+    "nom": "aéroport Paris-Charles-de-Gaulle",
+    "lat": 49.00972,
+    "lon": 2.54778,
+    "propriete": "tournage",
+    "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Aeroport_de_Roissy.JPG?width=640",
+    "apparitions": []
+   },
+   {
+    "qid": "Q537149",
+    "nom": "grand hôtel du Cap-Ferrat",
+    "lat": 43.67639,
+    "lon": 7.33139,
+    "propriete": "tournage",
+    "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Cap-Ferrat_-_Avenue_de_la_Corniche_-_View_NNW_on_Grand_Hotel_du_Cap_Ferrat.jpg?width=640",
+    "apparitions": []
+   },
+   {
+    "qid": "Q56255196",
+    "nom": "Atelier des Lumières",
+    "lat": 48.86162,
+    "lon": 2.38083,
+    "propriete": "tournage",
+    "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Atelier_des_Lumières_Klimt.jpg?width=640",
+    "apparitions": []
+   },
+   {
+    "qid": "Q61977615",
+    "nom": "Hôtel d’Évreux",
+    "lat": 48.86829,
+    "lon": 2.32925,
+    "propriete": "tournage",
+    "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Hôtel_Évreux.jpg?width=640",
+    "apparitions": []
+   },
+   {
+    "qid": "Q692839",
+    "nom": "fontaine Saint-Michel",
+    "lat": 48.85314,
+    "lon": 2.3437,
+    "propriete": "tournage",
+    "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Fontaine_Saint-Michel,_Paris_25_June_2016.jpg?width=640",
+    "apparitions": []
+   },
+   {
+    "qid": "Q747541",
+    "nom": "Paris-Lyon",
+    "lat": 48.84472,
+    "lon": 2.37361,
+    "propriete": "tournage",
+    "image": "https://commons.wikimedia.org/wiki/Special:FilePath/P1210896_Paris_XII_gare_de_Lyon_rwk.jpg?width=640",
+    "apparitions": []
+   },
+   {
+    "qid": "Q757180",
+    "nom": "Paris-Est",
+    "lat": 48.87694,
+    "lon": 2.35917,
+    "propriete": "tournage",
+    "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Paris-Gare_de_l'Est-2009.jpg?width=640",
+    "apparitions": []
+   },
+   {
+    "qid": "Q860172",
+    "nom": "canal Saint-Martin",
+    "lat": 48.84722,
+    "lon": 2.36667,
+    "propriete": "tournage",
+    "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Paris_Canal_St-Martin_écluses_Récollets_2013.jpg?width=640",
+    "apparitions": []
+   },
+   {
+    "qid": "Q898629",
+    "nom": "place des Vosges",
+    "lat": 48.85556,
+    "lon": 2.36556,
+    "propriete": "tournage",
+    "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Place_des_Vosges_vue_aérienne.png?width=640",
+    "apparitions": []
+   },
+   {
+    "qid": "Q899223",
+    "nom": "Pavillons de Bercy",
+    "lat": 48.83306,
+    "lon": 2.38889,
+    "propriete": "tournage",
+    "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Musée_des_Arts_forains_Paris_12e_001.jpg?width=640",
+    "apparitions": []
    }
   ]
  },
@@ -321,12 +558,22 @@
   "a_verifier": true,
   "lieux": [
    {
-    "qid": "Q72081",
-    "nom": "Ealing Studios",
-    "lat": 51.50917,
-    "lon": -0.3075,
+    "qid": "Q1320427",
+    "nom": "château d'Alnwick",
+    "lat": 55.41578,
+    "lon": -1.70608,
     "propriete": "tournage",
-    "image": "http://commons.wikimedia.org/wiki/Special:FilePath/Ealing%20Studios%20London%20England.jpg?width=640"
+    "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Castle_at_Alnwick_panorama_(27201950193).jpg?width=640",
+    "apparitions": []
+   },
+   {
+    "qid": "Q1508450",
+    "nom": "château de Highclere",
+    "lat": 51.3267,
+    "lon": -1.36139,
+    "propriete": "tournage",
+    "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Highclere_Castle_(April_2011).jpg?width=640",
+    "apparitions": []
    },
    {
     "qid": "Q15225335",
@@ -334,7 +581,8 @@
     "lat": 51.0461,
     "lon": -0.0446,
     "propriete": "tournage",
-    "image": "http://commons.wikimedia.org/wiki/Special:FilePath/Horsted%20Keynes%20station%20sign%20and%20Sharpthorn.JPG?width=640"
+    "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Horsted_Keynes_station_sign_and_Sharpthorn.JPG?width=640",
+    "apparitions": []
    },
    {
     "qid": "Q16255974",
@@ -342,7 +590,26 @@
     "lat": 51.3315,
     "lon": -0.46388,
     "propriete": "tournage",
-    "image": "http://commons.wikimedia.org/wiki/Special:FilePath/Byfleet%20Manor%20House%20%28geograph%203492825%29.jpg?width=640"
+    "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Byfleet_Manor_House_(geograph_3492825).jpg?width=640",
+    "apparitions": []
+   },
+   {
+    "qid": "Q72081",
+    "nom": "Ealing Studios",
+    "lat": 51.50917,
+    "lon": -0.3075,
+    "propriete": "tournage",
+    "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Ealing_Studios_London_England.jpg?width=640",
+    "apparitions": []
+   },
+   {
+    "qid": "Q7587016",
+    "nom": "chartreuse de Coventry",
+    "lat": 52.40103,
+    "lon": -1.49475,
+    "propriete": "tournage",
+    "image": "https://commons.wikimedia.org/wiki/Special:FilePath/WTC_Dumbledore's_Army_Charterhouse6.JPG?width=640",
+    "apparitions": []
    }
   ]
  },
@@ -351,12 +618,22 @@
   "a_verifier": true,
   "lieux": [
    {
+    "qid": "Q171132",
+    "nom": "Cyclades",
+    "lat": 37,
+    "lon": 25.16667,
+    "propriete": "action",
+    "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Despotikó_Antíparos_Páros_Náxos_aerial.jpg?width=640",
+    "apparitions": []
+   },
+   {
     "qid": "Q1814818",
     "nom": "Lloyd’s Building",
     "lat": 51.51306,
     "lon": -0.0825,
     "propriete": "tournage",
-    "image": "http://commons.wikimedia.org/wiki/Special:FilePath/Lloyds%20building%20taken%202011.jpg?width=640"
+    "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Lloyd's_building.jpg?width=640",
+    "apparitions": []
    }
   ]
  },
@@ -375,7 +652,7 @@
     "lat": 45.96506,
     "lon": 9.20247,
     "propriete": "tournage",
-    "image": "http://commons.wikimedia.org/wiki/Special:FilePath/Tremezzina%20-%20Villa%20del%20Balbianello%20-%202024-09-08%2016-26-39%20007.jpg?width=640",
+    "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Tremezzina_-_Villa_del_Balbianello_-_2024-09-08_16-26-39_007.jpg?width=640",
     "apparitions": [
      {
       "qid": "Q1192034",
@@ -402,16 +679,16 @@
   "a_verifier": true,
   "lieux": [
    {
-    "qid": "Q2298322",
-    "nom": "Weald",
-    "lat": 51.0,
-    "lon": 0.4,
+    "qid": "Q183395",
+    "nom": "chutes du Reichenbach",
+    "lat": 46.71361,
+    "lon": 8.18306,
     "propriete": "action",
-    "image": "http://commons.wikimedia.org/wiki/Special:FilePath/Surrey%20south%20downs.jpg?width=640",
+    "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Schattenhalb_Reichenbachfall_7-05-2024_10-56-28.jpg?width=640",
     "apparitions": [
      {
-      "qid": "Q2092914",
-      "titre": "Peter le Noir",
+      "qid": "Q228119",
+      "titre": "Le Dernier Problème",
       "saison": null,
       "episode": null
      }
@@ -423,11 +700,65 @@
     "lat": 51.52333,
     "lon": -0.15833,
     "propriete": "action",
-    "image": "http://commons.wikimedia.org/wiki/Special:FilePath/221B%20Baker%20Street%20from%20inside.jpg?width=640",
+    "image": "https://commons.wikimedia.org/wiki/Special:FilePath/221B_Baker_Street,_London_-_Sherlock_Holmes_Museum.jpg?width=640",
     "apparitions": [
      {
       "qid": "Q2089920",
       "titre": "L'Entrepreneur de Norwood",
+      "saison": null,
+      "episode": null
+     }
+    ]
+   },
+   {
+    "qid": "Q214823",
+    "nom": "Dartmoor",
+    "lat": 50.56667,
+    "lon": -4,
+    "propriete": "action",
+    "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Dartmoor_Prison.jpg?width=640",
+    "apparitions": [
+     {
+      "qid": "Q1151761",
+      "titre": "Flamme d'Argent",
+      "saison": null,
+      "episode": null
+     },
+     {
+      "qid": "Q45192",
+      "titre": "Le Chien des Baskerville",
+      "saison": null,
+      "episode": null
+     }
+    ]
+   },
+   {
+    "qid": "Q2265962",
+    "nom": "South Norwood",
+    "lat": 51.3995,
+    "lon": -0.0747,
+    "propriete": "action",
+    "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Clocktower8.JPG?width=640",
+    "apparitions": [
+     {
+      "qid": "Q2089920",
+      "titre": "L'Entrepreneur de Norwood",
+      "saison": null,
+      "episode": null
+     }
+    ]
+   },
+   {
+    "qid": "Q2298322",
+    "nom": "Weald",
+    "lat": 51,
+    "lon": 0.4,
+    "propriete": "action",
+    "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Surrey_south_downs.jpg?width=640",
+    "apparitions": [
+     {
+      "qid": "Q2092914",
+      "titre": "Peter le Noir",
       "saison": null,
       "episode": null
      }
