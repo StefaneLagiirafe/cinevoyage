@@ -63,26 +63,34 @@ def chercher_qid(oeuvre: dict) -> str | None:
     return None
 
 
-# Une requête légère par œuvre : ses lieux, et ceux de chacun de ses films ou épisodes.
-REQUETE_LIEUX = """
-SELECT ?prop ?lieu ?lieuLabel ?coord ?image ?partie ?partieLabel ?numSaison ?numEp WHERE {
-  VALUES ?prop { wdt:P915 wdt:P840 }
-  # L'œuvre elle-même, ou chaque film / épisode d'une saga (P179 « fait partie de la série »).
-  { wd:%(qid)s ?prop ?lieu . }
-  UNION
-  {
-    ?partie wdt:P179 wd:%(qid)s . ?partie ?prop ?lieu .
-    # Pour un épisode : sa saison (P4908) avec son numéro dans la saison (qualificatif P1545),
-    # et le numéro de la saison dans la série. Placé DANS cette branche, où ?partie est connu :
-    # dehors, ?partie serait libre et la requête parcourrait tous les épisodes de Wikidata.
-    OPTIONAL {
-      ?partie p:P4908 ?st . ?st pq:P1545 ?numEp ; ps:P4908 ?saison .
-      OPTIONAL { ?saison p:P179 ?ss . ?ss pq:P1545 ?numSaison . }
-    }
-  }
+# Trois requêtes simples par œuvre, plutôt qu'une grosse requête qui dépasse le délai de Wikidata.
+# 1. Lieux rattachés directement à l'œuvre (tournage P915, action P840).
+REQUETE_DIRECTS = """
+SELECT ?lieu ?lieuLabel ?coord ?image ?tournage WHERE {
+  { wd:%(qid)s wdt:P915 ?lieu . BIND(true AS ?tournage) }
+  UNION { wd:%(qid)s wdt:P840 ?lieu . BIND(false AS ?tournage) }
   ?lieu wdt:P625 ?coord .
   OPTIONAL { ?lieu wdt:P18 ?image . }
   SERVICE wikibase:label { bd:serviceParam wikibase:language "fr,en". }
+}
+"""
+# 2. Lieux des films ou épisodes qui font partie de l'œuvre (P179 « fait partie de la série »).
+REQUETE_PARTIES = """
+SELECT ?partie ?partieLabel ?lieu ?lieuLabel ?coord ?image ?tournage WHERE {
+  ?partie wdt:P179 wd:%(qid)s .
+  { ?partie wdt:P915 ?lieu . BIND(true AS ?tournage) }
+  UNION { ?partie wdt:P840 ?lieu . BIND(false AS ?tournage) }
+  ?lieu wdt:P625 ?coord .
+  OPTIONAL { ?lieu wdt:P18 ?image . }
+  SERVICE wikibase:label { bd:serviceParam wikibase:language "fr,en". }
+}
+"""
+# 3. Numéros de saison et d'épisode, seulement pour les épisodes trouvés à l'étape 2.
+REQUETE_NUMEROS = """
+SELECT ?partie ?numEp ?numSaison WHERE {
+  VALUES ?partie { %s }
+  ?partie p:P4908 ?st . ?st pq:P1545 ?numEp ; ps:P4908 ?saison .
+  OPTIONAL { ?saison p:P179 ?ss . ?ss pq:P1545 ?numSaison . }
 }
 """
 
@@ -99,31 +107,55 @@ nombre = lambda b, cle: int(b[cle]["value"]) if b.get(cle, {}).get("value", "").
 dernier = lambda uri: uri.rsplit("/", 1)[1]
 
 
+def sparql(requete: str, etiquette: str) -> list[dict]:
+    debut = time.monotonic()
+    r = appel("GET", SPARQL, params={"query": requete, "format": "json"}, timeout=65)
+    lignes = r.json()["results"]["bindings"]
+    print(f"    {etiquette} : {len(lignes)} lignes en {time.monotonic() - debut:.1f} s")
+    time.sleep(1)  # politesse envers le service
+    return lignes
+
+
 def lieux_oeuvre(qid: str) -> list[dict]:
-    r = appel("GET", SPARQL, params={"query": REQUETE_LIEUX % {"qid": qid}, "format": "json"}, timeout=60)
+    print(f"  {qid}")
     index: dict[str, dict] = {}
-    for b in r.json()["results"]["bindings"]:
+
+    def entree(b: dict) -> dict:
         lieu = dernier(b["lieu"]["value"])
-        entree = index.get(lieu)
-        if entree is None:
+        if lieu not in index:
             lon, lat = b["coord"]["value"].removeprefix("Point(").rstrip(")").split()
             image = b.get("image", {}).get("value")
-            entree = index[lieu] = {
+            index[lieu] = {
                 "qid": lieu,
                 "nom": b["lieuLabel"]["value"],
                 "lat": round(float(lat), 5),
                 "lon": round(float(lon), 5),
-                "propriete": "tournage" if b["prop"]["value"].endswith("P915") else "action",
+                "propriete": "tournage" if b["tournage"]["value"] == "true" else "action",
                 # Special:FilePath redirige vers la miniature ; la licence est sur la page du fichier.
                 "image": f"{image}?width=640" if image else None,
                 "apparitions": [],  # films d'une saga ou épisodes d'une série où apparaît le lieu
             }
-        if "partie" in b:
-            app = {"qid": dernier(b["partie"]["value"]), "titre": b.get("partieLabel", {}).get("value", ""),
-                   "saison": nombre(b, "numSaison"), "episode": nombre(b, "numEp")}
-            if app not in entree["apparitions"]:
-                entree["apparitions"].append(app)
+        return index[lieu]
+
+    for b in sparql(REQUETE_DIRECTS % {"qid": qid}, "lieux directs"):
+        entree(b)
+    parties: dict[str, dict] = {}
+    for b in sparql(REQUETE_PARTIES % {"qid": qid}, "lieux des films ou épisodes"):
+        pq = dernier(b["partie"]["value"])
+        app = parties.setdefault(pq, {"qid": pq, "titre": b.get("partieLabel", {}).get("value", ""),
+                                      "saison": None, "episode": None})
+        e = entree(b)
+        if app not in e["apparitions"]:
+            e["apparitions"].append(app)  # même objet partagé : les numéros s'y ajoutent ensuite
+    if parties:
+        liste = sorted(parties)
+        for i in range(0, len(liste), 200):
+            for b in sparql(REQUETE_NUMEROS % " ".join(f"wd:{q}" for q in liste[i:i + 200]), "numéros d'épisode"):
+                app = parties[dernier(b["partie"]["value"])]
+                app["episode"] = nombre(b, "numEp")
+                app["saison"] = nombre(b, "numSaison") or app["saison"]
     for l in index.values():
+        l["apparitions"] = [dict(a) for a in l["apparitions"]]
         l["apparitions"].sort(key=lambda a: (a["saison"] or 0, a["episode"] or 0, a["titre"]))
     return list(index.values())
 
