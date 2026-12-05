@@ -51,6 +51,9 @@ jobs:
           git diff --cached --quiet || git commit -m "Données : mise à jour automatique"
           git push || true
 
+      - name: Illustrations
+        run: python scripts/illustrations.py
+
       - name: Construire le site
         run: python scripts/build.py
         env:

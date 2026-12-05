@@ -1,0 +1,221 @@
+# Illustration de chaque œuvre : une palette (voir scripts/illustrations.py) et une suite de motifs,
+# dessinés du fond vers le premier plan, dans un cadre de 400 × 200.
+# Règle : on dessine des lieux réels, jamais de personnage, de logo ni d'objet propre à un film.
+
+harry-potter:
+  titre: Le viaduc de Glenfinnan dans les Highlands
+  palette: highlands
+  scene:
+    - astre: {x: 320, y: 50, r: 20}
+    - montagnes: {base: 140, sommets: [[50, 70], [120, 40], [190, 86], [260, 50], [330, 74]], couleur: loin}
+    - collines: {base: 160, amp: 22, couleur: milieu}
+    - eau: {y: 172}
+    - viaduc: {x0: 30, x1: 380, y: 112}
+
+seigneur-des-anneaux:
+  titre: Montagnes et lac de Nouvelle-Zélande
+  palette: alpes
+  scene:
+    - astre: {x: 80, y: 46, r: 18}
+    - montagnes: {base: 140, sommets: [[60, 60], [140, 96], [220, 70], [300, 104], [370, 66]], couleur: milieu, neige: true}
+    - eau: {y: 140}
+    - collines: {base: 176, amp: 26, couleur: proche, n: 3}
+
+game-of-thrones:
+  titre: Les remparts de Dubrovnik au-dessus de la mer
+  palette: crepuscule
+  scene:
+    - astre: {x: 300, y: 64, r: 26}
+    - eau: {y: 160}
+    - remparts: {x0: 0, x1: 400, y: 128}
+    - maisons: {x0: 70, x1: 360, base: 128}
+    - chateau: {x: 20, base: 160, s: 0.7}
+
+amelie-poulain:
+  titre: La butte Montmartre et ses toits
+  palette: paris
+  scene:
+    - astre: {x: 70, y: 50, r: 18}
+    - collines: {base: 132, amp: 40, couleur: loin, n: 1}
+    - domes: {x: 152, base: 104, s: 1.4, couleur: milieu}
+    - maisons: {x0: 0, x1: 400, base: 170, hmin: 26, hmax: 46}
+    - collines: {base: 196, amp: 6, couleur: proche, n: 4}
+
+emily-in-paris:
+  titre: Les toits de Paris et la tour Eiffel
+  palette: paris
+  scene:
+    - astre: {x: 320, y: 54, r: 22}
+    - tour_eiffel: {x: 290, base: 160, h: 140, couleur: milieu}
+    - maisons: {x0: 0, x1: 400, base: 176, hmin: 22, hmax: 40}
+    - collines: {base: 198, amp: 4, couleur: proche, n: 4}
+
+downton-abbey:
+  titre: Un château de la campagne anglaise
+  palette: campagne
+  scene:
+    - astre: {x: 330, y: 50, r: 18}
+    - collines: {base: 130, amp: 18, couleur: loin}
+    - manoir: {x: 120, base: 150, w: 160, tours: true}
+    - arbres: {x0: 20, x1: 110, base: 160}
+    - arbres: {x0: 300, x1: 390, base: 160}
+    - collines: {base: 168, amp: 8, couleur: milieu, n: 3}
+
+mamma-mia:
+  titre: Une chapelle sur un rocher des îles grecques
+  palette: mediterranee
+  scene:
+    - astre: {x: 80, y: 52, r: 24}
+    - eau: {y: 140}
+    - chapelle_rocher: {x: 250, base: 150}
+    - maisons_blanches: {x0: 10, x1: 150, base: 150}
+
+vacances-romaines:
+  titre: Le Colisée et les pins parasols de Rome
+  palette: crepuscule
+  scene:
+    - astre: {x: 70, y: 56, r: 22}
+    - collines: {base: 140, amp: 12, couleur: loin, n: 3}
+    - pins_parasols: {x0: 20, x1: 120, base: 168, couleur: "#4F6B4A"}
+    - colisee: {x: 140, base: 168}
+    - pins_parasols: {x0: 300, x1: 400, base: 168, couleur: "#4F6B4A"}
+    - collines: {base: 186, amp: 6, couleur: milieu, n: 4}
+
+star-wars:
+  titre: Dunes et falaises du désert tunisien
+  palette: desert
+  scene:
+    - astre: {x: 300, y: 60, r: 26}
+    - mesa: {x: 40, w: 120, h: 50, base: 140}
+    - mesa: {x: 230, w: 90, h: 34, base: 140, couleur: ombre}
+    - dunes: {base: 150, couleur: loin}
+    - dunes: {base: 176, couleur: milieu}
+
+da-vinci-code:
+  titre: Une chapelle gothique sous les étoiles
+  palette: nuit
+  scene:
+    - etoiles: {n: 30}
+    - astre: {x: 320, y: 46, r: 16}
+    - collines: {base: 150, amp: 16, couleur: loin}
+    - cathedrale: {x: 150, base: 168, s: 1.0}
+    - arbres: {x0: 20, x1: 120, base: 172, couleur: proche}
+    - arbres: {x0: 280, x1: 390, base: 172, couleur: proche}
+    - collines: {base: 186, amp: 6, couleur: proche, n: 4}
+
+monte-cristo:
+  titre: La forteresse d'If au large de Marseille
+  palette: mediterranee
+  scene:
+    - astre: {x: 320, y: 50, r: 22}
+    - montagnes: {base: 120, sommets: [[40, 30], [110, 46], [180, 24]], couleur: loin}
+    - eau: {y: 120}
+    - forteresse_ilot: {x: 170, base: 160}
+
+sherlock-holmes:
+  titre: Une rue de Londres dans le brouillard du soir
+  palette: nuit
+  scene:
+    - astre: {x: 300, y: 50, r: 18}
+    - immeubles: {x0: 0, x1: 400, base: 150, couleur: loin, hmin: 30, hmax: 60}
+    - maisons_londres: {x0: 0, x1: 400, base: 186}
+    - reverbere: {x: 120, base: 196}
+    - reverbere: {x: 290, base: 196}
+
+james-bond:
+  titre: Un sommet des Alpes et son téléphérique
+  palette: alpes
+  scene:
+    - montagnes: {base: 150, sommets: [[40, 50], [110, 80], [300, 60], [370, 90]], couleur: loin, neige: true}
+    - montagnes: {base: 170, sommets: [[200, 128]], couleur: milieu, neige: true}
+    - station_sommet: {x: 180, base: 42}
+    - telepherique: {x0: 30, y0: 150, x1: 186, y1: 40}
+    - sapins: {x0: 0, x1: 400, base: 196}
+
+indiana-jones:
+  titre: Un temple taillé dans la roche du désert
+  palette: desert
+  scene:
+    - astre: {x: 70, y: 50, r: 22}
+    - falaises: {base: 180, couleur: milieu}
+    - facade_rocheuse: {x: 140, base: 190}
+    - dunes: {base: 196, couleur: loin}
+
+pirates-des-caraibes:
+  titre: Un trois-mâts au large d'une île des Antilles
+  palette: tropiques
+  scene:
+    - astre: {x: 320, y: 50, r: 22}
+    - eau: {y: 130}
+    - collines: {base: 132, amp: 30, couleur: milieu, n: 2}
+    - voilier: {x: 160, y: 158, s: 1.0}
+    - palmier: {x: 40, base: 196, h: 70}
+    - palmier: {x: 70, base: 196, h: 56}
+
+jurassic-park:
+  titre: Falaises et cascade de Kauai
+  palette: tropiques
+  scene:
+    - astre: {x: 330, y: 44, r: 18}
+    - falaises: {base: 160, couleur: milieu}
+    - cascade: {x: 196, top: 64, base: 160}
+    - jungle: {base: 180, couleur: proche}
+
+mission-impossible:
+  titre: La plus haute tour de Dubaï au crépuscule
+  palette: desert
+  scene:
+    - astre: {x: 90, y: 70, r: 26}
+    - immeubles: {x0: 0, x1: 400, base: 176, couleur: loin, hmin: 24, hmax: 70}
+    - gratte_ciel: {x: 260, base: 176, h: 165, couleur: proche}
+    - dunes: {base: 192, couleur: milieu}
+
+the-crown:
+  titre: Un palais londonien
+  palette: londres
+  scene:
+    - astre: {x: 330, y: 46, r: 18}
+    - arbres: {x0: 10, x1: 90, base: 160, couleur: proche}
+    - palais: {x: 100, base: 160, w: 200}
+    - arbres: {x0: 310, x1: 395, base: 160, couleur: proche}
+    - collines: {base: 172, amp: 4, couleur: milieu, n: 4}
+
+the-white-lotus:
+  titre: Un hôtel de bord de mer au soleil couchant
+  palette: tropiques
+  scene:
+    - astre: {x: 300, y: 70, r: 28}
+    - eau: {y: 150}
+    - hotel_plage: {x: 40, base: 150}
+    - palmier: {x: 270, base: 170, h: 70}
+    - palmier: {x: 300, base: 172, h: 58}
+    - palmier: {x: 350, base: 170, h: 66}
+
+bridgerton:
+  titre: Une rangée de maisons géorgiennes à Bath
+  palette: campagne
+  scene:
+    - astre: {x: 70, y: 46, r: 18}
+    - collines: {base: 120, amp: 14, couleur: loin}
+    - croissant: {base: 160}
+    - collines: {base: 178, amp: 6, couleur: milieu, n: 4}
+
+melodie-du-bonheur:
+  titre: Prairies, sommets et clocher à bulbe autour de Salzbourg
+  palette: alpes
+  scene:
+    - montagnes: {base: 130, sommets: [[50, 70], [130, 50], [230, 90], [330, 60]], couleur: loin, neige: true}
+    - collines: {base: 156, amp: 24, couleur: proche, n: 3}
+    - bulbe: {x: 250, base: 160}
+    - sapins: {x0: 10, x1: 140, base: 176}
+
+breaking-bad:
+  titre: Mesas et route du Nouveau-Mexique
+  palette: desert
+  scene:
+    - astre: {x: 320, y: 56, r: 24}
+    - mesa: {x: 20, w: 140, h: 46, base: 130}
+    - mesa: {x: 250, w: 120, h: 30, base: 130, couleur: ombre}
+    - dunes: {base: 150, couleur: loin}
+    - route: {}
+    - yuccas: {x0: 20, x1: 180, base: 192}

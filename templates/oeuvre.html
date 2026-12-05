@@ -12,6 +12,7 @@
 <section class="fiche band">
   <div class="wrap">
     <a class="retour" href="../../index.html">← Toutes les œuvres</a>
+    {% if o.illustration %}<img class="affiche" src="{{ racine }}assets/illustrations/{{ o.slug }}.svg" alt="Illustration : {{ o.titre }}">{% endif %}
     <div class="pass">
       <div><small>À l'écran · {{ o.type_libelle }} · {{ o.annees }}</small><h2>{{ o.titre }}</h2>
         {% if o.titre_original != o.titre %}<div class="orig">{{ o.titre_original }}</div>{% endif %}</div>
@@ -22,11 +23,12 @@
     <p class="pitch">{{ o.pitch }}</p>
     <div class="cols">
       <section><h3>Les lieux</h3><ol class="lieux">
-        {% for l in o.lieux %}<li><div class="nom">{{ l.nom }}{% if l.acces_libelle %}<span class="badge">{{ l.acces_libelle }}</span>{% endif %}</div>
+        {% for l in o.lieux %}<li{% if l.photo %} class="avec-photo"{% endif %}><div class="nom">{{ l.nom }}{% if l.acces_libelle %}<span class="badge">{{ l.acces_libelle }}</span>{% endif %}</div>
           <div class="meta">{{ [l.ville, l.pays]|select|join(', ') or 'Wikidata' }} · {{ l.scene }}</div>
           {% if l.apparitions %}<div class="apps"><span class="dans">Dans :</span> {{ l.apparitions[:3]|join(' · ') }}{% if l.apparitions|length > 3 %} <details><summary>et {{ l.apparitions|length - 3 }} autre{{ 's' if l.apparitions|length > 4 }}</summary>{{ l.apparitions[3:]|join(' · ') }}</details>{% endif %}</div>{% endif %}
           <div class="act"><button type="button" data-voir="{{ loop.index0 }}">Voir sur la carte</button>
-            <a href="{{ l.osm }}" target="_blank" rel="noopener">Ouvrir dans OpenStreetMap</a></div></li>{% endfor %}
+            <a href="{{ l.osm }}" target="_blank" rel="noopener">Ouvrir dans OpenStreetMap</a></div>
+          {% if l.photo %}<figure class="photo"><img src="{{ l.photo.miniature }}" alt="{{ l.nom }}" loading="lazy"><figcaption>Photo <a href="{{ l.photo.page }}" target="_blank" rel="noopener">{{ l.photo.auteur }}</a>, {% if l.photo.licence_url %}<a href="{{ l.photo.licence_url }}" target="_blank" rel="noopener">{{ l.photo.licence }}</a>{% else %}{{ l.photo.licence }}{% endif %}</figcaption></figure>{% endif %}</li>{% endfor %}
       </ol></section>
       <aside class="aller"><h3>Y aller</h3>
         {% for f in o.offres %}<a class="offre" href="{{ f.url }}" rel="sponsored noopener" target="_blank"><b>{{ f.titre }}</b><span>{{ f.fournisseur }}{% if f.prix_des %} · dès {{ f.prix_des }} €{% endif %}</span></a>{% else %}<p class="petit" style="margin-top:0">Aucune offre sélectionnée pour l’instant.</p>{% endfor %}

@@ -48,6 +48,11 @@ python -m http.server -d dist 8000 # puis ouvrir http://localhost:8000
 - [ ] Choisir un nom définitif et un nom de domaine. « CinéVoyage » est provisoire.
 - [ ] Faire relire les points juridiques (images, marques) par un juriste.
 
+## Visuels
+
+- **Illustrations** : `scripts/illustrations.py` assemble des motifs vectoriels (montagnes, châteaux, côtes, villes…) selon `data/illustrations.yaml`, une fiche par œuvre. Une nouvelle œuvre = quelques lignes dans ce fichier. On dessine des lieux réels, jamais de personnage, de logo ni d'élément propre à un film.
+- **Photos des lieux** : fichiers Wikimedia Commons liés aux lieux dans Wikidata. Le script récupère miniature, auteur et licence ; une photo sans licence connue n'est pas affichée. Le crédit apparaît sous chaque photo.
+
 ## Choix techniques
 
 - **Aucune image de film** : seules des photos libres des lieux (Wikimedia Commons, via Wikidata) sont affichées.

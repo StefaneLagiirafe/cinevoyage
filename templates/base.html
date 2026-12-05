@@ -14,6 +14,7 @@
 </head>
 <body>
 <header class="top band">
+  <img class="panorama" src="{{ racine }}assets/illustrations/panorama.svg" alt="">
   <div class="wrap">
     <a class="brand" href="{{ racine }}{% if racine %}index.html{% else %}#{% endif %}">
       <h1>{{ site.nom_site }}</h1>
@@ -38,7 +39,7 @@
   <div class="wrap">
     <div>
       <p><b>{{ site.nom_site }}</b> · prototype mis à jour le {{ maj }}.</p>
-      <p>Lieux : catalogue éditorial complété par <a href="https://www.wikidata.org/">Wikidata</a> (CC0). Cartographie : Leaflet{% if tuiles %}, © OpenStreetMap{% else %}, Natural Earth{% endif %}.</p>
+      <p>Lieux : catalogue éditorial complété par <a href="https://www.wikidata.org/">Wikidata</a> (CC0). Cartographie : Leaflet{% if tuiles %}, © OpenStreetMap{% else %}, Natural Earth{% endif %}. Photos des lieux : Wikimedia Commons, auteur et licence sous chaque photo. Illustrations originales CinéVoyage.</p>
     </div>
     <div>
       <p>Certains liens « Y aller » sont des liens partenaires : le site peut percevoir une commission, sans surcoût pour vous.</p>

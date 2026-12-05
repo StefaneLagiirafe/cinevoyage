@@ -118,6 +118,8 @@ def assembler(config: dict) -> list[dict]:
                       or next((x for x in lieux if distance_m(l, x) <= 50), None))
             if proche:
                 proche["apparitions"] += [a for a in apps if a not in proche["apparitions"]]
+                if l.get("photo") and not proche.get("photo"):
+                    proche["photo"] = l["photo"]
                 if proche["source"] == "catalogue" and distance_m(l, proche) > 300:
                     # Les coordonnées de Wikidata sont plus précises que celles saisies à la main.
                     proche["lat"], proche["lon"] = l["lat"], l["lon"]
@@ -130,7 +132,7 @@ def assembler(config: dict) -> list[dict]:
                     "lat": l["lat"], "lon": l["lon"], "qid": l["qid"],
                     "scene": redige.get("scene") or (
                         "Lieu de tournage" if l["propriete"] == "tournage" else "Lieu de l'action"),
-                    "acces": redige.get("acces", ""), "image": l.get("image"), "source": "wikidata",
+                    "acces": redige.get("acces", ""), "photo": l.get("photo"), "source": "wikidata",
                     "apparitions": apps,
                 })
         # Ordre d'affichage : lieux du catalogue, puis lieux Wikidata avec une scène rédigée, puis les autres.
@@ -149,6 +151,7 @@ def assembler(config: dict) -> list[dict]:
         oeuvres.append(dict(
             o, lieux=lieux, offres=offres, recherches=recherches,
             type_libelle=TYPES[o["type"]], wikidata_qid=wd.get("qid", o.get("wikidata", "")),
+            illustration=(RACINE / "static/illustrations" / f"{o['slug']}.svg").exists(),
             villes=sorted({l["ville"] for l in lieux if l.get("ville")}),
         ))
     return oeuvres
@@ -165,8 +168,7 @@ def main() -> None:
     if sortie.exists():
         shutil.rmtree(sortie)
     (sortie / "assets").mkdir(parents=True)
-    for f in (RACINE / "static").iterdir():
-        shutil.copy(f, sortie / "assets" / f.name)
+    shutil.copytree(RACINE / "static", sortie / "assets", dirs_exist_ok=True)
 
     env = Environment(loader=FileSystemLoader(RACINE / "templates"),
                       autoescape=select_autoescape(["html", "xml"]))
@@ -177,7 +179,7 @@ def main() -> None:
         nb_pays=len({l["pays"] for o in oeuvres for l in o["lieux"] if l.get("pays")}),
         donnees=json.dumps([{k: o[k] for k in (
             "slug", "titre", "titre_original", "type", "type_libelle", "annees", "pitch",
-            "lieux", "offres", "recherches", "villes", "pays")} for o in oeuvres],
+            "lieux", "offres", "recherches", "villes", "pays", "illustration")} for o in oeuvres],
             ensure_ascii=False).replace("</", "<\\/"),
     )
     (sortie / "index.html").write_text(

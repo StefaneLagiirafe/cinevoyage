@@ -18,6 +18,7 @@ Usage : python scripts/fetch_wikidata.py
 from __future__ import annotations
 
 import json
+import re
 import time
 from pathlib import Path
 
@@ -26,6 +27,7 @@ import yaml
 
 RACINE = Path(__file__).resolve().parent.parent
 API = "https://www.wikidata.org/w/api.php"
+COMMONS = "https://commons.wikimedia.org/w/api.php"
 # Wikimedia demande un User-Agent qui permet de contacter l'auteur du robot.
 UA = {"User-Agent": "CineVoyage/0.2 (https://github.com/StefaneLagiirafe/cinevoyage) python-requests"}
 
@@ -49,12 +51,12 @@ VAGUES = {
 }
 
 
-def appel(params: dict, essais: int = 5) -> dict:
+def appel(params: dict, essais: int = 5, url: str = API) -> dict:
     """Requête polie : en cas de limite (429) ou d'erreur serveur, attend puis réessaie."""
     params = {"format": "json", "formatversion": 2, **params}
     for n in range(essais):
         try:
-            r = requests.get(API, params=params, headers=UA, timeout=30)
+            r = requests.get(url, params=params, headers=UA, timeout=30)
         except requests.RequestException as e:
             attente = 5 * 2 ** n
             print(f"[…] {type(e).__name__}, nouvel essai dans {attente} s")
@@ -180,14 +182,40 @@ def lieux_oeuvre(qid: str) -> list[dict]:
             "lat": round(coords[0]["latitude"], 5),
             "lon": round(coords[0]["longitude"], 5),
             "propriete": lieux[lid],
-            # Special:FilePath redirige vers la miniature ; la licence est sur la page du fichier.
-            "image": ("https://commons.wikimedia.org/wiki/Special:FilePath/"
-                      + image[0].replace(" ", "_") + "?width=640") if image else None,
+            "image": image[0] if image else None,  # nom du fichier Commons, complété par photos_commons()
             "apparitions": apps,
         })
     print(f"  {qid} : {len(ids_parties)} films ou épisodes, {len(lieux)} lieux trouvés, "
           f"{len(sortie)} gardés, {sum(1 for l in sortie if l['apparitions'])} avec épisode")
     return sortie
+
+
+def texte_brut(html: str) -> str:
+    """Le champ « Artist » de Commons est du HTML (liens, balises) : on garde le texte."""
+    return re.sub(r"\s+", " ", re.sub(r"<[^>]+>", "", html or "")).strip()
+
+
+def photos_commons(fichiers: set[str]) -> dict[str, dict]:
+    """Miniature, page, auteur et licence de chaque photo, par paquets de 50 (API de Commons)."""
+    infos: dict[str, dict] = {}
+    liste = sorted(fichiers)
+    for i in range(0, len(liste), 50):
+        rep = appel({"action": "query", "prop": "imageinfo", "iiprop": "url|extmetadata", "iiurlwidth": 480,
+                     "iiextmetadatafilter": "Artist|LicenseShortName|LicenseUrl",
+                     "titles": "|".join(f"File:{f}" for f in liste[i:i + 50])}, url=COMMONS)
+        for page in rep.get("query", {}).get("pages", []):
+            ii = (page.get("imageinfo") or [{}])[0]
+            meta = ii.get("extmetadata", {})
+            if not ii.get("thumburl"):
+                continue
+            infos[page["title"].removeprefix("File:")] = {
+                "miniature": ii["thumburl"],
+                "page": ii.get("descriptionurl"),
+                "auteur": texte_brut(meta.get("Artist", {}).get("value", ""))[:120] or "Auteur inconnu",
+                "licence": meta.get("LicenseShortName", {}).get("value", ""),
+                "licence_url": meta.get("LicenseUrl", {}).get("value", ""),
+            }
+    return infos
 
 
 def main() -> None:
@@ -215,10 +243,26 @@ def main() -> None:
         # Les QID trouvés sont enregistrés : le prochain passage ne les recherche plus.
         resultat[o["slug"]] = {"qid": qid, "a_verifier": auto, "lieux": lieux}
 
+    # Photos : on ne garde que celles dont l'auteur et la licence sont connus (crédit obligatoire).
+    fichiers = {l["image"] for v in resultat.values() for l in v["lieux"] if isinstance(l.get("image"), str)}
+    try:
+        infos = photos_commons(fichiers)
+    except requests.RequestException as e:
+        print(f"[!] Crédits des photos indisponibles, photos non affichées : {e}")
+        infos = {}
+    for v in resultat.values():
+        for l in v["lieux"]:
+            if isinstance(l.get("image"), str):
+                info = infos.get(l["image"].replace("_", " ")) or infos.get(l["image"])
+                l["photo"] = info if info and info["licence"] else None
+            l.pop("image", None)
+
     cache_path.write_text(json.dumps(resultat, ensure_ascii=False, indent=1), encoding="utf-8")
     total = sum(len(v["lieux"]) for v in resultat.values())
     avec = sum(1 for v in resultat.values() for l in v["lieux"] if l.get("apparitions"))
-    print(f"{len(resultat)} œuvres rapprochées, {total} lieux Wikidata enregistrés, {avec} avec film ou épisode.")
+    photos = sum(1 for v in resultat.values() for l in v["lieux"] if l.get("photo"))
+    print(f"{len(resultat)} œuvres rapprochées, {total} lieux Wikidata enregistrés, {avec} avec film ou épisode, "
+          f"{photos} avec photo créditée.")
 
 
 if __name__ == "__main__":

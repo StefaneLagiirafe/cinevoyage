@@ -5,6 +5,8 @@
   const $ = s => document.querySelector(s);
   const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const pluriel = (n, s, p) => `${n} ${n > 1 ? p : s}`;
+  // Vignette Wikimedia Commons avec son crédit obligatoire (auteur et licence, chacun lié à sa source).
+  const photo = l => !l.photo ? '' : `<figure class="photo"><img src="${esc(l.photo.miniature)}" alt="${esc(l.nom)}" loading="lazy"><figcaption>Photo <a href="${esc(l.photo.page)}" target="_blank" rel="noopener">${esc(l.photo.auteur)}</a>, ${l.photo.licence_url ? `<a href="${esc(l.photo.licence_url)}" target="_blank" rel="noopener">${esc(l.photo.licence)}</a>` : esc(l.photo.licence)}</figcaption></figure>`;
   // « Dans : Saison 1, épisode 1 · … et 4 autres » : les trois premiers, le reste à déplier.
   const apparitions = liste => {
     if (!liste || !liste.length) return '';
@@ -65,6 +67,7 @@
     const norm = s => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
     const billet = o => `
       <a class="ticket" href="#${esc(o.slug)}">
+        ${o.illustration ? `<img class="vignette" src="${CV.racine}assets/illustrations/${esc(o.slug)}.svg" alt="" loading="lazy">` : ''}
         <div class="main">
           <h3>${esc(o.titre)}</h3>
           <p>${esc(o.pitch)}</p>
@@ -95,6 +98,7 @@
       const recherches = o.recherches.map((r, i) => `
         <a class="btn ${i ? 'alt' : ''}" href="${esc(r.url)}" rel="sponsored noopener" target="_blank">Visites ${esc(o.titre)} sur ${esc(r.fournisseur)}</a>`).join('');
       $('#fiche-contenu').innerHTML = `
+        ${o.illustration ? `<img class="affiche" src="${CV.racine}assets/illustrations/${esc(o.slug)}.svg" alt="Illustration : ${esc(o.titre)}">` : ''}
         <div class="pass">
           <div><small>À l'écran · ${esc(o.type_libelle)} · ${esc(o.annees)}</small><h2>${esc(o.titre)}</h2>
             ${o.titre_original !== o.titre ? `<div class="orig">${esc(o.titre_original)}</div>` : ''}</div>
@@ -105,11 +109,12 @@
         <p class="pitch">${esc(o.pitch)}</p>
         <div class="cols">
           <section><h3>Les lieux</h3><ol class="lieux">${o.lieux.map((l, i) => `
-            <li><div class="nom">${esc(l.nom)}${l.acces_libelle ? `<span class="badge">${esc(l.acces_libelle)}</span>` : ''}</div>
+            <li${l.photo ? ' class="avec-photo"' : ''}><div class="nom">${esc(l.nom)}${l.acces_libelle ? `<span class="badge">${esc(l.acces_libelle)}</span>` : ''}</div>
               <div class="meta">${esc([l.ville, l.pays].filter(Boolean).join(', ') || 'Wikidata')} · ${esc(l.scene)}</div>
               ${apparitions(l.apparitions)}
               <div class="act"><button type="button" data-voir="${i}">Voir sur la carte</button>
-                <a href="${esc(l.osm)}" target="_blank" rel="noopener">Ouvrir dans OpenStreetMap</a></div></li>`).join('')}
+                <a href="${esc(l.osm)}" target="_blank" rel="noopener">Ouvrir dans OpenStreetMap</a></div>
+              ${photo(l)}</li>`).join('')}
           </ol></section>
           <aside class="aller"><h3>Y aller</h3>
             ${offres || '<p class="petit" style="margin-top:0">Aucune offre sélectionnée pour l’instant.</p>'}
