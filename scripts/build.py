@@ -133,6 +133,8 @@ def assembler(config: dict) -> list[dict]:
                     "acces": redige.get("acces", ""), "image": l.get("image"), "source": "wikidata",
                     "apparitions": apps,
                 })
+        # Ordre d'affichage : lieux du catalogue, puis lieux Wikidata avec une scène rédigée, puis les autres.
+        lieux.sort(key=lambda l: 0 if l["source"] == "catalogue" else 1 if l.get("ville") else 2)
         for l in lieux:
             # Le champ « episode » du catalogue (saisi à la main) passe en premier.
             if l.get("episode"):
