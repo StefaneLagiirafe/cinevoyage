@@ -87,3 +87,81 @@ sherlock-holmes:
   Q214823: {scene: "La lande du Chien des Baskerville", ville: Devon, pays: Royaume-Uni, acces: libre}
   Q2265962: {scene: "Le quartier où se déroule « L'Entrepreneur de Norwood »", ville: Londres, pays: Royaume-Uni, acces: libre}
   Q2298322: {masquer: true} # région entière : trop vague
+
+# --- Grands succès mondiaux (5 décembre 2026) ---
+james-bond:
+  Q671774: {scene: "Le repaire de Blofeld au sommet du Schilthorn", ville: Mürren, pays: Suisse, acces: payant}
+  Q2802728: {scene: "Le saut à l'élastique du début du film", ville: Val Verzasca, pays: Suisse, acces: libre}
+  Q1779905: {scene: "Les parties de baccara au casino", ville: Monaco, pays: Monaco, acces: payant}
+  Q20816698: {scene: "Le quartier général écossais du MI6", ville: Dornie, pays: Royaume-Uni, acces: payant}
+  Q3125051: {scene: "Le monastère perché de l'assaut final", ville: Kalambaka, pays: Grèce, acces: payant}
+  Q1266226: {scene: "Les cascades jamaïcaines du premier film", ville: Ocho Rios, pays: Jamaïque, acces: payant}
+  Q1091149: {scene: "L'hôtel Splendide, situé au Monténégro dans le film", ville: Karlovy Vary, pays: Tchéquie, acces: payant}
+  Q29997039: {scene: "La villa de Mr White au bord du lac de Côme", ville: San Siro, pays: Italie, acces: exterieur}
+  Q1759446: {scene: "La villa où Bond se remet de ses blessures", ville: Lenno, pays: Italie, acces: payant}
+  Q1348507: {scene: "Le défilé du jour des Morts de la scène d'ouverture", ville: Mexico, pays: Mexique, acces: libre}
+  Q756561: {scene: "La poursuite en voiture sur les ponts au bord de l'océan", ville: Averøy, pays: Norvège, acces: libre}
+  Q1435790: {scene: "L'hôtel de Miami de la scène d'ouverture", ville: Miami Beach, pays: États-Unis, acces: payant}
+  Q44547: {scene: "Le radiotélescope du duel final (effondré en 2020)", ville: Arecibo, pays: Porto Rico, acces: restreint}
+  Q666628: {scene: "La poursuite en Aston Martin dans les Alpes", ville: Obergoms, pays: Suisse, acces: libre}
+  Q766938: {scene: "Le domaine et les écuries de Max Zorin", ville: Chantilly, pays: France, acces: payant}
+  Q198536: {scene: "Le siège du MI6", ville: Londres, pays: Royaume-Uni, acces: exterieur}
+  Q36332: {scene: "Les chutes d'Amérique du Sud du dénouement", ville: Puerto Iguazú, pays: Argentine, acces: payant}
+  Q505954: {scene: "Les ruelles du bazar d'Istanbul", ville: Istanbul, pays: Turquie, acces: libre}
+  Q6078775: {scene: "La plage « cubaine » où apparaît Jinx", ville: Cadix, pays: Espagne, acces: libre}
+  Q661896: {masquer: true}    # studios, non visitables
+  Q4545538: {masquer: true}   # plateau de studio
+  Q790756: {masquer: true}    # studios
+  Q106119: {masquer: true}    # base militaire
+  Q2336399: {masquer: true}   # région entière
+  Q37660: {masquer: true}     # mer
+  Q1054923: {masquer: true}   # ancien territoire
+  Q190348: {masquer: true}    # massif entier
+  Q19686: {masquer: true}     # fleuve
+  Q4649056: {masquer: true}   # route
+  Q99172: {masquer: true}     # aéroport
+  Q215354: {masquer: true}    # quartier entier
+
+mission-impossible:
+  Q12495: {scene: "Ethan Hunt escalade la façade de la plus haute tour du monde", ville: Dubaï, pays: Émirats arabes unis, acces: payant}
+  Q549376: {scene: "La falaise du Preikestolen, cadre du final en hélicoptère", ville: Rogaland, pays: Norvège, acces: libre}
+  Q129470: {scene: "L'escalade à mains nues du début du film", ville: Moab, pays: États-Unis, acces: payant}
+  Q204871: {scene: "Décor de la mission de Prague", ville: Prague, pays: Tchéquie, acces: libre}
+  Q10257: {masquer: true}     # tunnel ferroviaire, non visitable
+  Q661896: {masquer: true}    # studios
+  Q161348: {masquer: true}    # base militaire
+  Q1754901: {masquer: true}   # base militaire
+  Q1950803: {masquer: true}   # site gouvernemental fermé
+  Q523606: {masquer: true}    # siège de la CIA, fermé au public
+  Q229269: {masquer: true}    # désert entier
+  Q25220: {masquer: true}     # massif entier
+  Q643562: {masquer: true}    # aéroport
+
+indiana-jones:
+  Q1870490: {scene: "La côte d'Almería, décor de la Dernière Croisade", ville: Almería, pays: Espagne, acces: libre}
+  Q177397: {masquer: true}    # zone militaire fermée
+  Q22001022: {masquer: true}  # studios
+
+pirates-des-caraibes:
+  Q629436: {scene: "La jungle de l'île des cannibales", ville: Roseau, pays: Dominique, acces: payant}
+  Q205666: {scene: "Décor londonien du film", ville: Londres, pays: Royaume-Uni, acces: payant}
+  Q168383: {masquer: true}    # siège de studio
+  Q2078595: {masquer: true}   # studios
+  Q7930680: {masquer: true}   # studios
+  Q661896: {masquer: true}    # studios
+
+jurassic-park:
+  Q6441069: {scene: "Les vallées où paissent les dinosaures", ville: Oahu, pays: États-Unis, acces: payant}
+  Q661896: {masquer: true}    # studios
+  Q1461076: {masquer: true}   # aéroport
+
+the-crown:
+  Q1538148: {scene: "L'école écossaise du prince Charles", ville: Elgin, pays: Royaume-Uni, acces: exterieur}
+  Q579004: {scene: "Décor de la série : la cathédrale qui tient le rôle de l'abbaye de Westminster", ville: Ely, pays: Royaume-Uni, acces: payant}
+  Q1146311: {scene: "Décor de la série : intérieurs du palais de Buckingham", ville: Londres, pays: Royaume-Uni, acces: exterieur}
+  Q1067909: {scene: "Décor de la série : la maison de Winston Churchill", ville: Westerham, pays: Royaume-Uni, acces: payant}
+  Q944225: {scene: "Décor de la série : manoir néo-Renaissance", ville: Aylesbury, pays: Royaume-Uni, acces: payant}
+  Q3501089: {masquer: true}   # studios
+
+breaking-bad:
+  Q3888479: {scene: "Le point où se rejoignent quatre États américains", ville: Teec Nos Pos, pays: États-Unis, acces: payant}

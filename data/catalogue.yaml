@@ -282,7 +282,10 @@ oeuvres:
     pitch: Chaque saison se déroule dans un hôtel de luxe différent, de Hawaï à la Sicile puis à la Thaïlande.
     wikidata: "Q106679014"
     recherche: White Lotus
-    lieux: []
+    lieux:
+      - {nom: Four Seasons Resort Maui, ville: Wailea, pays: États-Unis, lat: 20.6847, lon: -156.4429, scene: "L'hôtel White Lotus d'Hawaï", episode: "Saison 1", acces: payant}
+      - {nom: San Domenico Palace, ville: Taormine, pays: Italie, lat: 37.8526, lon: 15.2879, scene: "L'hôtel White Lotus de Sicile", episode: "Saison 2", acces: payant}
+      - {nom: Four Seasons Resort Koh Samui, ville: Koh Samui, pays: Thaïlande, lat: 9.5850, lon: 99.9565, scene: "L'hôtel White Lotus de Thaïlande", episode: "Saison 3", acces: payant}
     offres_fixes: []
 
   - slug: bridgerton
@@ -294,7 +297,11 @@ oeuvres:
     pitch: Bath, Londres et les grandes demeures anglaises composent la haute société Régence de la série.
     wikidata: "Q85748936"
     recherche: Bridgerton
-    lieux: []
+    lieux:
+      - {nom: "Ranger's House", ville: Londres, pays: Royaume-Uni, lat: 51.4731, lon: -0.0010, scene: "La façade de la maison des Bridgerton", episode: "Saison 1", acces: payant}
+      - {nom: Holburne Museum, ville: Bath, pays: Royaume-Uni, lat: 51.3842, lon: -2.3510, scene: "La demeure de Lady Danbury", episode: "Saison 1", acces: payant}
+      - {nom: No. 1 Royal Crescent, ville: Bath, pays: Royaume-Uni, lat: 51.3869, lon: -2.3672, scene: "La maison des Featherington", episode: "Saison 1", acces: payant}
+      - {nom: Castle Howard, ville: York, pays: Royaume-Uni, lat: 54.1213, lon: -0.9061, scene: "Clyvedon, le domaine du duc de Hastings", episode: "Saison 1", acces: payant}
     offres_fixes: []
 
   - slug: melodie-du-bonheur
@@ -306,7 +313,12 @@ oeuvres:
     pitch: Salzbourg et ses environs, des jardins baroques aux lacs alpins, chantent encore la famille von Trapp.
     wikidata: "Q60072"
     recherche: Sound of Music Salzbourg
-    lieux: []
+    lieux:
+      - {nom: Jardins Mirabell, ville: Salzbourg, pays: Autriche, lat: 47.8058, lon: 13.0418, scene: "Les enfants chantent « Do-Ré-Mi » autour de la fontaine", acces: libre}
+      - {nom: Château de Leopoldskron, ville: Salzbourg, pays: Autriche, lat: 47.7893, lon: 13.0401, scene: "Le lac et la terrasse de la villa von Trapp", acces: exterieur}
+      - {nom: Château de Hellbrunn, ville: Salzbourg, pays: Autriche, lat: 47.7627, lon: 13.0610, scene: "Le pavillon de verre de « Seize ans bientôt dix-sept »", acces: payant}
+      - {nom: Abbaye de Nonnberg, ville: Salzbourg, pays: Autriche, lat: 47.7960, lon: 13.0507, scene: "Le couvent de Maria", acces: exterieur}
+      - {nom: Basilique Saint-Michel de Mondsee, ville: Mondsee, pays: Autriche, lat: 47.8566, lon: 13.3497, scene: "Le mariage de Maria et du capitaine", acces: libre}
     offres_fixes: []
 
   - slug: breaking-bad
@@ -318,5 +330,6 @@ oeuvres:
     pitch: Albuquerque, au Nouveau-Mexique, est devenue le décor indissociable de la série.
     wikidata: "Q1079"
     recherche: Breaking Bad Albuquerque
-    lieux: []
+    lieux:
+      - {nom: 3828 Piermont Drive, ville: Albuquerque, pays: États-Unis, lat: 35.1263, lon: -106.5367, scene: "La maison de Walter White (propriété privée)", acces: exterieur}
     offres_fixes: []

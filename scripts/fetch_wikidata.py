@@ -42,6 +42,10 @@ VAGUES = {
     "Q6256", "Q3624078", "Q5107", "Q515", "Q1549591", "Q5119", "Q200250", "Q1637706", "Q486972",
     "Q532", "Q3957", "Q7930989", "Q484170", "Q15284", "Q747074", "Q2074737", "Q1093829", "Q22865",
     "Q82794", "Q35657", "Q107390", "Q10864048", "Q13220204", "Q180673", "Q1907114", "Q123705",
+    # Lieux non visitables ou sans intérêt pour un voyageur : studios, aéroports, bases militaires.
+    "Q330389", "Q1762059", "Q1135405", "Q1248784", "Q644371", "Q245016", "Q695850", "Q2042028",
+    # Étendues trop vastes : mers, fleuves, chaînes de montagnes, déserts, anciens États ou régions.
+    "Q165", "Q4022", "Q46831", "Q8514", "Q3024240", "Q1620908",
 }
 
 
@@ -73,7 +77,7 @@ def entites(ids: list[str]) -> dict[str, dict]:
     ids = sorted(set(ids))
     for i in range(0, len(ids), 50):
         rep = appel({"action": "wbgetentities", "ids": "|".join(ids[i:i + 50]),
-                     "props": "claims|labels", "languages": "fr|en"})
+                     "props": "claims|labels", "languages": "fr|mul|en"})
         sortie.update({k: v for k, v in rep.get("entities", {}).items() if "missing" not in v})
     return sortie
 
@@ -89,8 +93,9 @@ def ids_de(entite: dict, prop: str) -> list[str]:
 
 
 def libelle(entite: dict) -> str:
+    # « mul » : étiquette multilingue par défaut, que Wikidata utilise de plus en plus à la place de « en ».
     labels = entite.get("labels", {})
-    return (labels.get("fr") or labels.get("en") or {}).get("value", entite.get("id", ""))
+    return (labels.get("fr") or labels.get("mul") or labels.get("en") or {}).get("value", entite.get("id", ""))
 
 
 def qualificatif_numero(declaration: dict) -> int | None:
