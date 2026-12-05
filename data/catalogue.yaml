@@ -18,7 +18,7 @@ oeuvres:
     annees: "2001–2011"
     pays: [Royaume-Uni]
     pitch: La saga a transformé gares, châteaux et ruelles britanniques en décors de Poudlard et du Chemin de Traverse.
-    wikidata: ""
+    wikidata: "Q216930"
     recherche: Harry Potter
     lieux:
       - {nom: "Gare de King's Cross", ville: Londres, pays: Royaume-Uni, lat: 51.5320, lon: -0.1240, scene: "Départ du Poudlard Express, quai 9¾", episode: "Harry Potter à l'école des sorciers", acces: libre}
@@ -176,7 +176,7 @@ oeuvres:
     annees: "1844 (roman)"
     pays: [France, Italie]
     pitch: Le roman d'Alexandre Dumas commence à Marseille et emprisonne Edmond Dantès au château d'If.
-    wikidata: ""
+    wikidata: "Q191838"
     recherche: Château d'If
     lieux:
       - {nom: "Château d'If", ville: Marseille, pays: France, lat: 43.2798, lon: 5.3253, scene: "La prison d'Edmond Dantès", acces: payant}
