@@ -235,22 +235,6 @@
   "a_verifier": true,
   "lieux": [
    {
-    "qid": "Q1048696",
-    "nom": "Waiau",
-    "lat": -45.4405,
-    "lon": 167.68704,
-    "propriete": "tournage",
-    "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Waiau_River.jpg?width=640",
-    "apparitions": [
-     {
-      "qid": "Q127367",
-      "titre": "Le Seigneur des anneaux : La Communauté de l'anneau",
-      "saison": null,
-      "episode": null
-     }
-    ]
-   },
-   {
     "qid": "Q1468395",
     "nom": "lacs Mavora",
     "lat": -45.25556,
@@ -688,15 +672,6 @@
     "apparitions": []
    },
    {
-    "qid": "Q46280",
-    "nom": "aéroport Paris-Charles-de-Gaulle",
-    "lat": 49.00972,
-    "lon": 2.54778,
-    "propriete": "tournage",
-    "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Aeroport_de_Roissy.JPG?width=640",
-    "apparitions": []
-   },
-   {
     "qid": "Q537149",
     "nom": "grand hôtel du Cap-Ferrat",
     "lat": 43.67639,
@@ -817,15 +792,6 @@
     "lon": -0.46388,
     "propriete": "tournage",
     "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Byfleet_Manor_House_(geograph_3492825).jpg?width=640",
-    "apparitions": []
-   },
-   {
-    "qid": "Q72081",
-    "nom": "Ealing Studios",
-    "lat": 51.50917,
-    "lon": -0.3075,
-    "propriete": "tournage",
-    "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Ealing_Studios_London_England.jpg?width=640",
     "apparitions": []
    },
    {
@@ -1071,22 +1037,6 @@
     ]
    },
    {
-    "qid": "Q106119",
-    "nom": "RAF Northolt",
-    "lat": 51.55306,
-    "lon": -0.41833,
-    "propriete": "tournage",
-    "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Boris_Johnson_and_Justin_Trudeau_held_a_bilateral_meeting_at_RAF_Northolt_to_stop_Russia's_invasion.jpg?width=640",
-    "apparitions": [
-     {
-      "qid": "Q212145",
-      "titre": "Le monde ne suffit pas",
-      "saison": null,
-      "episode": null
-     }
-    ]
-   },
-   {
     "qid": "Q106193364",
     "nom": "Antonigasse",
     "lat": 48.22103,
@@ -1304,7 +1254,7 @@
     "apparitions": [
      {
       "qid": "Q106440",
-      "titre": "Q106440",
+      "titre": "Goldfinger",
       "saison": null,
       "episode": null
      }
@@ -1406,7 +1356,7 @@
     "apparitions": [
      {
       "qid": "Q4941",
-      "titre": "Q4941",
+      "titre": "Skyfall",
       "saison": null,
       "episode": null
      }
@@ -1454,7 +1404,7 @@
     "apparitions": [
      {
       "qid": "Q4941",
-      "titre": "Q4941",
+      "titre": "Skyfall",
       "saison": null,
       "episode": null
      }
@@ -1502,7 +1452,7 @@
     "apparitions": [
      {
       "qid": "Q19089",
-      "titre": "Q19089",
+      "titre": "GoldenEye",
       "saison": null,
       "episode": null
      }
@@ -1518,7 +1468,7 @@
     "apparitions": [
      {
       "qid": "Q4941",
-      "titre": "Q4941",
+      "titre": "Skyfall",
       "saison": null,
       "episode": null
      }
@@ -1531,22 +1481,6 @@
     "lon": 13,
     "propriete": "tournage",
     "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Venedigergruppe.jpg?width=640",
-    "apparitions": [
-     {
-      "qid": "Q18602670",
-      "titre": "007 Spectre",
-      "saison": null,
-      "episode": null
-     }
-    ]
-   },
-   {
-    "qid": "Q19686",
-    "nom": "Tamise",
-    "lat": 51.5,
-    "lon": 0.61,
-    "propriete": "tournage",
-    "image": "https://commons.wikimedia.org/wiki/Special:FilePath/River_thames_oxford.jpg?width=640",
     "apparitions": [
      {
       "qid": "Q18602670",
@@ -1710,7 +1644,7 @@
     "apparitions": [
      {
       "qid": "Q106440",
-      "titre": "Q106440",
+      "titre": "Goldfinger",
       "saison": null,
       "episode": null
      }
@@ -1726,7 +1660,7 @@
     "apparitions": [
      {
       "qid": "Q19089",
-      "titre": "Q19089",
+      "titre": "GoldenEye",
       "saison": null,
       "episode": null
      }
@@ -1854,7 +1788,7 @@
     "apparitions": [
      {
       "qid": "Q334780",
-      "titre": "Q334780",
+      "titre": "Moonraker",
       "saison": null,
       "episode": null
      }
@@ -1870,23 +1804,7 @@
     "apparitions": [
      {
       "qid": "Q4941",
-      "titre": "Q4941",
-      "saison": null,
-      "episode": null
-     }
-    ]
-   },
-   {
-    "qid": "Q37660",
-    "nom": "mer de Chine méridionale",
-    "lat": 12,
-    "lon": 113,
-    "propriete": "action",
-    "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Mar_de_China_Meridional_-_BM_WMS_2004.jpg?width=640",
-    "apparitions": [
-     {
-      "qid": "Q207916",
-      "titre": "Demain ne meurt jamais",
+      "titre": "Skyfall",
       "saison": null,
       "episode": null
      }
@@ -1966,7 +1884,7 @@
     "apparitions": [
      {
       "qid": "Q19089",
-      "titre": "Q19089",
+      "titre": "GoldenEye",
       "saison": null,
       "episode": null
      }
@@ -2084,7 +2002,7 @@
     "apparitions": [
      {
       "qid": "Q4941",
-      "titre": "Q4941",
+      "titre": "Skyfall",
       "saison": null,
       "episode": null
      }
@@ -2189,6 +2107,12 @@
       "episode": null
      },
      {
+      "qid": "Q106440",
+      "titre": "Goldfinger",
+      "saison": null,
+      "episode": null
+     },
+     {
       "qid": "Q102754",
       "titre": "James Bond 007 contre Dr No",
       "saison": null,
@@ -2219,6 +2143,12 @@
       "episode": null
      },
      {
+      "qid": "Q334780",
+      "titre": "Moonraker",
+      "saison": null,
+      "episode": null
+     },
+     {
       "qid": "Q21534241",
       "titre": "Mourir peut attendre",
       "saison": null,
@@ -2243,24 +2173,6 @@
       "episode": null
      },
      {
-      "qid": "Q106440",
-      "titre": "Q106440",
-      "saison": null,
-      "episode": null
-     },
-     {
-      "qid": "Q334780",
-      "titre": "Q334780",
-      "saison": null,
-      "episode": null
-     },
-     {
-      "qid": "Q4941",
-      "titre": "Q4941",
-      "saison": null,
-      "episode": null
-     },
-     {
       "qid": "Q181540",
       "titre": "Quantum of Solace",
       "saison": null,
@@ -2269,6 +2181,12 @@
      {
       "qid": "Q332330",
       "titre": "Rien que pour vos yeux",
+      "saison": null,
+      "episode": null
+     },
+     {
+      "qid": "Q4941",
+      "titre": "Skyfall",
       "saison": null,
       "episode": null
      },
@@ -2328,7 +2246,7 @@
     "apparitions": [
      {
       "qid": "Q106440",
-      "titre": "Q106440",
+      "titre": "Goldfinger",
       "saison": null,
       "episode": null
      }
@@ -2392,7 +2310,7 @@
     "apparitions": [
      {
       "qid": "Q4941",
-      "titre": "Q4941",
+      "titre": "Skyfall",
       "saison": null,
       "episode": null
      }
@@ -2440,7 +2358,7 @@
     "apparitions": [
      {
       "qid": "Q4941",
-      "titre": "Q4941",
+      "titre": "Skyfall",
       "saison": null,
       "episode": null
      }
@@ -2472,7 +2390,7 @@
     "apparitions": [
      {
       "qid": "Q4941",
-      "titre": "Q4941",
+      "titre": "Skyfall",
       "saison": null,
       "episode": null
      }
@@ -2575,22 +2493,6 @@
     ]
    },
    {
-    "qid": "Q867913",
-    "nom": "Eryri",
-    "lat": 52.9,
-    "lon": -3.85,
-    "propriete": "tournage",
-    "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Gaeaf_yr_Wyddfa.jpg?width=640",
-    "apparitions": [
-     {
-      "qid": "Q106571",
-      "titre": "Bons Baisers de Russie",
-      "saison": null,
-      "episode": null
-     }
-    ]
-   },
-   {
     "qid": "Q956090",
     "nom": "Mereworth Castle",
     "lat": 51.2539,
@@ -2600,22 +2502,6 @@
     "apparitions": [
      {
       "qid": "Q591272",
-      "titre": "Casino Royale",
-      "saison": null,
-      "episode": null
-     }
-    ]
-   },
-   {
-    "qid": "Q99172",
-    "nom": "aéroport de Prague-Václav-Havel",
-    "lat": 50.10083,
-    "lon": 14.26,
-    "propriete": "tournage",
-    "image": "https://commons.wikimedia.org/wiki/Special:FilePath/VaclavHavelAirport.JPG?width=640",
-    "apparitions": [
-     {
-      "qid": "Q151904",
       "titre": "Casino Royale",
       "saison": null,
       "episode": null
@@ -2639,22 +2525,6 @@
      {
       "qid": "Q174284",
       "titre": "Les Aventuriers de l'arche perdue",
-      "saison": null,
-      "episode": null
-     }
-    ]
-   },
-   {
-    "qid": "Q177397",
-    "nom": "Zone 51",
-    "lat": 37.23333,
-    "lon": -115.80833,
-    "propriete": "action",
-    "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Sentinel-Homey.png?width=640",
-    "apparitions": [
-     {
-      "qid": "Q182373",
-      "titre": "Indiana Jones et le Royaume du crâne de cristal",
       "saison": null,
       "episode": null
      }
@@ -2730,22 +2600,6 @@
   "qid": "Q194318",
   "a_verifier": false,
   "lieux": [
-   {
-    "qid": "Q168383",
-    "nom": "Universal Pictures",
-    "lat": 34.13707,
-    "lon": -118.35329,
-    "propriete": "tournage",
-    "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Gate2universalstudios.JPG?width=640",
-    "apparitions": [
-     {
-      "qid": "Q161087",
-      "titre": "Pirates des Caraïbes : Le Secret du coffre maudit",
-      "saison": null,
-      "episode": null
-     }
-    ]
-   },
    {
     "qid": "Q1753590",
     "nom": "Old Royal Naval College",
@@ -2913,22 +2767,6 @@
     ]
    },
    {
-    "qid": "Q1461076",
-    "nom": "aéroport international Louis Armstrong de La Nouvelle-Orléans",
-    "lat": 29.99333,
-    "lon": -90.25806,
-    "propriete": "tournage",
-    "image": "https://commons.wikimedia.org/wiki/Special:FilePath/MSY_Airport_departure_terminal,_19_June_2025_-_1.jpg?width=640",
-    "apparitions": [
-     {
-      "qid": "Q3512046",
-      "titre": "Q3512046",
-      "saison": null,
-      "episode": null
-     }
-    ]
-   },
-   {
     "qid": "Q5896736",
     "nom": "Honolulu Zoo",
     "lat": 21.2709,
@@ -2938,7 +2776,7 @@
     "apparitions": [
      {
       "qid": "Q3512046",
-      "titre": "Q3512046",
+      "titre": "Jurassic World",
       "saison": null,
       "episode": null
      }
@@ -2970,7 +2808,7 @@
     "apparitions": [
      {
       "qid": "Q3512046",
-      "titre": "Q3512046",
+      "titre": "Jurassic World",
       "saison": null,
       "episode": null
      }
@@ -3085,38 +2923,6 @@
     ]
    },
    {
-    "qid": "Q161348",
-    "nom": "Ramstein Air Base",
-    "lat": 49.43694,
-    "lon": 7.6,
-    "propriete": "action",
-    "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Europe_District_supported,_managed_construction_projects_around_U.S._air_base_(3985995069).jpg?width=640",
-    "apparitions": [
-     {
-      "qid": "Q29261993",
-      "titre": "Q29261993",
-      "saison": null,
-      "episode": null
-     }
-    ]
-   },
-   {
-    "qid": "Q1754901",
-    "nom": "Royal Air Force Station Wittering",
-    "lat": 52.6125,
-    "lon": -0.47639,
-    "propriete": "tournage",
-    "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Air_Traffic_Control_Tower_-_geograph.org.uk_-_466410.jpg?width=640",
-    "apparitions": [
-     {
-      "qid": "Q17548046",
-      "titre": "Mission: Impossible – Rogue Nation",
-      "saison": null,
-      "episode": null
-     }
-    ]
-   },
-   {
     "qid": "Q1854102",
     "nom": "palais Brongniart",
     "lat": 48.86917,
@@ -3126,7 +2932,7 @@
     "apparitions": [
      {
       "qid": "Q29261993",
-      "titre": "Q29261993",
+      "titre": "Mission: Impossible – Fallout",
       "saison": null,
       "episode": null
      }
@@ -3197,22 +3003,6 @@
     ]
    },
    {
-    "qid": "Q229269",
-    "nom": "Rub al-Khali",
-    "lat": 20,
-    "lon": 50,
-    "propriete": "tournage",
-    "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Rub_al_Khali_002.JPG?width=640",
-    "apparitions": [
-     {
-      "qid": "Q61876370",
-      "titre": "Mission: Impossible – Dead Reckoning Partie 1",
-      "saison": null,
-      "episode": null
-     }
-    ]
-   },
-   {
     "qid": "Q2334312",
     "nom": "maison municipale",
     "lat": 50.08762,
@@ -3229,22 +3019,6 @@
     ]
    },
    {
-    "qid": "Q25220",
-    "nom": "Alpes suisses",
-    "lat": 46.5,
-    "lon": 8.5,
-    "propriete": "action",
-    "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Muttbach.jpg?width=640",
-    "apparitions": [
-     {
-      "qid": "Q61876370",
-      "titre": "Mission: Impossible – Dead Reckoning Partie 1",
-      "saison": null,
-      "episode": null
-     }
-    ]
-   },
-   {
     "qid": "Q26995756",
     "nom": "immeuble du ministère de l'Économie, des Finances et de l'Industrie",
     "lat": 48.84044,
@@ -3254,7 +3028,7 @@
     "apparitions": [
      {
       "qid": "Q29261993",
-      "titre": "Q29261993",
+      "titre": "Mission: Impossible – Fallout",
       "saison": null,
       "episode": null
      }
@@ -3270,7 +3044,7 @@
     "apparitions": [
      {
       "qid": "Q29261993",
-      "titre": "Q29261993",
+      "titre": "Mission: Impossible – Fallout",
       "saison": null,
       "episode": null
      }
@@ -3286,7 +3060,7 @@
     "apparitions": [
      {
       "qid": "Q29261993",
-      "titre": "Q29261993",
+      "titre": "Mission: Impossible – Fallout",
       "saison": null,
       "episode": null
      }
@@ -3302,7 +3076,7 @@
     "apparitions": [
      {
       "qid": "Q29261993",
-      "titre": "Q29261993",
+      "titre": "Mission: Impossible – Fallout",
       "saison": null,
       "episode": null
      }
@@ -3318,7 +3092,7 @@
     "apparitions": [
      {
       "qid": "Q29261993",
-      "titre": "Q29261993",
+      "titre": "Mission: Impossible – Fallout",
       "saison": null,
       "episode": null
      }
@@ -3334,7 +3108,7 @@
     "apparitions": [
      {
       "qid": "Q29261993",
-      "titre": "Q29261993",
+      "titre": "Mission: Impossible – Fallout",
       "saison": null,
       "episode": null
      }
@@ -3350,7 +3124,7 @@
     "apparitions": [
      {
       "qid": "Q29261993",
-      "titre": "Q29261993",
+      "titre": "Mission: Impossible – Fallout",
       "saison": null,
       "episode": null
      }
@@ -3366,7 +3140,7 @@
     "apparitions": [
      {
       "qid": "Q29261993",
-      "titre": "Q29261993",
+      "titre": "Mission: Impossible – Fallout",
       "saison": null,
       "episode": null
      }
@@ -3382,7 +3156,7 @@
     "apparitions": [
      {
       "qid": "Q29261993",
-      "titre": "Q29261993",
+      "titre": "Mission: Impossible – Fallout",
       "saison": null,
       "episode": null
      }
@@ -3430,7 +3204,7 @@
     "apparitions": [
      {
       "qid": "Q29261993",
-      "titre": "Q29261993",
+      "titre": "Mission: Impossible – Fallout",
       "saison": null,
       "episode": null
      }
@@ -3516,7 +3290,7 @@
     "apparitions": [
      {
       "qid": "Q29261993",
-      "titre": "Q29261993",
+      "titre": "Mission: Impossible – Fallout",
       "saison": null,
       "episode": null
      }
@@ -3539,22 +3313,6 @@
     ]
    },
    {
-    "qid": "Q643562",
-    "nom": "aéroport international Zayed",
-    "lat": 24.43306,
-    "lon": 54.65111,
-    "propriete": "action",
-    "image": "https://commons.wikimedia.org/wiki/Special:FilePath/AbuDhabiIntlAirport.JPG?width=640",
-    "apparitions": [
-     {
-      "qid": "Q61876370",
-      "titre": "Mission: Impossible – Dead Reckoning Partie 1",
-      "saison": null,
-      "episode": null
-     }
-    ]
-   },
-   {
     "qid": "Q659373",
     "nom": "quai de Conti",
     "lat": 48.8571,
@@ -3564,7 +3322,7 @@
     "apparitions": [
      {
       "qid": "Q29261993",
-      "titre": "Q29261993",
+      "titre": "Mission: Impossible – Fallout",
       "saison": null,
       "episode": null
      }
@@ -3692,7 +3450,7 @@
     "apparitions": [
      {
       "qid": "Q29261993",
-      "titre": "Q29261993",
+      "titre": "Mission: Impossible – Fallout",
       "saison": null,
       "episode": null
      }
@@ -3802,15 +3560,6 @@
     "lon": -0.00594,
     "propriete": "tournage",
     "image": "https://commons.wikimedia.org/wiki/Special:FilePath/RNCpano.jpg?width=640",
-    "apparitions": []
-   },
-   {
-    "qid": "Q3501089",
-    "nom": "Studios d'Elstree",
-    "lat": 51.6587,
-    "lon": -0.2758,
-    "propriete": "tournage",
-    "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Elstree_Studios_-_geograph.org.uk_-_1184042.jpg?width=640",
     "apparitions": []
    },
    {
