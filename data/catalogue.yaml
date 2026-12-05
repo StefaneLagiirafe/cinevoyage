@@ -198,3 +198,125 @@ oeuvres:
       - {nom: "Speedy's Café", ville: Londres, pays: Royaume-Uni, lat: 51.5254, lon: -0.1360, scene: "Façade du 221B dans la série Sherlock", episode: "Série Sherlock (BBC)", acces: libre}
       - {nom: Chutes du Reichenbach, ville: Meiringen, pays: Suisse, lat: 46.7160, lon: 8.1840, scene: "Le duel avec Moriarty", episode: "« Le Dernier Problème », nouvelle de 1893", acces: payant}
     offres_fixes: []
+
+  # --- Grands succès mondiaux (ajout du 5 décembre 2026) ---
+  # Lieux récupérés automatiquement depuis Wikidata ; scènes rédigées dans data/scenes.yaml.
+  - slug: james-bond
+    titre: James Bond
+    titre_original: James Bond
+    type: film
+    annees: "1962–2021"
+    pays: [Royaume-Uni, Jamaïque, Suisse, Italie, Thaïlande]
+    pitch: De la Jamaïque aux Alpes suisses, l'agent 007 a fait le tour du monde en vingt-cinq films officiels.
+    wikidata: "Q2484680"
+    recherche: James Bond
+    lieux: []
+    offres_fixes: []
+
+  - slug: indiana-jones
+    titre: Indiana Jones
+    titre_original: Indiana Jones
+    type: film
+    annees: "1981–2023"
+    pays: [Jordanie, Tunisie, États-Unis, Royaume-Uni]
+    pitch: L'archéologue au chapeau a tourné ses aventures de Pétra aux déserts de Tunisie.
+    wikidata: "Q98018448"
+    recherche: Indiana Jones
+    lieux: []
+    offres_fixes: []
+
+  - slug: pirates-des-caraibes
+    titre: Pirates des Caraïbes
+    titre_original: Pirates of the Caribbean
+    type: film
+    annees: "2003–2017"
+    pays: [Saint-Vincent-et-les-Grenadines, Dominique, États-Unis]
+    pitch: Les criques et les forêts des Antilles ont servi de décor aux aventures de Jack Sparrow.
+    wikidata: "Q194318"
+    recherche: Pirates des Caraïbes
+    lieux: []
+    offres_fixes: []
+
+  - slug: jurassic-park
+    titre: Jurassic Park
+    titre_original: Jurassic Park
+    type: film
+    annees: "1993–2022"
+    pays: [États-Unis]
+    pitch: Les vallées et les falaises de Kauai, à Hawaï, sont devenues l'île aux dinosaures.
+    wikidata: "Q17862144"
+    recherche: Jurassic Park Kauai
+    lieux: []
+    offres_fixes: []
+
+  - slug: mission-impossible
+    titre: Mission impossible
+    titre_original: "Mission: Impossible"
+    type: film
+    annees: "1996–2025"
+    pays: [Émirats arabes unis, Norvège, Italie, Royaume-Uni]
+    pitch: Des tours de Dubaï aux falaises norvégiennes, la saga a tourné ses cascades dans des lieux spectaculaires.
+    wikidata: "Q1356213"
+    recherche: Mission Impossible
+    lieux: []
+    offres_fixes: []
+
+  - slug: the-crown
+    titre: The Crown
+    titre_original: The Crown
+    type: serie
+    annees: "2016–2023"
+    pays: [Royaume-Uni]
+    pitch: Châteaux, cathédrales et grandes demeures britanniques remplacent les résidences royales dans la série.
+    wikidata: "Q20707362"
+    recherche: The Crown
+    lieux: []
+    offres_fixes: []
+
+  - slug: the-white-lotus
+    titre: The White Lotus
+    titre_original: The White Lotus
+    type: serie
+    annees: "2021–"
+    pays: [États-Unis, Italie, Thaïlande]
+    pitch: Chaque saison se déroule dans un hôtel de luxe différent, de Hawaï à la Sicile puis à la Thaïlande.
+    wikidata: "Q106679014"
+    recherche: White Lotus
+    lieux: []
+    offres_fixes: []
+
+  - slug: bridgerton
+    titre: La Chronique des Bridgerton
+    titre_original: Bridgerton
+    type: serie
+    annees: "2020–"
+    pays: [Royaume-Uni]
+    pitch: Bath, Londres et les grandes demeures anglaises composent la haute société Régence de la série.
+    wikidata: "Q85748936"
+    recherche: Bridgerton
+    lieux: []
+    offres_fixes: []
+
+  - slug: melodie-du-bonheur
+    titre: La Mélodie du bonheur
+    titre_original: The Sound of Music
+    type: film
+    annees: "1965"
+    pays: [Autriche]
+    pitch: Salzbourg et ses environs, des jardins baroques aux lacs alpins, chantent encore la famille von Trapp.
+    wikidata: "Q60072"
+    recherche: Sound of Music Salzbourg
+    lieux: []
+    offres_fixes: []
+
+  - slug: breaking-bad
+    titre: Breaking Bad
+    titre_original: Breaking Bad
+    type: serie
+    annees: "2008–2013"
+    pays: [États-Unis]
+    pitch: Albuquerque, au Nouveau-Mexique, est devenue le décor indissociable de la série.
+    wikidata: "Q1079"
+    recherche: Breaking Bad Albuquerque
+    lieux: []
+    offres_fixes: []
