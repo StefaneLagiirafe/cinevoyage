@@ -84,9 +84,11 @@ def libelle_apparition(a: dict, type_oeuvre: str, titre_oeuvre: str = "") -> str
     """« Saison 2, épisode 1 · Le Nord se souvient » pour un épisode, le titre pour un film."""
     titre = a.get("titre", "")
     # « Le Seigneur des anneaux : Les Deux Tours » → « Les Deux Tours » sur la fiche de l'œuvre.
-    for prefixe in filter(None, (titre_oeuvre,)):
-        if titre.lower().startswith(prefixe.lower()) and len(titre) > len(prefixe) + 3:
-            titre = titre[len(prefixe):].lstrip(" :–-,")
+    # Retiré seulement s'il est suivi de deux-points : « Harry Potter à l'école des sorciers » reste entier.
+    if titre_oeuvre and titre.lower().startswith(titre_oeuvre.lower()):
+        reste = titre[len(titre_oeuvre):]
+        if reste.lstrip().startswith(":") and len(reste.strip(" :")) > 3:
+            titre = reste.strip(" :")
     if a.get("saison") and a.get("episode"):
         return f"Saison {a['saison']}, épisode {a['episode']}" + (f" · {titre}" if titre else "")
     if a.get("episode") and type_oeuvre == "serie":
@@ -97,6 +99,9 @@ def libelle_apparition(a: dict, type_oeuvre: str, titre_oeuvre: str = "") -> str
 def assembler(config: dict) -> list[dict]:
     catalogue = yaml.safe_load((RACINE / "data/catalogue.yaml").read_text(encoding="utf-8"))
     wikidata = lire_json(RACINE / "data/wikidata.json")
+    # Descriptions de scènes rédigées pour les lieux venus de Wikidata, par œuvre puis par QID du lieu.
+    chemin_scenes = RACINE / "data/scenes.yaml"
+    scenes = (yaml.safe_load(chemin_scenes.read_text(encoding="utf-8")) or {}) if chemin_scenes.exists() else {}
     offres_api = lire_json(RACINE / "data/offres.json")
 
     oeuvres = []
@@ -117,10 +122,16 @@ def assembler(config: dict) -> list[dict]:
                     # Les coordonnées de Wikidata sont plus précises que celles saisies à la main.
                     proche["lat"], proche["lon"] = l["lat"], l["lon"]
             else:
+                redige = (scenes.get(o["slug"]) or {}).get(l["qid"]) or {}
+                if redige.get("masquer"):  # lieu trop vague ou rattachement douteux, écarté à la main
+                    continue
                 lieux.append({
-                    "nom": l["nom"], "ville": "", "pays": "", "lat": l["lat"], "lon": l["lon"],
-                    "scene": "Lieu de tournage" if l["propriete"] == "tournage" else "Lieu de l'action",
-                    "acces": "", "image": l.get("image"), "source": "wikidata", "apparitions": apps,
+                    "nom": l["nom"], "ville": redige.get("ville", ""), "pays": redige.get("pays", ""),
+                    "lat": l["lat"], "lon": l["lon"], "qid": l["qid"],
+                    "scene": redige.get("scene") or (
+                        "Lieu de tournage" if l["propriete"] == "tournage" else "Lieu de l'action"),
+                    "acces": redige.get("acces", ""), "image": l.get("image"), "source": "wikidata",
+                    "apparitions": apps,
                 })
         for l in lieux:
             # Le champ « episode » du catalogue (saisi à la main) passe en premier.

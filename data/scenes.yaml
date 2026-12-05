@@ -1,0 +1,89 @@
+# Scènes rédigées pour les lieux ajoutés automatiquement depuis Wikidata.
+# Classées par œuvre (slug du catalogue), puis par identifiant Wikidata du lieu (QID).
+#
+# Champs : scene (texte affiché), ville, pays, acces (libre | payant | exterieur | restreint),
+#          masquer: true pour écarter un lieu trop vague ou un rattachement douteux.
+#
+# Règle de rédaction : une scène n'est décrite que si elle est connue avec certitude.
+# Sinon, le texte décrit seulement le lieu (« Décor de la série : … »), sans inventer de scène.
+# Textes originaux : ne jamais recopier les descriptions des sites de fans ou des guides.
+
+harry-potter:
+  Q1247373: {scene: "La salle de classe du professeur Flitwick, pour la leçon de lévitation", ville: Harrow, pays: Royaume-Uni, acces: restreint}
+  Q1376987: {scene: "Le cloître où Maugrey Fol Œil change Drago Malefoy en fouine", ville: Oxford, pays: Royaume-Uni, acces: payant}
+  Q19835: {masquer: true}   # doublon du Warner Bros. Studio Tour London, déjà dans le catalogue
+  Q262500: {scene: "Les couloirs de Poudlard, dont celui du message écrit sur le mur", ville: Gloucester, pays: Royaume-Uni, acces: libre}
+  Q270263: {scene: "Le vivarium où Harry parle à un serpent pour la première fois", ville: Londres, pays: Royaume-Uni, acces: payant}
+  Q3108687: {scene: "Paysages des Highlands autour de Poudlard", ville: Fort William, pays: Royaume-Uni, acces: libre}
+  Q5575368: {scene: "La gare de Pré-au-Lard, terminus du Poudlard Express", ville: Goathland, pays: Royaume-Uni, acces: libre}
+  Q661896: {masquer: true}  # studios de tournage, non visitables
+  Q746207: {scene: "Le cloître de Poudlard, où Harry lâche Hedwige", ville: Durham, pays: Royaume-Uni, acces: libre}
+
+seigneur-des-anneaux:
+  Q1048696: {scene: "Le fleuve Anduin, descendu en barque par la Communauté", ville: Te Anau, pays: Nouvelle-Zélande, acces: libre}
+  Q1468395: {scene: "Les rives boisées de l'Anduin", ville: Southland, pays: Nouvelle-Zélande, acces: libre}
+  Q1747631: {scene: "Le gué de Bruinen, où Arwen fait face aux Cavaliers noirs", ville: Queenstown, pays: Nouvelle-Zélande, acces: libre}
+  Q2704516: {scene: "Le val de Rigole-Sombre, à la sortie de la Moria", ville: Tasman, pays: Nouvelle-Zélande, acces: libre}
+  Q6922586: {scene: "Paysages du voyage de la Communauté vers le sud", ville: Canterbury, pays: Nouvelle-Zélande, acces: libre}
+  Q7134183: {scene: "Forêts et vallées près de Glenorchy", ville: Glenorchy, pays: Nouvelle-Zélande, acces: libre}
+  Q877719: {scene: "Fjords et forêts du voyage de la Communauté", ville: Fiordland, pays: Nouvelle-Zélande, acces: libre}
+
+game-of-thrones:
+  Q1315012: {scene: "Les terres glacées au-delà du Mur", ville: Snæfellsnes, pays: Islande, acces: libre}
+  Q1431801: {scene: "L'entrée de Port-Réal", ville: Kalkara, pays: Malte, acces: payant}
+  Q794354: {scene: "Le mariage de Daenerys et Khal Drogo (arche effondrée en 2017)", ville: Gozo, pays: Malte, acces: libre}
+
+amelie-poulain:
+  Q25393560: {scene: "Station de métro fantôme réservée aux tournages", ville: Paris, pays: France, acces: restreint}
+
+emily-in-paris:
+  Q1025686: {scene: "Décor de la série : café historique de Saint-Germain-des-Prés", ville: Paris, pays: France, acces: libre}
+  Q103456427: {scene: "Décor de la série : le restaurant rose de Montmartre", ville: Paris, pays: France, acces: libre}
+  Q1235554: {scene: "Décor de la série : restaurant Belle Époque de la rue Royale", ville: Paris, pays: France, acces: payant}
+  Q1329141: {scene: "Décor de la série : passerelle piétonne sur la Seine", ville: Paris, pays: France, acces: libre}
+  Q1445889: {scene: "Décor de la série : brasserie Art déco de Montparnasse", ville: Paris, pays: France, acces: payant}
+  Q1583447: {scene: "Décor de la série : la galerie des Glaces du château", ville: Versailles, pays: France, acces: payant}
+  Q1583780: {scene: "Décor de la série : grand magasin au bord de la Seine", ville: Paris, pays: France, acces: libre}
+  Q1810254: {scene: "Décor de la série : restaurant de la gare de Lyon", ville: Paris, pays: France, acces: payant}
+  Q1862280: {scene: "Décor de la série : escapade sur la Côte d'Azur", ville: Villefranche-sur-Mer, pays: France, acces: libre}
+  Q187840: {scene: "Décor de la série : l'Opéra de Paris", ville: Paris, pays: France, acces: payant}
+  Q2375304: {scene: "Décor de la série : palace de l'avenue Montaigne", ville: Paris, pays: France, acces: payant}
+  Q2381141: {scene: "Décor de la série : salle de spectacle de Pigalle", ville: Paris, pays: France, acces: payant}
+  Q2720522: {scene: "Décor de la série : le parvis de Notre-Dame", ville: Paris, pays: France, acces: libre}
+  Q2896854: {scene: "Décor de la série : restaurant historique du Palais-Royal", ville: Paris, pays: France, acces: payant}
+  Q2946: {scene: "Décor de la série : le château de Versailles", ville: Versailles, pays: France, acces: payant}
+  Q2970710: {scene: "Décor de la série : château de Touraine", ville: Cravant-les-Côteaux, pays: France, acces: exterieur}
+  Q3220985: {scene: "Décor de la série : cinéma d'art et d'essai du Quartier latin", ville: Paris, pays: France, acces: payant}
+  Q3389781: {scene: "Décor de la série : petite place de Montmartre", ville: Paris, pays: France, acces: libre}
+  Q3390667: {scene: "Décor de la série : place du Panthéon, voisine de l'appartement d'Emily", ville: Paris, pays: France, acces: libre}
+  Q3451167: {scene: "Décor de la série : rue pavée de Montmartre", ville: Paris, pays: France, acces: libre}
+  Q390418: {scene: "Décor de la série : pont entre les Invalides et le Grand Palais", ville: Paris, pays: France, acces: libre}
+  Q46280: {masquer: true}   # aéroport : pas une destination de visite
+  Q537149: {scene: "Décor de la série : palace de la Côte d'Azur", ville: Saint-Jean-Cap-Ferrat, pays: France, acces: payant}
+  Q56255196: {scene: "Décor de la série : centre d'art numérique", ville: Paris, pays: France, acces: payant}
+  Q61977615: {scene: "Décor de la série : hôtel particulier de la place Vendôme", ville: Paris, pays: France, acces: exterieur}
+  Q692839: {scene: "Décor de la série : fontaine du Quartier latin", ville: Paris, pays: France, acces: libre}
+  Q747541: {scene: "Décor de la série : la gare de Lyon", ville: Paris, pays: France, acces: libre}
+  Q757180: {scene: "Décor de la série : la gare de l'Est", ville: Paris, pays: France, acces: libre}
+  Q860172: {scene: "Décor de la série : le canal Saint-Martin", ville: Paris, pays: France, acces: libre}
+  Q898629: {scene: "Décor de la série : la place des Vosges", ville: Paris, pays: France, acces: libre}
+  Q899223: {scene: "Décor de la série : musée des Arts forains", ville: Paris, pays: France, acces: payant}
+
+downton-abbey:
+  Q1320427: {scene: "Brancaster Castle, où la famille part en séjour de chasse", ville: Alnwick, pays: Royaume-Uni, acces: payant}
+  Q15225335: {scene: "La gare de Downton, sur une ligne de chemin de fer historique", ville: Horsted Keynes, pays: Royaume-Uni, acces: payant}
+  Q16255974: {scene: "Haxby Park, la demeure de Sir Richard Carlisle", ville: Byfleet, pays: Royaume-Uni, acces: exterieur}
+  Q72081: {scene: "Les cuisines et quartiers des domestiques, construits en studio", ville: Londres, pays: Royaume-Uni, acces: restreint}
+
+mamma-mia:
+  Q171132: {masquer: true}  # archipel entier : trop vague
+  Q1814818: {masquer: true} # rattachement douteux, à vérifier
+
+star-wars:
+  Q1759446: {scene: "Le mariage secret d'Anakin et Padmé, au bord du lac de Côme", ville: Lenno, pays: Italie, acces: payant}
+
+sherlock-holmes:
+  Q1992196: {scene: "L'adresse fictive du détective, point de départ des enquêtes", ville: Londres, pays: Royaume-Uni, acces: exterieur}
+  Q214823: {scene: "La lande du Chien des Baskerville", ville: Devon, pays: Royaume-Uni, acces: libre}
+  Q2265962: {scene: "Le quartier où se déroule « L'Entrepreneur de Norwood »", ville: Londres, pays: Royaume-Uni, acces: libre}
+  Q2298322: {masquer: true} # région entière : trop vague
