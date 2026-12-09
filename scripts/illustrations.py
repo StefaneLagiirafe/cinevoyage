@@ -1,8 +1,9 @@
 """Génère les illustrations du site (SVG) à partir de data/illustrations.yaml.
 
 Chaque œuvre est dessinée comme une petite affiche plate : un ciel, des plans successifs et un motif
-principal tiré de ses lieux (remparts, viaduc, tour, château…). Jamais de personnage, de logo ni
-d'élément distinctif d'un film : on dessine des lieux réels, dans un style propre au site.
+principal tiré de ses lieux (remparts, viaduc, tour, château…). Jamais de personnage d'œuvre, de logo ni
+d'élément distinctif d'un film : on dessine des lieux réels, dans un style propre au site. Seule figure
+humaine autorisée : le « voyageur », silhouette anonyme inventée pour le site.
 
 Sorties : static/illustrations/<slug>.svg et static/illustrations/panorama.svg (bandeau d'accueil).
 
@@ -390,6 +391,38 @@ class Dessin:
         while x < x1:
             self.add(f'<path d="M{x} {base} v-14 M{x} {base - 10} l-5 -6 M{x} {base - 10} l5 -6 M{x} {base - 14} l-3 -6 M{x} {base - 14} l3 -6" stroke="{self.p["proche"]}" stroke-width="2"/>')
             x += self.r.randint(30, 60)
+
+    def sol(self, y=184, couleur="proche"):
+        """Bande de terrain au premier plan, légèrement ondulée, pour poser un motif."""
+        self.add(f'<path d="M0 {y} Q100 {y - 5} 200 {y} T400 {y - 2} V{H} H0 Z" fill="{self.c(couleur)}"/>')
+
+    def voyageur(self, x, base, s=1.0, accessoire="sac", couleur="#2B2430", echarpe=None):
+        """Voyageur anonyme (silhouette de dos, sac et chapeau) : mascotte du site, jamais un personnage d'œuvre."""
+        e = self.c(echarpe) if echarpe else self.p["toit"]
+        k = s
+        def pt(dx, dy):
+            return f"{x + dx * k:.1f} {base - dy * k:.1f}"
+        # jambes
+        self.add(f'<path d="M{pt(-3, 0)} L{pt(-2, 17)} M{pt(3, 0)} L{pt(2, 17)}" stroke="{couleur}" stroke-width="{3.6 * k:.1f}" stroke-linecap="round" fill="none"/>')
+        # corps
+        self.add(f'<path d="M{pt(-6, 16)} Q{pt(-7, 30)} {pt(-4, 35)} L{pt(4, 35)} Q{pt(7, 30)} {pt(6, 16)} Z" fill="{couleur}"/>')
+        # sac à dos
+        self.add(f'<rect x="{x - 12 * k:.1f}" y="{base - 34 * k:.1f}" width="{8 * k:.1f}" height="{15 * k:.1f}" rx="{2.5 * k:.1f}" fill="{e}"/>')
+        # écharpe
+        self.add(f'<rect x="{x - 4.5 * k:.1f}" y="{base - 36 * k:.1f}" width="{9 * k:.1f}" height="{3 * k:.1f}" rx="{1.5 * k:.1f}" fill="{e}"/>')
+        # tête et chapeau
+        self.add(f'<circle cx="{x:.1f}" cy="{base - 40 * k:.1f}" r="{4.2 * k:.1f}" fill="{couleur}"/>')
+        self.add(f'<ellipse cx="{x:.1f}" cy="{base - 43 * k:.1f}" rx="{8 * k:.1f}" ry="{1.8 * k:.1f}" fill="{couleur}"/>')
+        self.add(f'<path d="M{pt(-4, 43)} Q{pt(0, 50)} {pt(4, 43)} Z" fill="{couleur}"/>')
+        if accessoire == "baton":
+            self.add(f'<path d="M{pt(8, 0)} L{pt(6, 30)}" stroke="{couleur}" stroke-width="{1.8 * k:.1f}" stroke-linecap="round"/>')
+            self.add(f'<path d="M{pt(5, 28)} L{pt(6, 30)}" stroke="{couleur}" stroke-width="{3 * k:.1f}" stroke-linecap="round"/>')
+        elif accessoire == "photo":
+            self.add(f'<path d="M{pt(5, 30)} L{pt(10, 38)}" stroke="{couleur}" stroke-width="{3 * k:.1f}" stroke-linecap="round"/>')
+            self.add(f'<rect x="{x + 7 * k:.1f}" y="{base - 43 * k:.1f}" width="{7 * k:.1f}" height="{5 * k:.1f}" rx="{1 * k:.1f}" fill="{couleur}"/>')
+        elif accessoire == "valise":
+            self.add(f'<path d="M{pt(5, 20)} L{pt(8, 10)}" stroke="{couleur}" stroke-width="{2 * k:.1f}" stroke-linecap="round"/>')
+            self.add(f'<rect x="{x + 6 * k:.1f}" y="{base - 11 * k:.1f}" width="{9 * k:.1f}" height="{11 * k:.1f}" rx="{1.5 * k:.1f}" fill="{e}"/>')
 
     def rendu(self, titre: str) -> str:
         corps = "".join(self.parts)

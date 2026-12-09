@@ -50,7 +50,7 @@ python -m http.server -d dist 8000 # puis ouvrir http://localhost:8000
 
 ## Visuels
 
-- **Illustrations** : `scripts/illustrations.py` assemble des motifs vectoriels (montagnes, châteaux, côtes, villes…) selon `data/illustrations.yaml`, une fiche par œuvre. Une nouvelle œuvre = quelques lignes dans ce fichier. On dessine des lieux réels, jamais de personnage, de logo ni d'élément propre à un film.
+- **Illustrations** : `scripts/illustrations.py` assemble des motifs vectoriels (montagnes, châteaux, côtes, villes…) selon `data/illustrations.yaml`, une fiche par œuvre. Une nouvelle œuvre = quelques lignes dans ce fichier. On dessine des lieux réels, jamais de personnage d'œuvre, de logo ni d'élément propre à un film. Seule figure humaine : le « voyageur », silhouette anonyme inventée pour le site (motif `voyageur`).
 - **Photos des lieux** : fichiers Wikimedia Commons liés aux lieux dans Wikidata. Le script récupère miniature, auteur et licence ; une photo sans licence connue n'est pas affichée. Le crédit apparaît sous chaque photo.
 
 ## Choix techniques

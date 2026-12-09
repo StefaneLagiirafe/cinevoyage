@@ -1,6 +1,7 @@
 # Illustration de chaque œuvre : une palette (voir scripts/illustrations.py) et une suite de motifs,
 # dessinés du fond vers le premier plan, dans un cadre de 400 × 200.
-# Règle : on dessine des lieux réels, jamais de personnage, de logo ni d'objet propre à un film.
+# Règle : on dessine des lieux réels, jamais de personnage d'œuvre, de logo ni d'objet propre à un film.
+# Seule figure humaine : le « voyageur » anonyme (motif `voyageur`), inventé pour le site.
 
 harry-potter:
   titre: Le viaduc de Glenfinnan dans les Highlands
@@ -11,6 +12,8 @@ harry-potter:
     - collines: {base: 160, amp: 22, couleur: milieu}
     - eau: {y: 172}
     - viaduc: {x0: 30, x1: 380, y: 112}
+    - sol: {y: 184, couleur: proche}
+    - voyageur: {x: 64, base: 192, s: 1.25, accessoire: baton}
 
 seigneur-des-anneaux:
   titre: Montagnes et lac de Nouvelle-Zélande
@@ -20,6 +23,8 @@ seigneur-des-anneaux:
     - montagnes: {base: 140, sommets: [[60, 60], [140, 96], [220, 70], [300, 104], [370, 66]], couleur: milieu, neige: true}
     - eau: {y: 140}
     - collines: {base: 176, amp: 26, couleur: proche, n: 3}
+    - sol: {y: 184, couleur: '#2F4F3E'}
+    - voyageur: {x: 300, base: 193, s: 1.25, accessoire: baton}
 
 game-of-thrones:
   titre: Les remparts de Dubrovnik au-dessus de la mer
@@ -30,6 +35,8 @@ game-of-thrones:
     - remparts: {x0: 0, x1: 400, y: 128}
     - maisons: {x0: 70, x1: 360, base: 128}
     - chateau: {x: 20, base: 160, s: 0.7}
+    - sol: {y: 184, couleur: proche}
+    - voyageur: {x: 330, base: 193, s: 1.25, accessoire: photo}
 
 amelie-poulain:
   titre: La butte Montmartre et ses toits
@@ -49,6 +56,7 @@ emily-in-paris:
     - tour_eiffel: {x: 290, base: 160, h: 140, couleur: milieu}
     - maisons: {x0: 0, x1: 400, base: 176, hmin: 22, hmax: 40}
     - collines: {base: 198, amp: 4, couleur: proche, n: 4}
+    - voyageur: {x: 70, base: 194, s: 1.25, accessoire: valise}
 
 downton-abbey:
   titre: Un château de la campagne anglaise
