@@ -1200,6 +1200,21 @@
      "licence": "CC BY 2.5",
      "licence_url": "https://creativecommons.org/licenses/by/2.5"
     }
+   },
+   {
+    "qid": "Q515085",
+    "nom": "Skiathos",
+    "lat": 39.169,
+    "lon": 23.4568,
+    "propriete": "tournage",
+    "apparitions": [],
+    "photo": {
+     "miniature": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a7/Skiathos_wisnia6522.jpg/500px-Skiathos_wisnia6522.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "page": "https://commons.wikimedia.org/wiki/File:Skiathos_wisnia6522.jpg",
+     "auteur": "Wisniowy",
+     "licence": "CC BY-SA 4.0",
+     "licence_url": "https://creativecommons.org/licenses/by-sa/4.0"
+    }
    }
   ]
  },
