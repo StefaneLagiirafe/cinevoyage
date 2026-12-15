@@ -165,3 +165,9 @@ the-crown:
 
 breaking-bad:
   Q3888479: {scene: "Le point où se rejoignent quatre États américains", ville: Teec Nos Pos, pays: États-Unis, acces: payant}
+
+la-casa-de-papel:
+  Q184382: {masquer: true}
+
+notting-hill:
+  Q215354: {masquer: true}
