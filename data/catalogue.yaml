@@ -333,3 +333,134 @@ oeuvres:
     lieux:
       - {nom: 3828 Piermont Drive, ville: Albuquerque, pays: États-Unis, lat: 35.1263, lon: -106.5367, scene: "La maison de Walter White (propriété privée)", acces: exterieur}
     offres_fixes: []
+
+  - slug: le-parrain
+    titre: Le Parrain
+    titre_original: The Godfather
+    type: film
+    annees: "1972–1990"
+    pays: [Italie, États-Unis]
+    pitch: La trilogie de Coppola mêle New York et la Sicile ; les villages de Savoca et Forza d'Agrò se visitent toujours.
+    wikidata: "Q47703"
+    recherche: Le Parrain Sicile Savoca
+    lieux:
+      - {nom: Bar Vitelli, ville: Savoca, pays: Italie, lat: 37.9568, lon: 15.3297, scene: "Michael demande la main d'Apollonia (Le Parrain)", episode: "Le Parrain", acces: libre}
+      - {nom: Église San Nicolò, ville: Savoca, pays: Italie, lat: 37.9573, lon: 15.3277, scene: "Le mariage de Michael et d'Apollonia", episode: "Le Parrain", acces: libre}
+      - {nom: Teatro Massimo, ville: Palerme, pays: Italie, lat: 38.1204, lon: 13.3563, scene: "Les marches de l'opéra, finale du troisième film", episode: "Le Parrain, 3e partie", acces: payant}
+      - {nom: Little Italy, ville: New York, pays: États-Unis, lat: 40.7195, lon: -73.9973, scene: "Quartier italien de New York, décor de la jeunesse de Vito (à vérifier)", episode: "Le Parrain, 2e partie", acces: libre}
+    offres_fixes: []
+
+  - slug: outlander
+    titre: Outlander
+    titre_original: Outlander
+    type: serie
+    annees: "2014–"
+    pays: [Royaume-Uni]
+    pitch: Claire traverse les pierres dressées vers l'Écosse de 1743 ; la série a fait de ses châteaux et villages une destination à part entière.
+    wikidata: "Q15072906"
+    recherche: Outlander Écosse
+    lieux:
+      - {nom: Château de Doune, ville: Doune, pays: Royaume-Uni, lat: 56.1860, lon: -4.0526, scene: "Le château de Leoch, siège du clan MacKenzie", acces: payant}
+      - {nom: Culross, ville: Culross, pays: Royaume-Uni, lat: 56.0533, lon: -3.6283, scene: "Le village de Cranesmuir", acces: libre}
+      - {nom: Palais de Linlithgow, ville: Linlithgow, pays: Royaume-Uni, lat: 55.9769, lon: -3.6001, scene: "La prison de Wentworth", acces: payant}
+      - {nom: Falkland, ville: Falkland, pays: Royaume-Uni, lat: 56.2575, lon: -3.2058, scene: "Inverness dans les années 1940", acces: libre}
+    offres_fixes:
+      - {titre: "Château de Doune – Historic Environment Scotland", url: "https://www.historicenvironment.scot/visit-a-place/places/doune-castle/", fournisseur: Billetterie officielle, genre: visite}
+
+  - slug: peaky-blinders
+    titre: Peaky Blinders
+    titre_original: Peaky Blinders
+    type: serie
+    annees: "2013–2022"
+    pays: [Royaume-Uni]
+    pitch: Le gang des Shelby règne sur Birmingham ; la série a été tournée dans les rues industrielles de Dudley, Liverpool et du nord de l'Angleterre.
+    wikidata: "Q14944179"
+    recherche: Peaky Blinders Birmingham
+    lieux:
+      - {nom: Black Country Living Museum, ville: Dudley, pays: Royaume-Uni, lat: 52.5045, lon: -2.0850, scene: "Les rues de Small Heath reconstituées", acces: payant}
+      - {nom: Stanley Dock, ville: Liverpool, pays: Royaume-Uni, lat: 53.4150, lon: -2.9990, scene: "Entrepôts et docks de l'ancien Birmingham", acces: exterieur}
+    offres_fixes:
+      - {titre: "Black Country Living Museum", url: "https://www.bclm.com/", fournisseur: Billetterie officielle, genre: visite}
+
+  - slug: la-casa-de-papel
+    titre: La Casa de Papel
+    titre_original: La casa de papel
+    type: serie
+    annees: "2017–2021"
+    pays: [Espagne]
+    pitch: Le Professeur et sa bande braquent la Fabrique nationale de la monnaie ; l'immeuble qui l'incarne est en réalité un centre de recherche madrilène.
+    wikidata: "Q29647346"
+    recherche: La Casa de Papel Madrid
+    lieux:
+      - {nom: Conseil supérieur de la recherche scientifique, ville: Madrid, pays: Espagne, lat: 40.4440, lon: -3.6880, scene: "Façade de la Fabrique nationale de la monnaie", acces: exterieur}
+    offres_fixes: []
+
+  - slug: lost-in-translation
+    titre: Lost in Translation
+    titre_original: Lost in Translation
+    type: film
+    annees: "2003"
+    pays: [Japon]
+    pitch: Tokyo, ses néons et ses hôtels en altitude servent de décor à la rencontre de deux étrangers insomniaques.
+    wikidata: "Q107270"
+    recherche: Lost in Translation Tokyo
+    lieux:
+      - {nom: Park Hyatt Tokyo, ville: Tokyo, pays: Japon, lat: 35.6857, lon: 139.6914, scene: "L'hôtel où séjournent Bob et Charlotte", acces: payant}
+      - {nom: Carrefour de Shibuya, ville: Tokyo, pays: Japon, lat: 35.6595, lon: 139.7005, scene: "Les rues de Tokyo, de nuit", acces: libre}
+      - {nom: Heian-jingu, ville: Kyoto, pays: Japon, lat: 35.0160, lon: 135.7826, scene: "Charlotte visite un sanctuaire à Kyoto", acces: payant}
+    offres_fixes: []
+
+  - slug: dune
+    titre: Dune
+    titre_original: Dune
+    type: film
+    annees: "2021–2024"
+    pays: [Jordanie, Émirats arabes unis]
+    pitch: Le désert d'Arrakis a été tourné dans le Wadi Rum jordanien et dans le désert d'Abou Dhabi.
+    wikidata: "Q60834962"
+    recherche: Dune Wadi Rum
+    lieux:
+      - {nom: Wadi Rum, ville: Wadi Rum, pays: Jordanie, lat: 29.5764, lon: 35.4197, scene: "Paysages désertiques d'Arrakis", acces: libre}
+      - {nom: Désert de Liwa, ville: Liwa, pays: Émirats arabes unis, lat: 23.1330, lon: 53.7870, scene: "Dunes d'Arrakis (à vérifier)", acces: libre}
+    offres_fixes: []
+
+  - slug: notting-hill
+    titre: Coup de foudre à Notting Hill
+    titre_original: Notting Hill
+    type: film
+    annees: "1999"
+    pays: [Royaume-Uni]
+    pitch: Le marché de Portobello Road et ses maisons colorées sont le cadre de la rencontre entre un libraire et une star de cinéma.
+    wikidata: "Q200672"
+    recherche: Notting Hill Portobello Road
+    lieux:
+      - {nom: Portobello Road, ville: Londres, pays: Royaume-Uni, lat: 51.5156, lon: -0.2058, scene: "Le marché que traverse William", acces: libre}
+      - {nom: Kenwood House, ville: Londres, pays: Royaume-Uni, lat: 51.5714, lon: -0.1657, scene: "Le tournage du film dans le film", acces: payant}
+    offres_fixes: []
+
+  - slug: sex-and-the-city
+    titre: Sex and the City
+    titre_original: Sex and the City
+    type: serie
+    annees: "1998–2004"
+    pays: [États-Unis]
+    pitch: Le West Village et ses perrons en pierre brune sont devenus un lieu de pèlerinage pour les fans de la série.
+    wikidata: "Q35791"
+    recherche: Sex and the City New York
+    lieux:
+      - {nom: 66 Perry Street, ville: New York, pays: États-Unis, lat: 40.7349, lon: -74.0042, scene: "L'immeuble de Carrie Bradshaw (propriété privée)", acces: exterieur}
+      - {nom: Magnolia Bakery, ville: New York, pays: États-Unis, lat: 40.7359, lon: -74.0049, scene: "La pâtisserie où Carrie et Miranda dégustent des cupcakes", acces: libre}
+    offres_fixes: []
+
+  - slug: bienvenue-chez-les-chtis
+    titre: Bienvenue chez les Ch'tis
+    titre_original: Bienvenue chez les Ch'tis
+    type: film
+    annees: "2008"
+    pays: [France]
+    pitch: Bergues, dans le Nord, a joué Bergues-Sud-Nord et attire encore des visiteurs venus du monde entier.
+    wikidata: "Q1144330"
+    recherche: Bienvenue chez les Ch'tis Bergues
+    lieux:
+      - {nom: Beffroi de Bergues, ville: Bergues, pays: France, lat: 50.9686, lon: 2.4357, scene: "Le centre de la petite ville où Philippe est muté", acces: exterieur}
+    offres_fixes: []

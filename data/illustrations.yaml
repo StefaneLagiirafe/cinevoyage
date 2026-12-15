@@ -47,6 +47,8 @@ amelie-poulain:
     - domes: {x: 152, base: 104, s: 1.4, couleur: milieu}
     - maisons: {x0: 0, x1: 400, base: 170, hmin: 26, hmax: 46}
     - collines: {base: 196, amp: 6, couleur: proche, n: 4}
+    - sol: {y: 186, couleur: proche}
+    - voyageur: {x: 64, base: 194, s: 1.25, accessoire: photo}
 
 emily-in-paris:
   titre: Les toits de Paris et la tour Eiffel
@@ -68,6 +70,8 @@ downton-abbey:
     - arbres: {x0: 20, x1: 110, base: 160}
     - arbres: {x0: 300, x1: 390, base: 160}
     - collines: {base: 168, amp: 8, couleur: milieu, n: 3}
+    - sol: {y: 186, couleur: proche}
+    - voyageur: {x: 332, base: 194, s: 1.25, accessoire: baton}
 
 mamma-mia:
   titre: Une chapelle sur un rocher des îles grecques
@@ -77,6 +81,8 @@ mamma-mia:
     - eau: {y: 140}
     - chapelle_rocher: {x: 250, base: 150}
     - maisons_blanches: {x0: 10, x1: 150, base: 150}
+    - sol: {y: 186, couleur: proche}
+    - voyageur: {x: 64, base: 194, s: 1.25, accessoire: valise}
 
 vacances-romaines:
   titre: Le Colisée et les pins parasols de Rome
@@ -88,6 +94,8 @@ vacances-romaines:
     - colisee: {x: 140, base: 168}
     - pins_parasols: {x0: 300, x1: 400, base: 168, couleur: "#4F6B4A"}
     - collines: {base: 186, amp: 6, couleur: milieu, n: 4}
+    - sol: {y: 186, couleur: proche}
+    - voyageur: {x: 332, base: 194, s: 1.25, accessoire: sac}
 
 star-wars:
   titre: Dunes et falaises du désert tunisien
@@ -98,6 +106,8 @@ star-wars:
     - mesa: {x: 230, w: 90, h: 34, base: 140, couleur: ombre}
     - dunes: {base: 150, couleur: loin}
     - dunes: {base: 176, couleur: milieu}
+    - sol: {y: 186, couleur: proche}
+    - voyageur: {x: 64, base: 194, s: 1.25, accessoire: photo}
 
 da-vinci-code:
   titre: Une chapelle gothique sous les étoiles
@@ -110,6 +120,8 @@ da-vinci-code:
     - arbres: {x0: 20, x1: 120, base: 172, couleur: proche}
     - arbres: {x0: 280, x1: 390, base: 172, couleur: proche}
     - collines: {base: 186, amp: 6, couleur: proche, n: 4}
+    - sol: {y: 186, couleur: milieu}
+    - voyageur: {x: 332, base: 194, s: 1.25, accessoire: baton, couleur: '#AEB4DA', echarpe: '#F2C46B'}
 
 monte-cristo:
   titre: La forteresse d'If au large de Marseille
@@ -119,6 +131,8 @@ monte-cristo:
     - montagnes: {base: 120, sommets: [[40, 30], [110, 46], [180, 24]], couleur: loin}
     - eau: {y: 120}
     - forteresse_ilot: {x: 170, base: 160}
+    - sol: {y: 186, couleur: proche}
+    - voyageur: {x: 64, base: 194, s: 1.25, accessoire: valise}
 
 sherlock-holmes:
   titre: Une rue de Londres dans le brouillard du soir
@@ -129,6 +143,8 @@ sherlock-holmes:
     - maisons_londres: {x0: 0, x1: 400, base: 186}
     - reverbere: {x: 120, base: 196}
     - reverbere: {x: 290, base: 196}
+    - sol: {y: 186, couleur: milieu}
+    - voyageur: {x: 332, base: 194, s: 1.25, accessoire: sac, couleur: '#AEB4DA', echarpe: '#F2C46B'}
 
 james-bond:
   titre: Un sommet des Alpes et son téléphérique
@@ -139,6 +155,8 @@ james-bond:
     - station_sommet: {x: 180, base: 42}
     - telepherique: {x0: 30, y0: 150, x1: 186, y1: 40}
     - sapins: {x0: 0, x1: 400, base: 196}
+    - sol: {y: 186, couleur: proche}
+    - voyageur: {x: 64, base: 194, s: 1.25, accessoire: photo}
 
 indiana-jones:
   titre: Un temple taillé dans la roche du désert
@@ -148,6 +166,8 @@ indiana-jones:
     - falaises: {base: 180, couleur: milieu}
     - facade_rocheuse: {x: 140, base: 190}
     - dunes: {base: 196, couleur: loin}
+    - sol: {y: 186, couleur: proche}
+    - voyageur: {x: 332, base: 194, s: 1.25, accessoire: baton}
 
 pirates-des-caraibes:
   titre: Un trois-mâts au large d'une île des Antilles
@@ -159,6 +179,8 @@ pirates-des-caraibes:
     - voilier: {x: 160, y: 158, s: 1.0}
     - palmier: {x: 40, base: 196, h: 70}
     - palmier: {x: 70, base: 196, h: 56}
+    - sol: {y: 186, couleur: proche}
+    - voyageur: {x: 64, base: 194, s: 1.25, accessoire: valise}
 
 jurassic-park:
   titre: Falaises et cascade de Kauai
@@ -168,6 +190,8 @@ jurassic-park:
     - falaises: {base: 160, couleur: milieu}
     - cascade: {x: 196, top: 64, base: 160}
     - jungle: {base: 180, couleur: proche}
+    - sol: {y: 186, couleur: proche}
+    - voyageur: {x: 332, base: 194, s: 1.25, accessoire: sac}
 
 mission-impossible:
   titre: La plus haute tour de Dubaï au crépuscule
@@ -177,6 +201,8 @@ mission-impossible:
     - immeubles: {x0: 0, x1: 400, base: 176, couleur: loin, hmin: 24, hmax: 70}
     - gratte_ciel: {x: 260, base: 176, h: 165, couleur: proche}
     - dunes: {base: 192, couleur: milieu}
+    - sol: {y: 186, couleur: proche}
+    - voyageur: {x: 64, base: 194, s: 1.25, accessoire: photo}
 
 the-crown:
   titre: Un palais londonien
@@ -187,6 +213,8 @@ the-crown:
     - palais: {x: 100, base: 160, w: 200}
     - arbres: {x0: 310, x1: 395, base: 160, couleur: proche}
     - collines: {base: 172, amp: 4, couleur: milieu, n: 4}
+    - sol: {y: 186, couleur: proche}
+    - voyageur: {x: 332, base: 194, s: 1.25, accessoire: baton}
 
 the-white-lotus:
   titre: Un hôtel de bord de mer au soleil couchant
@@ -198,6 +226,8 @@ the-white-lotus:
     - palmier: {x: 270, base: 170, h: 70}
     - palmier: {x: 300, base: 172, h: 58}
     - palmier: {x: 350, base: 170, h: 66}
+    - sol: {y: 186, couleur: proche}
+    - voyageur: {x: 64, base: 194, s: 1.25, accessoire: valise}
 
 bridgerton:
   titre: Une rangée de maisons géorgiennes à Bath
@@ -207,6 +237,8 @@ bridgerton:
     - collines: {base: 120, amp: 14, couleur: loin}
     - croissant: {base: 160}
     - collines: {base: 178, amp: 6, couleur: milieu, n: 4}
+    - sol: {y: 186, couleur: proche}
+    - voyageur: {x: 332, base: 194, s: 1.25, accessoire: sac}
 
 melodie-du-bonheur:
   titre: Prairies, sommets et clocher à bulbe autour de Salzbourg
@@ -216,6 +248,8 @@ melodie-du-bonheur:
     - collines: {base: 156, amp: 24, couleur: proche, n: 3}
     - bulbe: {x: 250, base: 160}
     - sapins: {x0: 10, x1: 140, base: 176}
+    - sol: {y: 186, couleur: proche}
+    - voyageur: {x: 64, base: 194, s: 1.25, accessoire: photo}
 
 breaking-bad:
   titre: Mesas et route du Nouveau-Mexique
@@ -227,3 +261,102 @@ breaking-bad:
     - dunes: {base: 150, couleur: loin}
     - route: {}
     - yuccas: {x0: 20, x1: 180, base: 192}
+    - voyageur: {x: 332, base: 194, s: 1.25, accessoire: baton}
+
+le-parrain:
+  titre: Un village perché de Sicile
+  palette: mediterranee
+  scene:
+    - astre: {x: 330, y: 54, r: 22}
+    - montagnes: {base: 130, sommets: [[40, 70], [130, 50], [260, 76], [350, 56]], couleur: loin}
+    - collines: {base: 160, amp: 20, couleur: milieu, n: 3}
+    - maisons: {x0: 120, x1: 300, base: 150, hmin: 14, hmax: 26}
+    - cathedrale: {x: 210, base: 150, s: 0.8}
+    - sol: {y: 186, couleur: proche}
+    - voyageur: {x: 64, base: 194, s: 1.25, accessoire: valise}
+
+outlander:
+  titre: Un château d'Écosse dans la lande
+  palette: highlands
+  scene:
+    - astre: {x: 60, y: 54, r: 18}
+    - montagnes: {base: 140, sommets: [[40, 80], [120, 50], [220, 84], [330, 60]], couleur: loin}
+    - collines: {base: 160, amp: 18, couleur: milieu}
+    - chateau: {x: 250, base: 152, s: 1.0}
+    - sol: {y: 186, couleur: proche}
+    - voyageur: {x: 70, base: 194, s: 1.25, accessoire: baton}
+
+peaky-blinders:
+  titre: Rues industrielles à la nuit tombée
+  palette: nuit
+  scene:
+    - astre: {x: 320, y: 50, r: 16}
+    - etoiles: {n: 16}
+    - maisons_londres: {x0: 0, x1: 400, base: 176}
+    - reverbere: {x: 90, base: 184}
+    - reverbere: {x: 270, base: 184}
+    - sol: {y: 186, couleur: milieu}
+    - voyageur: {x: 190, base: 194, s: 1.25, accessoire: sac, couleur: '#AEB4DA', echarpe: '#F2C46B'}
+
+la-casa-de-papel:
+  titre: Un grand bâtiment néoclassique de Madrid
+  palette: crepuscule
+  scene:
+    - astre: {x: 70, y: 56, r: 24}
+    - palais: {x: 100, base: 160, w: 220}
+    - sol: {y: 186, couleur: proche}
+    - voyageur: {x: 340, base: 194, s: 1.25, accessoire: photo}
+
+lost-in-translation:
+  titre: Les tours de Tokyo la nuit
+  palette: nuit
+  scene:
+    - astre: {x: 330, y: 48, r: 16}
+    - etoiles: {n: 18}
+    - immeubles: {x0: 0, x1: 400, base: 180, hmin: 40, hmax: 100}
+    - gratte_ciel: {x: 140, base: 182, h: 140, couleur: milieu}
+    - sol: {y: 186, couleur: milieu}
+    - voyageur: {x: 330, base: 194, s: 1.25, accessoire: photo, couleur: '#AEB4DA', echarpe: '#F2C46B'}
+
+dune:
+  titre: Dunes et falaises du Wadi Rum
+  palette: desert
+  scene:
+    - astre: {x: 90, y: 54, r: 28}
+    - mesa: {x: 180, w: 60, h: 90, base: 140}
+    - mesa: {x: 280, w: 50, h: 60, base: 140, couleur: ombre}
+    - dunes: {base: 150, couleur: loin}
+    - dunes: {base: 172, couleur: milieu}
+    - sol: {y: 188, couleur: proche}
+    - voyageur: {x: 330, base: 194, s: 1.25, accessoire: baton}
+
+notting-hill:
+  titre: Maisons colorées et marché de Londres
+  palette: londres
+  scene:
+    - astre: {x: 70, y: 54, r: 18}
+    - maisons: {x0: 0, x1: 400, base: 170, hmin: 36, hmax: 56}
+    - arbres: {x0: 30, x1: 380, base: 176}
+    - sol: {y: 186, couleur: proche}
+    - voyageur: {x: 300, base: 194, s: 1.25, accessoire: sac}
+
+sex-and-the-city:
+  titre: Gratte-ciel et rues de Manhattan
+  palette: crepuscule
+  scene:
+    - astre: {x: 70, y: 70, r: 28}
+    - immeubles: {x0: 0, x1: 400, base: 180, couleur: loin, hmin: 50, hmax: 110}
+    - gratte_ciel: {x: 250, base: 182, h: 150, couleur: milieu}
+    - sol: {y: 186, couleur: proche}
+    - voyageur: {x: 320, base: 194, s: 1.25, accessoire: valise}
+
+bienvenue-chez-les-chtis:
+  titre: Une petite ville du Nord et son beffroi
+  palette: campagne
+  scene:
+    - astre: {x: 330, y: 52, r: 20}
+    - collines: {base: 150, amp: 14, couleur: loin, n: 2}
+    - maisons: {x0: 0, x1: 400, base: 172, hmin: 20, hmax: 34}
+    - cathedrale: {x: 200, base: 166, s: 0.9}
+    - sol: {y: 186, couleur: proche}
+    - voyageur: {x: 70, base: 194, s: 1.25, accessoire: valise}
