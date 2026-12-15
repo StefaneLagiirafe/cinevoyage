@@ -5057,5 +5057,306 @@
     }
    }
   ]
+ },
+ "le-parrain": {
+  "qid": "Q47703",
+  "a_verifier": false,
+  "lieux": []
+ },
+ "outlander": {
+  "qid": "Q15072906",
+  "a_verifier": false,
+  "lieux": [
+   {
+    "qid": "Q1252715",
+    "nom": "château de Doune",
+    "lat": 56.18516,
+    "lon": -4.05025,
+    "propriete": "tournage",
+    "apparitions": [],
+    "photo": {
+     "miniature": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/eb/Scotland-2016-Aerial-Doune_Castle_%28and_Castle_keeper%27s_cottage%29.jpg/500px-Scotland-2016-Aerial-Doune_Castle_%28and_Castle_keeper%27s_cottage%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "page": "https://commons.wikimedia.org/wiki/File:Scotland-2016-Aerial-Doune_Castle_(and_Castle_keeper%27s_cottage).jpg",
+     "auteur": "Godot13",
+     "licence": "CC BY-SA 4.0",
+     "licence_url": "https://creativecommons.org/licenses/by-sa/4.0"
+    }
+   }
+  ]
+ },
+ "peaky-blinders": {
+  "qid": "Q14944179",
+  "a_verifier": false,
+  "lieux": []
+ },
+ "la-casa-de-papel": {
+  "qid": "Q29647346",
+  "a_verifier": false,
+  "lieux": [
+   {
+    "qid": "Q1670879",
+    "nom": "archipel de San Blas",
+    "lat": 9.49583,
+    "lon": -78.64889,
+    "propriete": "tournage",
+    "apparitions": [],
+    "photo": {
+     "miniature": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0a/San_Blas_Islands.jpg/500px-San_Blas_Islands.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "page": "https://commons.wikimedia.org/wiki/File:San_Blas_Islands.jpg",
+     "auteur": "User:Stan Shebs",
+     "licence": "CC BY-SA 3.0",
+     "licence_url": "https://creativecommons.org/licenses/by-sa/3.0"
+    }
+   },
+   {
+    "qid": "Q184382",
+    "nom": "Pampa",
+    "lat": -35,
+    "lon": -62,
+    "propriete": "action",
+    "apparitions": [],
+    "photo": {
+     "miniature": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ab/Aut%C3%B3dromo_Eusebio_Marcilla.jpg/500px-Aut%C3%B3dromo_Eusebio_Marcilla.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "page": "https://commons.wikimedia.org/wiki/File:Aut%C3%B3dromo_Eusebio_Marcilla.jpg",
+     "auteur": "Javier Gabrielli",
+     "licence": "Public domain",
+     "licence_url": ""
+    }
+   },
+   {
+    "qid": "Q2919276",
+    "nom": "Nuevos Ministerios",
+    "lat": 40.44396,
+    "lon": -3.69346,
+    "propriete": "tournage",
+    "apparitions": [
+     {
+      "qid": "Q66021045",
+      "titre": "partie 3 de La Maison de papier",
+      "saison": 2,
+      "episode": 1
+     }
+    ],
+    "photo": {
+     "miniature": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2c/Nuevos_Ministerios_%28Madrid%29_01.jpg/500px-Nuevos_Ministerios_%28Madrid%29_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "page": "https://commons.wikimedia.org/wiki/File:Nuevos_Ministerios_(Madrid)_01.jpg",
+     "auteur": "Enrique Dans from Madrid (Spain).",
+     "licence": "CC BY 2.0",
+     "licence_url": "https://creativecommons.org/licenses/by/2.0"
+    }
+   },
+   {
+    "qid": "Q39072661",
+    "nom": "Museo Casa de la Moneda",
+    "lat": 40.42286,
+    "lon": -3.66904,
+    "propriete": "action",
+    "apparitions": [],
+    "photo": {
+     "miniature": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/63/Museo_Casa_de_la_Moneda.jpg/500px-Museo_Casa_de_la_Moneda.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "page": "https://commons.wikimedia.org/wiki/File:Museo_Casa_de_la_Moneda.jpg",
+     "auteur": "Martinevans123",
+     "licence": "CC BY-SA 4.0",
+     "licence_url": "https://creativecommons.org/licenses/by-sa/4.0"
+    }
+   },
+   {
+    "qid": "Q4889526",
+    "nom": "Banque d'Espagne (Madrid)",
+    "lat": 40.41827,
+    "lon": -3.69487,
+    "propriete": "action",
+    "apparitions": [
+     {
+      "qid": "Q89348759",
+      "titre": "partie 4 de La Maison de papier",
+      "saison": null,
+      "episode": null
+     },
+     {
+      "qid": "Q97955698",
+      "titre": "partie 5 de La casa de papel",
+      "saison": null,
+      "episode": null
+     },
+     {
+      "qid": "Q66021045",
+      "titre": "partie 3 de La Maison de papier",
+      "saison": 2,
+      "episode": 1
+     }
+    ],
+    "photo": {
+     "miniature": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5c/Banco_de_Espa%C3%B1a_%28Madrid%29_06.jpg/500px-Banco_de_Espa%C3%B1a_%28Madrid%29_06.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "page": "https://commons.wikimedia.org/wiki/File:Banco_de_Espa%C3%B1a_(Madrid)_06.jpg",
+     "auteur": "Luis García (Zaqarbal)",
+     "licence": "CC BY-SA 3.0",
+     "licence_url": "https://creativecommons.org/licenses/by-sa/3.0"
+    }
+   },
+   {
+    "qid": "Q56678644",
+    "nom": "CSIC central building, Madrid",
+    "lat": 40.44116,
+    "lon": -3.68759,
+    "propriete": "tournage",
+    "apparitions": [],
+    "photo": {
+     "miniature": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c8/Edificio_central_del_CSIC_%28Madrid%29_02.jpg/500px-Edificio_central_del_CSIC_%28Madrid%29_02.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "page": "https://commons.wikimedia.org/wiki/File:Edificio_central_del_CSIC_(Madrid)_02.jpg",
+     "auteur": "Luis García (Zaqarbal)",
+     "licence": "CC BY-SA 3.0 es",
+     "licence_url": "https://creativecommons.org/licenses/by-sa/3.0/es/deed.en"
+    }
+   },
+   {
+    "qid": "Q5836090",
+    "nom": "Chapel of Saint Fructus",
+    "lat": 41.32462,
+    "lon": -3.87944,
+    "propriete": "tournage",
+    "apparitions": [],
+    "photo": {
+     "miniature": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2a/Sepulveda_Iglesia_y_Monasterio_de_San_Frutos-2012.jpg/500px-Sepulveda_Iglesia_y_Monasterio_de_San_Frutos-2012.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "page": "https://commons.wikimedia.org/wiki/File:Sepulveda_Iglesia_y_Monasterio_de_San_Frutos-2012.jpg",
+     "auteur": "Xauxa (Håkan Svensson)",
+     "licence": "CC BY-SA 3.0",
+     "licence_url": "https://creativecommons.org/licenses/by-sa/3.0"
+    }
+   },
+   {
+    "qid": "Q5838945",
+    "nom": "Escuela Técnica Superior de Ingenieros Aeronáuticos",
+    "lat": 40.44082,
+    "lon": -3.72507,
+    "propriete": "tournage",
+    "apparitions": [],
+    "photo": {
+     "miniature": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/31/ETSI_Aeron%C3%A1uticos.jpg/500px-ETSI_Aeron%C3%A1uticos.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "page": "https://commons.wikimedia.org/wiki/File:ETSI_Aeron%C3%A1uticos.jpg",
+     "auteur": "Carlos Delgado",
+     "licence": "CC BY-SA 3.0",
+     "licence_url": "https://creativecommons.org/licenses/by-sa/3.0"
+    }
+   },
+   {
+    "qid": "Q733486",
+    "nom": "Fabrique nationale de la monnaie et du timbre",
+    "lat": 40.42,
+    "lon": -3.67,
+    "propriete": "action",
+    "apparitions": [],
+    "photo": {
+     "miniature": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/61/FNMT_%28Madrid%29_06.jpg/500px-FNMT_%28Madrid%29_06.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "page": "https://commons.wikimedia.org/wiki/File:FNMT_(Madrid)_06.jpg",
+     "auteur": "Luis García (Zaqarbal)",
+     "licence": "CC BY-SA 3.0 es",
+     "licence_url": "https://creativecommons.org/licenses/by-sa/3.0/es/deed.en"
+    }
+   }
+  ]
+ },
+ "lost-in-translation": {
+  "qid": "Q107270",
+  "a_verifier": false,
+  "lieux": [
+   {
+    "qid": "Q385141",
+    "nom": "sanctuaire Heian",
+    "lat": 35.01667,
+    "lon": 135.78222,
+    "propriete": "action",
+    "apparitions": [],
+    "photo": {
+     "miniature": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/36/Heian-jingu%2C_keidai-1.jpg/500px-Heian-jingu%2C_keidai-1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "page": "https://commons.wikimedia.org/wiki/File:Heian-jingu,_keidai-1.jpg",
+     "auteur": "Saigen Jiro",
+     "licence": "CC0",
+     "licence_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en"
+    }
+   }
+  ]
+ },
+ "dune": {
+  "qid": "Q60834962",
+  "a_verifier": false,
+  "lieux": [
+   {
+    "qid": "Q1063180",
+    "nom": "péninsule de Stad",
+    "lat": 62.10444,
+    "lon": 5.29722,
+    "propriete": "tournage",
+    "apparitions": [],
+    "photo": {
+     "miniature": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c2/Stadt_Hoddevik.jpg/500px-Stadt_Hoddevik.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "page": "https://commons.wikimedia.org/wiki/File:Stadt_Hoddevik.jpg",
+     "auteur": "Frode Inge Helland",
+     "licence": "CC BY-SA 3.0",
+     "licence_url": "https://creativecommons.org/licenses/by-sa/3.0"
+    }
+   },
+   {
+    "qid": "Q40729",
+    "nom": "Wadi Rum",
+    "lat": 29.5765,
+    "lon": 35.41993,
+    "propriete": "tournage",
+    "apparitions": [],
+    "photo": {
+     "miniature": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/03/Wadi_Rum_in_December.jpg/500px-Wadi_Rum_in_December.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "page": "https://commons.wikimedia.org/wiki/File:Wadi_Rum_in_December.jpg",
+     "auteur": "Raya Sharbain",
+     "licence": "CC BY-SA 4.0",
+     "licence_url": "https://creativecommons.org/licenses/by-sa/4.0"
+    }
+   },
+   {
+    "qid": "Q615949",
+    "nom": "Liwa",
+    "lat": 23.13333,
+    "lon": 53.78333,
+    "propriete": "tournage",
+    "apparitions": [],
+    "photo": {
+     "miniature": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8c/Liwa_NASA.jpg/500px-Liwa_NASA.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "page": "https://commons.wikimedia.org/wiki/File:Liwa_NASA.jpg",
+     "auteur": "NASA",
+     "licence": "Public domain",
+     "licence_url": ""
+    }
+   }
+  ]
+ },
+ "notting-hill": {
+  "qid": "Q200672",
+  "a_verifier": false,
+  "lieux": [
+   {
+    "qid": "Q215354",
+    "nom": "Notting Hill",
+    "lat": 51.5096,
+    "lon": -0.2043,
+    "propriete": "action",
+    "apparitions": [],
+    "photo": {
+     "miniature": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/62/Portobello_Road%2C_Notting_Hill_-_geograph.org.uk_-_1279480.jpg/500px-Portobello_Road%2C_Notting_Hill_-_geograph.org.uk_-_1279480.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "page": "https://commons.wikimedia.org/wiki/File:Portobello_Road,_Notting_Hill_-_geograph.org.uk_-_1279480.jpg",
+     "auteur": "Chris Whippet",
+     "licence": "CC BY-SA 2.0",
+     "licence_url": "https://creativecommons.org/licenses/by-sa/2.0"
+    }
+   }
+  ]
+ },
+ "sex-and-the-city": {
+  "qid": "Q35791",
+  "a_verifier": false,
+  "lieux": []
+ },
+ "bienvenue-chez-les-chtis": {
+  "qid": "Q1144330",
+  "a_verifier": false,
+  "lieux": []
  }
 }
