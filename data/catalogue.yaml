@@ -344,10 +344,10 @@ oeuvres:
     wikidata: "Q47703"
     recherche: Le Parrain Sicile Savoca
     lieux:
-      - {nom: Bar Vitelli, ville: Savoca, pays: Italie, lat: 37.9568, lon: 15.3297, scene: "Michael demande la main d'Apollonia (Le Parrain)", episode: "Le Parrain", acces: libre}
+      - {nom: Bar Vitelli, ville: Savoca, pays: Italie, lat: 37.9568, lon: 15.3297, scene: "Michael demande à son père la main d'Apollonia", episode: "Le Parrain", acces: libre}
       - {nom: Église San Nicolò, ville: Savoca, pays: Italie, lat: 37.9573, lon: 15.3277, scene: "Le mariage de Michael et d'Apollonia", episode: "Le Parrain", acces: libre}
       - {nom: Teatro Massimo, ville: Palerme, pays: Italie, lat: 38.1204, lon: 13.3563, scene: "Les marches de l'opéra, finale du troisième film", episode: "Le Parrain, 3e partie", acces: payant}
-      - {nom: Little Italy, ville: New York, pays: États-Unis, lat: 40.7195, lon: -73.9973, scene: "Quartier italien de New York, décor de la jeunesse de Vito (à vérifier)", episode: "Le Parrain, 2e partie", acces: libre}
+      - {nom: Forza d'Agrò, ville: Forza d'Agrò, pays: Italie, lat: 37.9455, lon: 15.3985, scene: "Village perché qui, avec Savoca, tient lieu de Corleone dans les scènes siciliennes", episode: "Le Parrain", acces: libre}
     offres_fixes: []
 
   - slug: outlander
@@ -364,6 +364,7 @@ oeuvres:
       - {nom: Culross, ville: Culross, pays: Royaume-Uni, lat: 56.0533, lon: -3.6283, scene: "Le village de Cranesmuir", acces: libre}
       - {nom: Palais de Linlithgow, ville: Linlithgow, pays: Royaume-Uni, lat: 55.9769, lon: -3.6001, scene: "La prison de Wentworth", acces: payant}
       - {nom: Falkland, ville: Falkland, pays: Royaume-Uni, lat: 56.2575, lon: -3.2058, scene: "Inverness dans les années 1940", acces: libre}
+      - {nom: Château de Blackness, ville: Blackness, pays: Royaume-Uni, lat: 56.0017, lon: -3.5144, scene: "Fort William, où Jamie est retenu", acces: payant}
     offres_fixes:
       - {titre: "Château de Doune – Historic Environment Scotland", url: "https://www.historicenvironment.scot/visit-a-place/places/doune-castle/", fournisseur: Billetterie officielle, genre: visite}
 
@@ -377,8 +378,9 @@ oeuvres:
     wikidata: "Q14944179"
     recherche: Peaky Blinders Birmingham
     lieux:
-      - {nom: Black Country Living Museum, ville: Dudley, pays: Royaume-Uni, lat: 52.5045, lon: -2.0850, scene: "Les rues de Small Heath reconstituées", acces: payant}
-      - {nom: Stanley Dock, ville: Liverpool, pays: Royaume-Uni, lat: 53.4150, lon: -2.9990, scene: "Entrepôts et docks de l'ancien Birmingham", acces: exterieur}
+      - {nom: Black Country Living Museum, ville: Dudley, pays: Royaume-Uni, lat: 52.5045, lon: -2.0850, scene: "La cour de Charlie Strong et d'autres décors de la série", acces: payant}
+      - {nom: Stanley Dock, ville: Liverpool, pays: Royaume-Uni, lat: 53.4150, lon: -2.9990, scene: "Docks et entrepôts, décor des scènes de rue autour du pub Garrison", acces: exterieur}
+      - {nom: St George's Hall, ville: Liverpool, pays: Royaume-Uni, lat: 53.4090, lon: -2.9792, scene: "Décor de scènes de rue et d'intérieurs de prestige (avec William Brown Street)", acces: exterieur}
     offres_fixes:
       - {titre: "Black Country Living Museum", url: "https://www.bclm.com/", fournisseur: Billetterie officielle, genre: visite}
 
@@ -392,7 +394,7 @@ oeuvres:
     wikidata: "Q29647346"
     recherche: La Casa de Papel Madrid
     lieux:
-      - {nom: Conseil supérieur de la recherche scientifique, ville: Madrid, pays: Espagne, lat: 40.4440, lon: -3.6880, scene: "Façade de la Fabrique nationale de la monnaie", acces: exterieur}
+      - {nom: Conseil supérieur de la recherche scientifique, ville: Madrid, pays: Espagne, lat: 40.4440, lon: -3.6880, scene: "Façade qui joue la Fabrique nationale de la monnaie et du timbre pendant les deux premières saisons", acces: exterieur}
     offres_fixes: []
 
   - slug: lost-in-translation
@@ -405,9 +407,10 @@ oeuvres:
     wikidata: "Q107270"
     recherche: Lost in Translation Tokyo
     lieux:
-      - {nom: Park Hyatt Tokyo, ville: Tokyo, pays: Japon, lat: 35.6857, lon: 139.6914, scene: "L'hôtel où séjournent Bob et Charlotte", acces: payant}
+      - {nom: Park Hyatt Tokyo, ville: Tokyo, pays: Japon, lat: 35.6857, lon: 139.6914, scene: "L'hôtel où séjournent Bob et Charlotte ; son New York Bar est au 52e étage", acces: payant}
       - {nom: Carrefour de Shibuya, ville: Tokyo, pays: Japon, lat: 35.6595, lon: 139.7005, scene: "Les rues de Tokyo, de nuit", acces: libre}
-      - {nom: Heian-jingu, ville: Kyoto, pays: Japon, lat: 35.0160, lon: 135.7826, scene: "Charlotte visite un sanctuaire à Kyoto", acces: payant}
+      - {nom: Heian-jingu, ville: Kyoto, pays: Japon, lat: 35.0160, lon: 135.7826, scene: "Charlotte visite le sanctuaire lors de son escapade à Kyoto", acces: payant}
+      - {nom: Nanzen-ji, ville: Kyoto, pays: Japon, lat: 35.0113, lon: 135.7940, scene: "Charlotte observe un couple de jeunes mariés en tenue traditionnelle", acces: payant}
     offres_fixes: []
 
   - slug: dune
@@ -415,13 +418,13 @@ oeuvres:
     titre_original: Dune
     type: film
     annees: "2021–2024"
-    pays: [Jordanie, Émirats arabes unis]
-    pitch: Le désert d'Arrakis a été tourné dans le Wadi Rum jordanien et dans le désert d'Abou Dhabi.
+    pays: [Jordanie, Émirats arabes unis, Norvège]
+    pitch: Arrakis a été tourné dans le Wadi Rum jordanien et dans le désert d'Abou Dhabi ; la planète océan Caladan, sur la côte norvégienne.
     wikidata: "Q60834962"
     recherche: Dune Wadi Rum
     lieux:
       - {nom: Wadi Rum, ville: Wadi Rum, pays: Jordanie, lat: 29.5764, lon: 35.4197, scene: "Paysages désertiques d'Arrakis", acces: libre}
-      - {nom: Désert de Liwa, ville: Liwa, pays: Émirats arabes unis, lat: 23.1330, lon: 53.7870, scene: "Dunes d'Arrakis (à vérifier)", acces: libre}
+      - {nom: Désert de Liwa, ville: Liwa, pays: Émirats arabes unis, lat: 23.1330, lon: 53.7870, scene: "Les dunes d'Arrakis, dans le désert du Quart vide (Rub al-Khali)", acces: libre}
     offres_fixes: []
 
   - slug: notting-hill
@@ -434,8 +437,8 @@ oeuvres:
     wikidata: "Q200672"
     recherche: Notting Hill Portobello Road
     lieux:
-      - {nom: Portobello Road, ville: Londres, pays: Royaume-Uni, lat: 51.5156, lon: -0.2058, scene: "Le marché que traverse William", acces: libre}
-      - {nom: Kenwood House, ville: Londres, pays: Royaume-Uni, lat: 51.5714, lon: -0.1657, scene: "Le tournage du film dans le film", acces: payant}
+      - {nom: Portobello Road, ville: Londres, pays: Royaume-Uni, lat: 51.5156, lon: -0.2058, scene: "Le marché que traverse William ; sa librairie est au n° 142, aujourd'hui une boutique de souvenirs", acces: libre}
+      - {nom: Kenwood House, ville: Londres, pays: Royaume-Uni, lat: 51.5714, lon: -0.1657, scene: "Le décor du film d'époque que tourne Anna", acces: payant}
     offres_fixes: []
 
   - slug: sex-and-the-city
@@ -448,8 +451,8 @@ oeuvres:
     wikidata: "Q35791"
     recherche: Sex and the City New York
     lieux:
-      - {nom: 66 Perry Street, ville: New York, pays: États-Unis, lat: 40.7349, lon: -74.0042, scene: "L'immeuble de Carrie Bradshaw (propriété privée)", acces: exterieur}
-      - {nom: Magnolia Bakery, ville: New York, pays: États-Unis, lat: 40.7359, lon: -74.0049, scene: "La pâtisserie où Carrie et Miranda dégustent des cupcakes", acces: libre}
+      - {nom: 66 Perry Street, ville: New York, pays: États-Unis, lat: 40.7349, lon: -74.0042, scene: "Façade de l'immeuble de Carrie (le n° 64 les trois premières saisons, puis le 66) ; propriété privée", acces: exterieur}
+      - {nom: Magnolia Bakery, ville: New York, pays: États-Unis, lat: 40.7359, lon: -74.0049, scene: "Carrie et Miranda dégustent des cupcakes en parlant d'Aidan", episode: "Saison 3", acces: libre}
     offres_fixes: []
 
   - slug: bienvenue-chez-les-chtis
@@ -458,9 +461,10 @@ oeuvres:
     type: film
     annees: "2008"
     pays: [France]
-    pitch: Bergues, dans le Nord, a joué Bergues-Sud-Nord et attire encore des visiteurs venus du monde entier.
+    pitch: Bergues, petite ville flamande du Nord, est le décor du film de Dany Boon ; l'office de tourisme y propose un « Ch'ti Tour » à pied.
     wikidata: "Q1144330"
     recherche: Bienvenue chez les Ch'tis Bergues
     lieux:
-      - {nom: Beffroi de Bergues, ville: Bergues, pays: France, lat: 50.9686, lon: 2.4357, scene: "Le centre de la petite ville où Philippe est muté", acces: exterieur}
-    offres_fixes: []
+      - {nom: Beffroi de Bergues, ville: Bergues, pays: France, lat: 50.9686, lon: 2.4357, scene: "Le beffroi où Philippe et Antoine jouent du carillon", acces: exterieur}
+    offres_fixes:
+      - {titre: "Le Ch'ti Tour de Bergues", url: "https://boutique.ot-hautsdeflandre.fr/le-ch-ti-tour.html", fournisseur: Office de tourisme Hauts-de-Flandre, genre: parcours}

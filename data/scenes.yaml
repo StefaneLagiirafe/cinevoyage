@@ -121,6 +121,14 @@ james-bond:
   Q4649056: {masquer: true}   # route
   Q99172: {masquer: true}     # aéroport
   Q215354: {masquer: true}    # quartier entier
+  Q1535845: {masquer: true}    # région entière (Riviera)
+  Q1136383: {masquer: true}    # côte entière
+  Q214820: {masquer: true}    # rue
+  Q154322: {masquer: true}    # quartier
+  Q124233: {masquer: true}    # rue
+  Q3494229: {masquer: true}    # rue
+  Q43466536: {masquer: true}    # rue
+  Q180788: {scene: "Bond retrouve Q devant un tableau de Turner", ville: Londres, pays: Royaume-Uni, acces: libre}
 
 mission-impossible:
   Q12495: {scene: "Ethan Hunt escalade la façade de la plus haute tour du monde", ville: Dubaï, pays: Émirats arabes unis, acces: payant}
@@ -136,6 +144,12 @@ mission-impossible:
   Q229269: {masquer: true}    # désert entier
   Q25220: {masquer: true}     # massif entier
   Q643562: {masquer: true}    # aéroport
+  Q2873947: {masquer: true}    # avenue
+  Q3446874: {masquer: true}    # rue
+  Q3447977: {masquer: true}    # rue
+  Q659373: {masquer: true}    # quai
+  Q5600252: {masquer: true}    # rue
+  Q7127748: {masquer: true}    # centre commercial
 
 indiana-jones:
   Q1870490: {scene: "La côte d'Almería, décor de la Dernière Croisade", ville: Almería, pays: Espagne, acces: libre}
@@ -168,6 +182,10 @@ breaking-bad:
 
 la-casa-de-papel:
   Q184382: {masquer: true}
+  Q5838945: {scene: "Le toit-terrasse où se tournent les scènes du braquage, en haut de l'école d'ingénieurs aéronautiques", ville: Madrid, pays: Espagne, acces: exterieur}
 
 notting-hill:
   Q215354: {masquer: true}
+
+dune:
+  Q1063180: {scene: "Décor de Caladan, la planète océan de la famille Atréides", ville: Stad, pays: Norvège, acces: libre}
