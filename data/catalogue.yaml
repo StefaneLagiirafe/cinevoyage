@@ -42,7 +42,7 @@ oeuvres:
     lieux:
       - {nom: Hobbiton Movie Set, ville: Matamata, pays: Nouvelle-Zélande, lat: -37.8721, lon: 175.6829, scene: "La Comté et ses trous de hobbit", episode: "La Communauté de l'anneau", acces: payant}
       - {nom: Mont Ngauruhoe, ville: Parc national de Tongariro, pays: Nouvelle-Zélande, lat: -39.1569, lon: 175.6322, scene: "La Montagne du Destin", episode: "Le Retour du roi", acces: libre}
-      - {nom: Mount Sunday, ville: Canterbury, pays: Nouvelle-Zélande, lat: -43.5900, lon: 171.0200, scene: "Edoras, capitale du Rohan", episode: "Les Deux Tours", acces: libre}
+      - {nom: Mount Sunday, ville: Canterbury, pays: Nouvelle-Zélande, lat: -43.5478, lon: 170.8929, scene: "Edoras, capitale du Rohan", episode: "Les Deux Tours", acces: libre}
       - {nom: Mont Victoria, ville: Wellington, pays: Nouvelle-Zélande, lat: -41.2960, lon: 174.7940, scene: "Les hobbits se cachent des Cavaliers noirs", episode: "La Communauté de l'anneau", acces: libre}
     offres_fixes:
       - {titre: "Hobbiton Movie Set Tours", url: "https://www.hobbitontours.com/", fournisseur: Billetterie officielle, genre: studio}
@@ -122,7 +122,7 @@ oeuvres:
     lieux:
       - {nom: Chapelle Agios Ioannis Kastri, ville: Skopelos, pays: Grèce, lat: 39.1857, lon: 23.6505, scene: "La chapelle du mariage", acces: libre}
       - {nom: Plage de Kastani, ville: Skopelos, pays: Grèce, lat: 39.1070, lon: 23.6370, scene: "Les scènes de plage", acces: libre}
-      - {nom: Damouchari, ville: Pélion, pays: Grèce, lat: 39.4140, lon: 23.1850, scene: "Le petit port de la Villa Donna", acces: libre}
+      - {nom: Damouchari, ville: Pélion, pays: Grèce, lat: 39.4140, lon: 23.1850, scene: "Le petit port du Pélion, décor de scènes de village du film", acces: libre}
     offres_fixes: []
 
   - slug: vacances-romaines
@@ -135,7 +135,7 @@ oeuvres:
     wikidata: ""
     recherche: Vacances romaines Rome Vespa
     lieux:
-      - {nom: Fontaine de Trevi, ville: Rome, pays: Italie, lat: 41.9009, lon: 12.4833, scene: "La coupe de cheveux de la princesse", acces: libre}
+      - {nom: Fontaine de Trevi, ville: Rome, pays: Italie, lat: 41.9009, lon: 12.4833, scene: "Le salon de coiffure de la princesse, dans la Via della Stamperia voisine", acces: libre}
       - {nom: Escalier de la Trinité-des-Monts, ville: Rome, pays: Italie, lat: 41.9060, lon: 12.4828, scene: "La glace sur les marches", acces: libre}
       - {nom: Bouche de la Vérité, ville: Rome, pays: Italie, lat: 41.8881, lon: 12.4813, scene: "La main dans la bouche", acces: libre}
     offres_fixes: []
@@ -283,8 +283,8 @@ oeuvres:
     wikidata: "Q106679014"
     recherche: White Lotus
     lieux:
-      - {nom: Four Seasons Resort Maui, ville: Wailea, pays: États-Unis, lat: 20.6847, lon: -156.4429, scene: "L'hôtel White Lotus d'Hawaï", episode: "Saison 1", acces: payant}
-      - {nom: San Domenico Palace, ville: Taormine, pays: Italie, lat: 37.8526, lon: 15.2879, scene: "L'hôtel White Lotus de Sicile", episode: "Saison 2", acces: payant}
+      - {nom: Four Seasons Resort Maui, ville: Wailea, pays: États-Unis, lat: 20.6802, lon: -156.4419, scene: "L'hôtel White Lotus d'Hawaï", episode: "Saison 1", acces: payant}
+      - {nom: San Domenico Palace, ville: Taormine, pays: Italie, lat: 37.8498, lon: 15.2832, scene: "L'hôtel White Lotus de Sicile", episode: "Saison 2", acces: payant}
       - {nom: Four Seasons Resort Koh Samui, ville: Koh Samui, pays: Thaïlande, lat: 9.5850, lon: 99.9565, scene: "L'hôtel White Lotus de Thaïlande", episode: "Saison 3", acces: payant}
     offres_fixes: []
 
@@ -344,8 +344,8 @@ oeuvres:
     wikidata: "Q47703"
     recherche: Le Parrain Sicile Savoca
     lieux:
-      - {nom: Bar Vitelli, ville: Savoca, pays: Italie, lat: 37.9568, lon: 15.3297, scene: "Michael demande à son père la main d'Apollonia", episode: "Le Parrain", acces: libre}
-      - {nom: Église San Nicolò, ville: Savoca, pays: Italie, lat: 37.9573, lon: 15.3277, scene: "Le mariage de Michael et d'Apollonia", episode: "Le Parrain", acces: libre}
+      - {nom: Bar Vitelli, ville: Savoca, pays: Italie, lat: 37.9558, lon: 15.3396, scene: "Michael demande à son père la main d'Apollonia", episode: "Le Parrain", acces: libre}
+      - {nom: Église San Nicolò, ville: Savoca, pays: Italie, lat: 37.9537, lon: 15.3417, scene: "Le mariage de Michael et d'Apollonia", episode: "Le Parrain", acces: libre}
       - {nom: Teatro Massimo, ville: Palerme, pays: Italie, lat: 38.1204, lon: 13.3563, scene: "Les marches de l'opéra, finale du troisième film", episode: "Le Parrain, 3e partie", acces: payant}
       - {nom: Forza d'Agrò, ville: Forza d'Agrò, pays: Italie, lat: 37.9455, lon: 15.3985, scene: "Village perché qui, avec Savoca, tient lieu de Corleone dans les scènes siciliennes", episode: "Le Parrain", acces: libre}
     offres_fixes: []
@@ -378,8 +378,8 @@ oeuvres:
     wikidata: "Q14944179"
     recherche: Peaky Blinders Birmingham
     lieux:
-      - {nom: Black Country Living Museum, ville: Dudley, pays: Royaume-Uni, lat: 52.5045, lon: -2.0850, scene: "La cour de Charlie Strong et d'autres décors de la série", acces: payant}
-      - {nom: Stanley Dock, ville: Liverpool, pays: Royaume-Uni, lat: 53.4150, lon: -2.9990, scene: "Docks et entrepôts, décor des scènes de rue autour du pub Garrison", acces: exterieur}
+      - {nom: Black Country Living Museum, ville: Dudley, pays: Royaume-Uni, lat: 52.5173, lon: -2.0761, scene: "La cour de Charlie Strong et d'autres décors de la série", acces: payant}
+      - {nom: Stanley Dock, ville: Liverpool, pays: Royaume-Uni, lat: 53.4216, lon: -2.9987, scene: "Docks et entrepôts, décor des scènes de rue autour du pub Garrison", acces: exterieur}
       - {nom: St George's Hall, ville: Liverpool, pays: Royaume-Uni, lat: 53.4090, lon: -2.9792, scene: "Décor de scènes de rue et d'intérieurs de prestige (avec William Brown Street)", acces: exterieur}
     offres_fixes:
       - {titre: "Black Country Living Museum", url: "https://www.bclm.com/", fournisseur: Billetterie officielle, genre: visite}
