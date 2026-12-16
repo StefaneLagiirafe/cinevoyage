@@ -1,0 +1,23 @@
+# Contrôle manuel des coordonnées du catalogue (bouton « Run workflow »). Ne modifie rien.
+name: Vérifier les coordonnées
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verifier:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - run: python scripts/verifier_coordonnees.py rapport-coordonnees.md
+      - uses: actions/upload-artifact@v4
+        with:
+          name: rapport-coordonnees
+          path: rapport-coordonnees.md
